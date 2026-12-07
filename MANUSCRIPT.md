@@ -435,26 +435,26 @@ push and fails if the headline AUC drops below 0.85. The standard open-source im
 ## References
 
 1. Santibanez-Leal, F. (2026). ProspectMap: the two ways a mineral prospectivity map lies, quantified on the real US Mississippi-Valley-type belt. Zenodo. https://doi.org/10.5281/zenodo.21519008
-2. Dong, Y.-L., et al. (2024). Deep Forest Modeling: an interpretable deep learning method for mineral prospectivity mapping. Journal of Geophysical Research: Machine Learning and Computation, 1. https://doi.org/10.1029/2024jh000311
-3. Li, Q., et al. (2024). Mineral prospectivity mapping using semi-supervised machine learning. Mathematical Geosciences. https://doi.org/10.1007/s11004-024-10161-6
-4. Parsa, M., et al. (2025). Class label representativeness in machine learning-based mineral prospectivity mapping. Natural Resources Research. https://doi.org/10.1007/s11053-025-10468-z
-5. Nidhi, D., et al. (2026). Mineral prospectivity mapping under extreme imbalance using contrastive embeddings balanced learning. Discover Computing. https://doi.org/10.1007/s10791-026-10192-z
-6. Amirajlo, P., et al. (2026). Ensemble machine learning strategies for mineral prospectivity mapping under data scarcity. Scientific Reports. https://doi.org/10.1038/s41598-026-40125-1
-7. Wang, Z. (2026). Uncertainty quantification of deep learning algorithms for mineral prospectivity mapping. Geoscientific Model Development. https://doi.org/10.5194/gmd-19-8755-2026
+2. Dong, Y.-L., et al. (2024). Deep Forest Modeling: an interpretable deep learning method for mineral prospectivity mapping. Journal of Geophysical Research: Machine Learning and Computation, 1, e2024JH000311. https://doi.org/10.1029/2024jh000311
+3. Li, Q., et al. (2024). Mineral prospectivity mapping using semi-supervised machine learning. Mathematical Geosciences, 57, 275-305. https://doi.org/10.1007/s11004-024-10161-6
+4. Parsa, M., et al. (2025). Class label representativeness in machine learning-based mineral prospectivity mapping. Natural Resources Research, 34, 1901-1925. https://doi.org/10.1007/s11053-025-10468-z
+5. Nidhi, D., et al. (2026). Mineral prospectivity mapping under extreme imbalance using contrastive embeddings balanced learning. Discover Computing, 29. https://doi.org/10.1007/s10791-026-10192-z
+6. Amirajlo, P., et al. (2026). Ensemble machine learning strategies for mineral prospectivity mapping under data scarcity. Scientific Reports, 16. https://doi.org/10.1038/s41598-026-40125-1
+7. Wang, Z. (2026). Uncertainty quantification of deep learning algorithms for mineral prospectivity mapping. Geoscientific Model Development, 19, 8755-8777. https://doi.org/10.5194/gmd-19-8755-2026
 8. Ahn, S., et al. (2026). Uncertainty-aware mineral prospectivity mapping with positive-unlabeled learning and conformal calibration. Natural Resources Research. https://doi.org/10.1007/s11053-026-10778-w
-9. Radocaj, D., et al. (2025). A comparative assessment of regular and spatial cross-validation in subfield machine learning predictions. Eng, 6. https://doi.org/10.3390/eng6100270
+9. Radocaj, D., et al. (2025). A comparative assessment of regular and spatial cross-validation in subfield machine learning predictions. Eng, 6(10), 270. https://doi.org/10.3390/eng6100270
 10. Aguilar-Ruiz, J. S., et al. (2026). Irredundant k-fold cross-validation for reliable, scalable and energy-efficient model evaluation. Machine Learning with Applications, 25, 101001. https://doi.org/10.1016/j.mlwa.2026.101001
 11. Mekonnen, E., et al. (2026). Enhancing machine learning-based gully erosion susceptibility modeling using a prediction-oriented spatial cross-validation scheme. Environmental Challenges, 22, 101418. https://doi.org/10.1016/j.envc.2026.101418
 12. Chand, R., et al. (2026). Explainable machine learning for climate change attribution and hotspot identification with spatial cross-validation. Scientific Reports, 16. https://doi.org/10.1038/s41598-026-57382-9
-13. Luo, Y., et al. (2026). Stratified Monte Carlo sampled weights-of-evidence for gold prospectivity mapping in the Yilgarn Craton. Minerals. https://doi.org/10.3390/min16060629
-14. Sabbaghi, H., et al. (2023). Data-driven logistic function for weighting of geophysical evidence layers in mineral prospectivity mapping. Journal of Applied Geophysics. https://doi.org/10.1016/j.jappgeo.2023.104986
+13. Luo, Y., et al. (2026). Stratified Monte Carlo sampled weights-of-evidence for gold prospectivity mapping in the Yilgarn Craton. Minerals, 16, 629. https://doi.org/10.3390/min16060629
+14. Sabbaghi, H., et al. (2023). Data-driven logistic function for weighting of geophysical evidence layers in mineral prospectivity mapping. Journal of Applied Geophysics, 212, 104986. https://doi.org/10.1016/j.jappgeo.2023.104986
 15. Xiao, F., et al. (2025). Three-dimensional prospectivity modeling of the Jinshan Ag-Au deposit, southern China, by weights-of-evidence. Journal of Earth Science, 36, 2038-2057. https://doi.org/10.1007/s12583-023-1822-6
 16. Chen, Y., et al. (2026). Spatially constrained mineral prospectivity modeling with a programmable photonic deep extreme learning machine. Ore Geology Reviews, 199, 107671. https://doi.org/10.1016/j.oregeorev.2026.107671
-17. Mohamed, T., et al. (2026). Geological reliability in deep learning mineral prospectivity mapping: a review. Minerals. https://doi.org/10.3390/min16101066
+17. Mohamed, T., et al. (2026). Geological reliability in deep learning mineral prospectivity mapping: a review. Minerals, 16, 1066. https://doi.org/10.3390/min16101066
 18. Yousefi, M., & Carranza, E. J. M. (2015). Fuzzification of continuous-value spatial evidence for mineral prospectivity mapping. Computers & Geosciences, 74, 97-109.
 19. Zhang, S., et al. (2024). Interpretable machine learning for geochemical anomaly delineation in the Yuanbo Nang district. Minerals, 14, 500. https://doi.org/10.3390/min14050500
-20. Zhang, Q., et al. (2024). Manifold learning-based UMAP method for geochemical anomaly identification. Geochemistry. https://doi.org/10.1016/j.chemer.2024.126157
-21. Farhadi, S., et al. (2022). Combination of machine learning algorithms with the concentration-area fractal method for soil geochemical anomaly delineation. Minerals, 12. https://doi.org/10.3390/min12060689
+20. Zhang, Q., et al. (2024). Manifold learning-based UMAP method for geochemical anomaly identification. Geochemistry, 84, 126157. https://doi.org/10.1016/j.chemer.2024.126157
+21. Farhadi, S., et al. (2022). Combination of machine learning algorithms with the concentration-area fractal method for soil geochemical anomaly delineation. Minerals, 12, 689. https://doi.org/10.3390/min12060689
 22. Lawley, C. J. M., et al. (2022). Geochemical and mineralogical data for the US Midcontinent. Ore Geology Reviews. https://doi.org/10.1016/j.oregeorev.2021.104635
 23. Bonham-Carter, G. F. (1994). Geographic Information Systems for Geoscientists: Modelling with GIS. Pergamon.
 24. Agterberg, F. P., & Cheng, Q. (2002). Conditional independence test for weights-of-evidence modeling. Natural Resources Research, 11, 249-255.
