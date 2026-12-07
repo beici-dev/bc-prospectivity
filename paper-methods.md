@@ -292,11 +292,20 @@ samples can be in the same block as the locations being predicted.
 
 ## 6. Limitations
 
-1. **Stream sediments integrate catchments, not points.** The 2 km buffer is a proxy. A
-   downstream-based label is implemented in `src/27_catchment.py` and unit-tested on a synthetic
-   Y-shaped network (confluence, up/downstream asymmetry, cycles), but has not been run on real data:
-   the HydroRIVERS archive would not download reliably from this host. This remains the largest
-   methodological gap.
+1. **Stream sediments integrate catchments, not points** — and this is now measured, not just
+   acknowledged. Using HydroRIVERS (117,847 reaches in the BC window), I matched every sample to its
+   nearest reach, propagated downstream from each occurrence, and compared:
+
+   | Training label | Train positives | AUC | Capture |
+   | --- | ---: | ---: | ---: |
+   | Distance <=2 km | 1,397 | 0.883 | 61.8% |
+   | **Downstream and <=5 km** | 3,370 | **0.892** | **64.4%** |
+
+   Of the 1,397 samples within 2 km of a deposit, **1,141 (81.7%) drain it and 256 do not**. The
+   distance proxy is wrong on 18% of positives, which is why refining it changes the score so little —
+   the crude rule was already 82% correct. Downstream alone, with no distance cap, is much worse
+   (0.831): a sample a hundred kilometres below a deposit no longer carries its signal. Catchment is
+   necessary but not sufficient.
 2. Lake sediments (9,180 samples) are pooled with stream sediments despite more diffuse catchments.
 3. Only 115 spatial blocks at 1°; within-block correlation remains. The 3° result (0.846) should be
    read as the conservative bound.
