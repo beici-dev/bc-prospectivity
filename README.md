@@ -5,10 +5,13 @@ Public data, reproducible, CPU only.
 
 Two label definitions, both measured end to end:
 
-| Label | Spatial CV AUC | Top-10% capture | **True-holdout lift** |
-| --- | ---: | ---: | ---: |
-| Within 2 km of an occurrence | 0.876 [0.847, 0.903] | 62.7% | **3.4x** |
-| On a reach downstream of one, <=5 km | 0.888 [0.864, 0.909] | 56.7% | **3.2x** |
+| Label | Positives | Spatial CV AUC | Top-10% capture | **True-holdout lift** |
+| --- | ---: | ---: | ---: | ---: |
+| Within 2 km of an occurrence | 1,397 | 0.881 [0.851, 0.904] | 61.8% | **3.4x** |
+| On a reach downstream of one, <=5 km | 3,370 | 0.888 [0.864, 0.909] | 56.7% | **3.2x** |
+
+(Negatives in both rows exclude samples that drain a deposit, and are at least 10 km from any
+occurrence. These are the canonical numbers, printed by `src/99_reproduce.py`.)
 
 The catchment label is more defensible and scores slightly better in cross-validation, but the
 prospective skill — measured by withholding every deposit — is unchanged. Refining the label fixed 18%
