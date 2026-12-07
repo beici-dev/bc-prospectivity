@@ -179,7 +179,18 @@ test blocks closer together. The 0.5° number is inflated; 0.846 at 3° is the c
 Push the background farther away and the task gets easier, because most of the planet genuinely has
 no deposit.
 
-**So the honest interval is AUC 0.824–0.925 and capture 49–72%.** My 2 km / 10 km choice sits in the
+**So the honest interval is AUC 0.824–0.925 and capture 49–72%.**
+
+Layer statistical uncertainty on top. A block bootstrap (1,000 resamples over spatial blocks) gives:
+
+```
+AUC      0.876   95% CI [0.847, 0.902]
+top-10%  62.7%   95% CI [56.0%, 69.6%]
+```
+
+The random-split number (0.922) falls *outside* that interval, so the 0.046 inflation is real. The
+3-degree block result (0.846) falls *inside* it, so block-size sensitivity is on the order of
+statistical noise. My 2 km / 10 km choice sits in the
 middle, which is defensible — but **any prospectivity paper that reports a single number should be
 asked both questions.**
 
