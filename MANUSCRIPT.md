@@ -1,0 +1,401 @@
+# What a prospectivity map is worth: three inflations, measured on 65,000 stream-sediment samples from British Columbia
+
+*Draft manuscript. All numbers regenerate from https://github.com/beici-dev/bc-prospectivity*
+
+---
+
+## Abstract
+
+Machine-learning prospectivity maps are routinely published with area-under-curve values above 0.9.
+Using 65,008 stream-sediment geochemical samples and 15,142 mineral occurrences from British Columbia,
+all public, we measure how much of that number is a property of the map rather than of the geology. We
+identify three inflations and quantify each.
+
+*Evaluation inflation.* Replacing a random split with 1-degree spatial blocks moves AUC from 0.931 to
+0.881 for porphyry Cu; Moran's I of the target is 0.680 and the spatial correlogram does not reach zero
+within 300 km.
+
+*Holdout inflation.* Spatial cross-validation is itself optimistic. Withholding every sample within
+25 km of all 195 real deposits and retraining drops the top-10% capture from 62.7% to 34.2% — the
+apparent lift falls from 6.3x to 3.4x. This third inflation is larger than the second.
+
+*Feature inflation.* Five separate feature-engineering attempts — geological log-ratios, stratigraphic
+context at two granularities, local-background anomalies, soft labels — changed AUC by between -0.016
+and +0.013, all within the 0.03 sampling noise. One of them (+0.043) turned out to be our own leakage.
+
+Applying the same pipeline to six deposit families shows the method is deposit-scale-dependent: AUC
+0.879 for porphyry Cu down to 0.529 for magmatic Ni-Cu, which is chance. The failure is explicable —
+a sulphide body tens of metres across cannot be detected by a survey sampling one site per 14 km².
+
+Crossing a national border requires harmonising analytical protocols, and this is not deposit-type
+neutral: restricting to the twelve elements on which the BC and USGS surveys agree costs the epithermal
+family 0.118 AUC because its pathfinders are Au-Ag-As-Sb-Hg, almost none of which survive the filter.
+
+Finally, a conformal prediction layer gives an operationally useful statement: 16.9% of the province
+carries 68.1% of the known deposits, at 31.2% precision against a 7.75% base rate, with 91.0% empirical
+coverage against a nominal 90%.
+
+---
+
+## 1. Introduction
+
+A mineral prospectivity map assigns a probability to each location. Its quality is usually summarised
+by AUC, and that number is usually computed by cross-validation. Two things follow, and neither is
+often stated: the number depends on how the folds were drawn, and it depends on whether the model has
+seen anything like the places it is being asked about.
+
+Recent work has begun to quantify this. Santibañez-Leal (2026) builds an interactive tool that makes
+two inflations first-class: evaluation inflation (random versus spatial cross-validation, WoE 0.72 to
+0.64 on the US Midcontinent MVT belt) and modelling inflation (Weights of Evidence assumes conditional
+independence, and its contrasts fail their own error bars there). We take that framing as the starting
+point and ask three further questions:
+
+1. Is spatial cross-validation the honest number, or is it still optimistic?
+2. Why exactly does Weights of Evidence underperform a learned classifier? Is it the conditional
+   independence assumption, as commonly assumed, or something else?
+3. Does the answer transfer across deposit types and across national borders, and if not, why not?
+
+We answer on a single, fully public dataset covering an entire jurisdiction, which allows the same
+protocol to be applied to many deposit types without any change other than the label definition.
+
+---
+
+## 2. Data
+
+| Dataset | Source | Size |
+| --- | --- | --- |
+| Regional Geochemical Survey | BCGS GeoFile 2020-08 | 65,008 samples, 133 analytical columns, 72 elements |
+| MINFILE | DataBC | 15,142 deposits and prospects, genetically classified |
+| USGS National Geochemical Survey | USGS OFR 2004-1001 | 74,408 sites, 44 ICP40 elements |
+| USGS MRDS | mrdata.usgs.gov | 266,599 US records, 433 porphyry-Cu occurrences |
+| HydroRIVERS v1.0 | hydrosheds.org | 117,847 river reaches within the BC window |
+
+Samples are 51,299 stream sediments, 9,180 lake sediments, 4,491 moss and 38 springs; stream and lake
+sediments are used. Coverage is one site per roughly 14 km² over more than 80% of the province.
+
+**Detection limits.** A negative analytical value means below detection limit and its absolute value is
+that limit; a negative longitude means west. Handling is discussed in §4.4.
+
+**Analytical heterogeneity.** The same element is measured by two to four methods (Ag by ICP, INAA, AAS
+and fire assay). We keep one method per element — the one that detects the most samples — because the
+alternative, a wide matrix in which the same element appears four times with four detection limits,
+is mostly missingness.
+
+---
+
+## 3. Methods
+
+### 3.1 Labels
+
+A sample is positive if it lies within 2 km of an occurrence of the target family, negative if beyond
+10 km, and discarded in between. For porphyry Cu (L01–L04) this leaves 48,980 samples with 1,397
+positives (2.85%) in 115 blocks of 1° × 1°.
+
+A second label definition uses the drainage network: a sample is positive if the river reach it sits
+on drains an occurrence, and is within 5 km of it. This uses 3,370 positives.
+
+### 3.2 Features
+
+Sixty elements, log-transformed after detection-limit imputation. Where a family is compared across
+surveys, only the twelve elements whose per-element median ratio between the two surveys falls within
+a factor of two are used (§4.7).
+
+### 3.3 Model
+
+`HistGradientBoostingClassifier`, class-balanced, fixed seed, 250 iterations. We compare against a random
+forest (AUC 0.877) and logistic regression (0.868) on identical folds and find the choice immaterial.
+
+### 3.4 Validation
+
+Five-fold grouped cross-validation on 1° blocks. The block size is not chosen by eye: the correlogram
+(§4.2) places the autocorrelation range near 100 km.
+
+For the holdout test, all samples within 25 km of the 195 real deposits (producers, past producers and
+developed prospects) are removed before training.
+
+### 3.5 Metrics
+
+AUC, and capture rate — the share of known occurrences inside the highest-scoring X% of the area.
+Accuracy is uninformative at a 2.85% positive rate. Confidence intervals come from resampling spatial
+blocks, not samples.
+
+---
+
+## 4. Results
+
+### 4.1 Baseline
+
+| | AUC | 95% CI | Top-10% capture |
+| --- | ---: | --- | ---: |
+| Spatial block CV | 0.881 | [0.851, 0.904] | 61.8% |
+| Random CV | 0.931 | — | 74.0% |
+
+### 4.2 Evaluation inflation, and how to size the blocks
+
+Moran's I of the binary target is **0.680** (p = 0.001, KNN k = 8). The correlogram:
+
+| Band | Moran's I |
+| ---: | ---: |
+| 10 km | +0.666 |
+| 25 km | +0.347 |
+| 50 km | +0.140 |
+| 75 km | +0.088 |
+| 100 km | +0.054 |
+| 300 km | +0.010 |
+
+It does not cross zero within 300 km. It falls below 0.05 near 100 km, which is why 1° (111 km) is the
+minimum defensible block and 3° is conservative.
+
+A counterintuitive corollary: **residual autocorrelation is not a validity check.** Random CV leaves
+*whiter* residuals (Moran's I +0.473) than spatial CV (+0.510), because under a random split the model
+absorbs the spatial signal into its predictions. Low residual autocorrelation can be a symptom of
+leakage.
+
+### 4.3 Holdout inflation
+
+Withholding everything within 25 km of all 195 real deposits:
+
+| Evaluation | Top-10% capture | Lift over random |
+| --- | ---: | ---: |
+| In-region spatial CV | 62.7% | **6.3x** |
+| True holdout | **34.2%** | **3.4x** |
+
+The median percentile of the withheld deposit samples is 15.4% — a typical real deposit lands in the
+top sixth of the province, having never been seen. The model transfers, at roughly half the apparent
+skill.
+
+**This inflation is larger than the evaluation inflation.** The gap between random and spatial CV is
+0.05 AUC; the gap between spatial CV and a real holdout is a factor of two in capture rate.
+
+### 4.4 Detection limits are model-dependent
+
+| Model | Handled | Raw negatives |
+| --- | ---: | ---: |
+| Gradient-boosted trees | 0.876 | 0.877 |
+| Logistic regression | 0.868 | 0.837 |
+
+Trees are invariant: they see only rank, and swapping one constant for another moves no split point.
+Linear models lose 0.031. The widely repeated warning is true for linear models, neural networks and
+anything distance-based, and false for tree ensembles. What is universal is that `log(-1)` is NaN, and
+pandas will drop those rows silently.
+
+### 4.5 How many positives are needed
+
+| Positives | AUC |
+| ---: | ---: |
+| 60 | 0.606 |
+| 120 | 0.724 |
+| 240 | 0.801 |
+| 480 | 0.858 |
+| 900 | 0.868 |
+| 1,397 | 0.876 |
+
+The knee is near 480. Training on the 195 strict deposits (117 positive samples) gives 0.695, which
+sits on this curve at about 0.72 — the strict-label result is a sample-size effect, not a label-quality
+effect. Training on loose labels and evaluating on strict deposits gives 0.858.
+
+### 4.6 Feature engineering does not move the number
+
+| Attempt | AUC change | Outside noise (±0.03)? |
+| --- | ---: | --- |
+| 26 geological log-ratios | +0.003 | no |
+| Stratigraphy, 144 groups | +0.001 | no |
+| Local-background anomalies | +0.011 | no |
+| Soft distance-decay labels | +0.013 | no |
+| Stratigraphy, 698 units | **−0.016** | no |
+
+Each row is compared against its own baseline under that configuration (label definition and feature
+set differ between rows), so magnitudes are comparable but not directly summable.
+
+The granularity result is instructive. With 814 stratigraphic units and a median of 12 samples per
+unit, 46% of units have fewer than ten samples and target encoding compresses them to the prior. Only
+169 units (83% of samples) carry enough data. **Match categorical granularity to samples per class;
+about 50 is a reasonable floor.**
+
+### 4.7 Deposit type determines whether the method works at all
+
+| Family | Occurrences | AUC | Strict-subset AUC |
+| --- | ---: | ---: | ---: |
+| Porphyry Cu | 1,813 | 0.879 | 0.858 |
+| Orogenic Au | 1,029 | 0.818 | 0.862 |
+| VMS | 352 | 0.779 | 0.707 |
+| Skarn | 612 | 0.766 | 0.834 |
+| Epithermal Au-Ag | 421 | 0.761 | 0.746 |
+| Magmatic Ni-Cu-PGE | 144 | **0.529** | 0.479 |
+
+Ni-Cu is chance. A porphyry system has an alteration halo kilometres across; a magmatic sulphide body
+is tens to hundreds of metres across, and one sample integrates a catchment of several to tens of km².
+The signal is diluted before it reaches the sample, and the ultramafic host raises the Ni-Cr background
+so contrast is poor. This is a scale mismatch, not a modelling failure, and no amount of tuning closes
+it.
+
+Note that orogenic gold and skarn score *higher* on their strict subsets than on loose labels — what a
+model finding ore rather than showings looks like.
+
+### 4.8 Spatial transfer within the province
+
+| Evaluation | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| Random 70/30 | 0.924 | 71.8% |
+| Spatial CV | 0.881 | 61.8% |
+| South to north | 0.821 | 45.1% |
+| Hold out SE quadrant | 0.819 | 47.6% |
+| West to east | 0.812 | 47.4% |
+| Hold out NW quadrant | 0.793 | 40.9% |
+| North to south | 0.766 | 37.0% |
+| East to west | 0.749 | 33.9% |
+| Hold out SW quadrant | **0.695** | 27.2% |
+
+Each additional layer of honesty costs performance. Difficulty is ordered by geological similarity and
+deposit density, not by distance.
+
+### 4.9 Crossing a border: harmonisation is not deposit-type neutral
+
+BC to the United States, using the twelve elements on which the two surveys agree:
+
+| Family | BC AUC | US AUC | Cross-country |
+| --- | ---: | ---: | ---: |
+| Porphyry Cu | 0.855 | — | **0.796** |
+| Epithermal Au-Ag | 0.701 | — | 0.625 |
+| Skarn | 0.672 | — | 0.613 |
+| VMS | 0.471 | — | 0.509 |
+
+But restricting to comparable elements costs different amounts for different families:
+
+| Family | 12 harmonised | All 60 | Cost |
+| --- | ---: | ---: | ---: |
+| **Epithermal** | **0.671** | **0.789** | **−0.118** |
+| VMS | 0.542 | 0.569 | −0.027 |
+| Porphyry Cu | 0.844 | 0.867 | −0.023 |
+
+Epithermal systems are found through Au-Ag-As-Sb-Hg-Se-Te-Ba; almost none survive the filter. A
+transferability ranking computed on one shared feature set silently penalises the families whose
+pathfinders were discarded.
+
+### 4.10 Weights of Evidence: the deficit is not collinearity
+
+| Method | Random CV | Spatial CV | Inflation |
+| --- | ---: | ---: | ---: |
+| WoE, this study | 0.702 | 0.659 | +0.043 |
+| GBDT, this study | 0.943 | 0.888 | +0.055 |
+| WoE, Santibañez-Leal (2026) | 0.72 | 0.64 | +0.087 |
+| MLP, Santibañez-Leal (2026) | 0.98 | 0.95 | +0.030 |
+
+Two independent studies, different deposit types, different countries: absolute AUCs land within
+0.02–0.06 of each other, and the learned-versus-WoE advantage is +0.229 here against +0.214 there.
+
+The deficit is usually attributed to violated conditional independence. We tested the mechanism by
+changing only the collinearity, from 60 element layers to 8 curated, geologically motivated ones:
+
+| Layers | WoE AUC | GBDT AUC |
+| --- | ---: | ---: |
+| 60 | 0.659 | 0.888 |
+| 8 curated | **0.643** | 0.780 |
+
+**Reducing redundancy made WoE slightly worse.** The candidate explanation that survives is the
+functional form: WoE is additive in log-odds and cannot represent interactions, and equal-frequency
+binning flattens the extreme values that matter. Collinearity is one mechanism producing untrustworthy
+weights; it is not the only one, and here it is not the operative one.
+
+### 4.11 An operational statement
+
+Conformal prediction (LAC), calibrated inside spatial folds, α = 0.10:
+
+| Metric | Value |
+| --- | ---: |
+| Empirical coverage (nominal 90%) | **91.0%** |
+| Positive-class set covers | 16.9% of the area |
+| Recall on known deposits | 68.1% |
+| Precision of that set | 31.2% |
+| Background rate | 7.75% |
+
+Explore 17% of the province and roughly one site in three is near a known deposit, with a stated
+coverage guarantee. The guarantee is marginal, not conditional, and conformal methods assume
+exchangeability between calibration and test data — which spatial blocking deliberately breaks. The
+marginal guarantee survived (91.0% against 90%); conditional coverage did not and cannot be assumed.
+
+### 4.12 Catchment labels
+
+Using HydroRIVERS, matching every sample to its nearest reach and propagating downstream:
+
+```
+samples within 2 km of a deposit      1,397
+  whose reach drains it               1,141  (81.7%)
+  whose reach does not                  256  (18.3%)
+```
+
+The distance rule is wrong on 18% of positives. On a common evaluation set, the catchment label is
+slightly better (AUC 0.892 against 0.883) and uses 2.4x more positives — but the true holdout barely
+moves (3.4x to 3.2x). The mislabelled samples were never driving the score.
+
+---
+
+## 5. Discussion
+
+Three things follow.
+
+**The evaluation choice dominates the feature choice, by an order of magnitude.** Task definition
+(−0.184), distance thresholds (−0.092), transfer regime (−0.11 to −0.055), block size (−0.049) and
+split scheme (+0.046) all exceed every feature-engineering result (+0.013 at best, −0.016 at worst) and
+the model choice (−0.008). If effort is finite, it belongs in how the task is defined and validated.
+
+**Spatial cross-validation is necessary but not sufficient.** It removes the leakage that random splits
+introduce, and it is the number Santibañez-Leal calls honest. But a holdout that withholds the deposits
+themselves halves the apparent skill again. A prospectivity paper reporting spatial CV alone is still
+overstating what the map can do.
+
+**Transferability is a property of the deposit type.** Porphyry Cu transfers across a border at 0.796;
+VMS does not transfer usefully anywhere. Deposits whose footprint is small relative to the sampling
+resolution cannot be found by this class of method, and the learning curve says this is a data-density
+limit rather than a modelling one.
+
+---
+
+## 6. Limitations
+
+1. The catchment label uses the nearest reach rather than a full flow-accumulation model, and lake
+   sediments (9,180 samples) are pooled with stream sediments despite more diffuse catchments.
+2. Block cross-validation removes autocorrelation leakage but not the pooling bias that spatial
+   leave-pair-out cross-validation corrects. The latter is a better estimator and was not implemented.
+3. The WoE baseline is a plain implementation (equal-frequency bins, Laplace smoothing). Fuzzy or
+   regularised variants would score higher, shrinking the reported margin.
+4. Cross-survey comparability was assessed only by per-element median ratios. No reference materials,
+   no detection-limit alignment, no model of digestion effects.
+5. There is no quantitative model linking deposit size to sampling resolution. The Ni-Cu failure is
+   explained qualitatively; a detection-probability curve would be more useful.
+6. Only 115 blocks at 1°; within-block correlation remains.
+
+---
+
+## 7. Conclusion
+
+On a fully public dataset covering an entire jurisdiction, the number that a prospectivity map is
+usually judged by is inflated three times over. Random cross-validation is the best-known and the
+smallest of the three. Withholding the deposits themselves costs more. And almost everything an
+analyst might add to the model — ratios, geology, anomalies, better labels — changes the score by less
+than the noise.
+
+What survives is narrower and more useful: a map with a stated coverage guarantee that finds roughly
+one known deposit per three sites checked in the top 17% of the area, applied only to deposit types
+whose footprint the sampling density can actually resolve.
+
+---
+
+## Data and code availability
+
+Data: BC Geological Survey GeoFile 2020-08; DataBC MINFILE; USGS OFR 2004-1001; USGS MRDS; HydroRIVERS
+v1.0. Code, figures and every number in this manuscript: https://github.com/beici-dev/bc-prospectivity
+(MIT). CPU only, roughly six minutes end to end; a GitHub Actions workflow re-runs the pipeline on every
+push and fails if the headline AUC drops below 0.85.
+
+## References
+
+1. Santibañez-Leal, F. (2026). ProspectMap: The Two Ways a Mineral Prospectivity Map Lies, Quantified
+   on the Real US Mississippi-Valley-Type Belt. Zenodo. doi:10.5281/zenodo.21519008
+2. Lawley, C. J. M. et al. (2022). Ore Geology Reviews. doi:10.1016/j.oregeorev.2021.104635
+3. Bonham-Carter, G. F. (1994). Geographic Information Systems for Geoscientists.
+4. Agterberg, F. P. & Cheng, Q. (2002). Conditional independence test for Weights-of-Evidence modeling.
+5. Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial,
+   hierarchical, or phylogenetic structure. Ecography.
+6. Rodriguez-Galiano, V. et al. (2015). Machine learning predictive models for mineral prospectivity.
+7. GispoCoding / Geological Survey of Finland. eis_toolkit. https://github.com/GispoCoding/eis_toolkit
