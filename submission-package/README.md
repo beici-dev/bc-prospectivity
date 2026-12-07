@@ -1,0 +1,137 @@
+# Three inflations in spatial machine learning
+
+**Random cross-validation overstates the skill of a spatially autocorrelated model. This repository
+measures by how much, on two unrelated tasks with public data, and shows that "report spatial
+cross-validation" is not a well-defined instruction either.**
+
+All data public. All code here. CPU only, about six minutes end to end. A GitHub Actions workflow
+re-runs the pipeline on every push.
+
+---
+
+## The four results
+
+### 1. The inflation is reproducible across unrelated domains
+
+| | Mineral prospectivity (BC) | UCI Covertype |
+| --- | ---: | ---: |
+| Random 5-fold CV | 0.931 | 0.940 |
+| Spatial block CV | 0.881 | 0.899 |
+| **Inflation** | **+0.050** | **+0.041** |
+
+Two unrelated feature sets (60 geochemical elements vs 50 topographic and soil variables), two unrelated
+label processes, the same magnitude. The Covertype gap resamples to **+0.0413, 95% CI [+0.0347, +0.0484]**,
+positive in all 300 block-bootstrap replicates.
+
+`src/52_covertype.py` · `src/53_covertype_ci.py` · `src/99_reproduce.py`
+
+### 2. Spatial CV is a family of numbers, not a number
+
+Holding data, features and model fixed and changing **only the block size**:
+
+| Covertype block | Spatial CV AUC | Inflation |
+| ---: | ---: | ---: |
+| 1,000 rows | 0.933 | +0.007 |
+| 5,000 | 0.898 | +0.041 |
+| 50,000 | 0.829 | **+0.111** |
+
+The two ends do not overlap: **+0.0413 [+0.0347, +0.0484]** against **+0.1107 [+0.0886, +0.1437]**. A
+factor of sixteen, from one design choice.
+
+British Columbia shows the same shape, 0.036 at 0.5° to 0.085 at 3°.
+
+**Two papers using the same data and model can differ by more than 0.07 AUC on that choice alone, and
+the field has no convention for which point to quote.**
+
+`src/54_covertype_blocks.py` · `src/61_block_ci.py` · `figures/block_size_curve.png`
+
+### 3. Withholding the targets costs more than the split choice
+
+Excluding every sample within 25 km of all 195 known ore-grade deposits and retraining:
+
+| Evaluation | Top-10% capture | Lift over random |
+| --- | ---: | ---: |
+| In-region spatial CV | 62.7% | **6.3x** |
+| True holdout | 34.2% | **3.4x** |
+
+Roughly half the reported skill — a larger loss than the random-versus-spatial gap itself.
+
+`src/23_holdout.py`
+
+### 4. Autocorrelated predictors alone do not produce the inflation
+
+The result we did not expect. Six synthetic experiments, twenty seeds each:
+
+| Generative setting | Inflation |
+| --- | ---: |
+| Autocorrelated predictors, label fully determined by them | **-0.003 to +0.001** |
+| Add an unobserved autocorrelated component | +0.008 to +0.018 |
+| Long-range structure | +0.005 to +0.012 |
+| 3 to 60 smooth continuous predictors | +0.000 to +0.006 |
+| **Categorical location-encoding predictors + unobserved component** | **+0.028 (100% of 80 runs positive)** |
+
+**Data can be strongly spatially autocorrelated and still give an honest random-CV estimate**, provided
+the predictors fully determine the label. What produces the inflation is predictors that encode *where
+you are* while leaving part of the label's spatial structure unexplained.
+
+`src/60_simulation_replicates.py`
+
+---
+
+## Also in here
+
+- **Detection limits are model-dependent.** Trees are rank-invariant: handling below-detection values
+  changes AUC by -0.001. Logistic regression loses 0.031. `src/06_linear_check.py`
+- **You need about 480 positive samples.** The learning curve has a knee there; below it almost every
+  other result is a sample-size artefact. `src/19_learning_curve.py`
+- **Feature engineering moves the number less than the noise.** Five attempts, -0.016 to +0.013.
+  `src/05_ablation.py` · `src/41_stratigraphy_full.py`
+- **A hand-written Weights of Evidence baseline loses by 0.229 AUC — but not because of conditional
+  independence.** Cutting sixty correlated layers to eight curated ones made it slightly *worse*
+  (0.659 to 0.643). The deficit is the additive functional form. `src/40_wof_fair.py`
+- **Quantile mapping, a standard cross-survey harmonisation technique, makes transfer worse**
+  (0.625 to 0.449 on one deposit type). Absolute thresholds transfer better than rank thresholds.
+  `src/45_quantile_map.py`
+- **Ten percent local labels recover cross-border transfer** (epithermal 0.620 to 0.775, skarn 0.598 to
+  0.780). The bottleneck is label availability, not feature harmonisation. `src/46_fewshot.py`
+
+---
+
+## The engineering
+
+```bash
+python src/00_download.py      # public data: BCGS, DataBC, USGS, HydroRIVERS
+python src/99_reproduce.py     # every headline number in the manuscript
+```
+
+- `src/prospectivity/` — small library: label construction, feature assembly, spatial CV, metrics
+- `src/50_*` to `src/61_*` — the experiments behind the manuscript
+- `MANUSCRIPT.docx` / `MANUSCRIPT.pdf` — 20 pages, 19 tables, 4 figures, 28 references
+- `COVER-LETTER.md`
+
+A one-line sanity check runs in CI: if the headline AUC drops below 0.85 the build fails.
+
+---
+
+## Honest notes
+
+Two numbers in earlier drafts of this work were wrong and were corrected in public: the magmatic Ni-Cu
+score (0.529, quoted as chance, was produced by a non-standard configuration; the standard one gives
+0.619) and the deposit-type ranking (block-bootstrap intervals overlap across five of six families, so
+only porphyry Cu is reliably best). Both corrections are recorded in `RESULTS.md`.
+
+The synthetic reproduction identifies sufficient conditions, not necessary ones, and its mean gap (0.027)
+sits below the empirical range.
+
+`RESULTS.md` has 22 batches of experiments including every negative result. `PROTOCOL.md` has the
+fourteen checks this project applies to itself. `LITERATURE.md` positions the work against the closest
+published tool.
+
+---
+
+## Data
+
+BC Regional Geochemical Survey (BCGS GeoFile 2020-08) · MINFILE (DataBC) · USGS National Geochemical
+Survey · USGS MRDS · HydroRIVERS v1.0 · UCI Covertype. All public.
+
+MIT licensed.
