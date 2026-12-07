@@ -196,6 +196,42 @@ asked both questions.**
 
 ---
 
+## I tried one more feature. It does not help either, and that is the point
+
+Exploration geochemistry does not usually work with absolute concentrations. It works with anomalies
+relative to a local background — the classic two-level framework of regional background plus local
+anomaly.
+
+So I computed, for every element and every sample, the log ratio against the median of its 50 nearest
+neighbours:
+
+| Features | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| Absolute concentrations | 0.876 | 62.7% |
+| Local anomalies only | 0.802 | 46.4% |
+| Both | 0.887 | 64.6% |
+
+Anomalies alone are *worse* by 0.074 — absolute concentrations carry regional-scale information
+(which terrane, what background) that the anomaly discards.
+
+The combination looks best. But:
+
+```
+absolute    95% CI [0.849, 0.902]
+combined    95% CI [0.861, 0.911]
+```
+
+**The intervals overlap almost completely. The +0.011 is inside the noise.**
+
+Add the earlier two: geological ratios +0.003, stratigraphy +0.005. **Three feature engineering
+attempts, none of them significant.**
+
+Meanwhile the random-split inflation (0.046) and the strict-label collapse (0.184) sit far outside
+the intervals.
+
+**So when you read "adding feature X significantly improved performance", ask for the confidence
+interval first.**
+
 ## Ranked by effect size
 
 | Intervention | AUC change |
