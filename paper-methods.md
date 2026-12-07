@@ -210,6 +210,27 @@ so the discrepancy is not a location-scale shift. And restricting to comparable 
 **Before claiming a model transfers between regions, compare per-element medians between the two
 surveys.** It costs minutes and it separates geological difference from analytical difference.
 
+There is a second-order trap, and it is not usually mentioned. **The harmonization filter is not
+deposit-type-neutral.** Running four families through the same 12 comparable elements and the same
+spatial folds:
+
+| Family | 12 comparable elements | All 60 elements | Cost of harmonization |
+| --- | ---: | ---: | ---: |
+| **Epithermal** | **0.671** | **0.789** | **-0.118** |
+| VMS | 0.542 | 0.569 | -0.027 |
+| Porphyry Cu | 0.844 | 0.867 | -0.023 |
+
+Epithermal systems are found through Au-Ag-As-Sb-Hg-Se-Te-Ba. Almost none of those survive the
+harmonization filter, which leaves Cu and Zn. Porphyry Cu keeps Cu and Zn, which are close to what it
+needs anyway.
+
+So a transferability ranking computed on one shared feature set silently penalises the families whose
+pathfinders were discarded. The cross-country ranking (porphyry 0.796, epithermal 0.625, skarn 0.613)
+is real, but part of the epithermal drop is the feature set rather than the border.
+
+**Check how many of each deposit type's characteristic pathfinders survive harmonization before
+comparing transferability across types.**
+
 ### Check 7. Where does your method fail?
 
 Same pipeline, six deposit families:
