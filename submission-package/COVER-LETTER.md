@@ -1,6 +1,6 @@
-[Full name]
-Independent researcher, [City], [Country]
-[Email] · ORCID [0000-0000-0000-0000]
+beici-dev
+Independent researcher
+z1215565586@gmail.com
 
 [Date]
 
@@ -93,7 +93,6 @@ Thank you for considering the manuscript.
 
 Yours sincerely,
 
-[Full name]
+beici-dev
 Independent researcher
-ORCID [0000-0000-0000-0000]
-[Email]
+z1215565586@gmail.com
