@@ -1,5 +1,16 @@
 # 用 6 万条公开化探数据找矿：四个坑，和一次有价值的失败
 
+> **English abstract.** I mapped porphyry-Cu prospectivity across British Columbia using public
+> stream-sediment geochemistry (65,008 samples) and the provincial mineral occurrence database
+> (15,142 records). Under 1-degree spatial block cross-validation the model reaches AUC 0.879; the
+> top 10% of ranked area captures 63% of known occurrences. Four methodological traps are quantified
+> with controlled ablations: random splits inflate AUC by 0.040, detection-limit handling matters only
+> for non-tree models, hand-crafted geological ratios add almost nothing to gradient-boosted trees, and
+> strict labels are too sparse to train on but essential for honest reporting. The same pipeline applied
+> to six deposit families succeeds for large-footprint types and fails at chance level for magmatic
+> Ni-Cu, where the deposit size is far below the sampling resolution.
+
+
 我用 BC 省公开的区域化探数据和矿床数据库，做了一次斑岩铜矿的成矿预测。公开数据、纯 CPU、可复现。
 
 结论先放前面：**AUC 0.879，圈定 10% 的面积能覆盖 63% 的已知矿床。** 但真正值得写的是过程中踩到的四个坑，以及第六类矿床上的彻底失败。
