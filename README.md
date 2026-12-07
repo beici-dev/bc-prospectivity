@@ -1,3 +1,49 @@
+# Mineral prospectivity from public geochemistry
+
+Predicting porphyry-Cu occurrences in British Columbia from stream-sediment geochemistry.
+Public data, reproducible, CPU only.
+
+**Result: AUC 0.879 under spatial block CV. The top 10% of ranked area captures 63% of known occurrences
+(6.3x lift over random). On the strict subset of producers and developed prospects, AUC 0.858.**
+
+## What is here
+
+| | |
+| --- | --- |
+| Data | 65,008 RGS samples x 133 analytical columns (BCGS GeoFile 2020-08), 15,142 MINFILE occurrences (DataBC) |
+| Features | 60 elements (one method per element, detection limits handled) + 26 geological log-ratios |
+| Labels | within 2 km of an occurrence = positive, beyond 10 km = negative, buffer discarded |
+| Validation | 1 deg x 1 deg spatial block CV, 5-fold GroupKFold |
+| Model | HistGradientBoosting, class-balanced |
+
+## Six deposit families
+
+| Family | n | AUC | top-10% capture | strict-subset AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Porphyry Cu | 1,813 | 0.879 | 63.0% | 0.858 |
+| Orogenic Au | 1,029 | 0.818 | 45.4% | 0.862 |
+| VMS | 352 | 0.779 | 40.8% | 0.707 |
+| Skarn | 612 | 0.766 | 41.9% | 0.834 |
+| Epithermal Au-Ag | 421 | 0.761 | 44.3% | 0.746 |
+| Magmatic Ni-Cu-PGE | 144 | 0.529 | 24.6% | 0.479 |
+
+Magmatic Ni-Cu fails at chance level. That is not a tuning problem: stream-sediment samples integrate
+catchments of tens of km2, while these sulphide bodies are tens to hundreds of metres across. The signal
+is diluted before it ever reaches the sample.
+
+## Four methodological findings
+
+1. **Spatial CV matters most.** Random splits inflate AUC by **+0.040**.
+2. **Detection-limit handling is model-dependent.** Trees: -0.001. Logistic regression: -0.031.
+   Trees only care about rank, so replacing a constant with another constant changes nothing.
+3. **Hand-crafted geological ratios barely help trees** (+0.003). GBDTs learn the interaction themselves.
+4. **Strict labels cannot train, but must be reported.** Training on 117 strict positives gives 0.695;
+   training on loose labels and evaluating on strict deposits gives 0.858.
+
+---
+
+## 中文说明
+
 # 矿产预测：BC 省水系沉积物化探 → 矿床出现概率
 
 用公开的地球化学数据预测矿床位置。纯 CPU 可复现。
