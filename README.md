@@ -1,0 +1,79 @@
+# 矿产预测：BC 省水系沉积物化探 → 矿床出现概率
+
+用公开的地球化学数据预测矿床位置。纯 CPU 可复现。
+
+**主要结果：斑岩铜 AUC 0.879，圈定 10% 面积覆盖 63% 的已知矿床。**
+
+## 快速开始
+
+```powershell
+pip install -r requirements.txt
+
+# 1. 下载数据（约 60 MB）
+python src/00_download.py
+
+# 2. 依次运行
+python src/01_profile.py        # 数据体检：覆盖率、未检出率
+python src/02_labels.py         # 计算样点到矿床的距离
+python src/03_features.py       # 特征矩阵：元素 + 地质比值
+python src/04_baseline.py       # 基线模型
+python src/05_ablation.py       # 2x2 消融
+python src/06_linear_check.py   # 线性模型对照
+python src/07_ratio_label.py    # 比值 × 标签 对照
+python src/08_transfer.py       # 宽松训练 → 严格评估
+python src/09_drop_test.py      # 特征剔除实验
+python src/10_families.py       # 六类矿床
+python src/11_map.py            # 成矿预测图
+python src/12_capture_curve.py  # 捕获曲线
+```
+
+## 数据
+
+| 数据 | 来源 | 规模 |
+| --- | --- | --- |
+| 区域化探 RGS | [BCGS GeoFile 2020-08](https://cmscontent.nrs.gov.bc.ca/geoscience/PublicationCatalogue/GeoFile/BCGS_GF2020-08.zip) | 65,008 样 × 193 列 |
+| 矿床数据库 MINFILE | [DataBC](https://catalogue.data.gov.bc.ca/dataset/minfile-mineral-occurrence-database) | 15,142 处 |
+| 全国化探（对照） | [USGS OFR 2004-1001](https://mrdata.usgs.gov/ngs/) | 74,408 点 |
+
+## 结果
+
+### 斑岩铜（L01–L04）
+
+| 指标 | 数值 |
+| --- | --- |
+| AUC（空间分块 CV） | 0.879 |
+| 圈定 5% 面积捕获 | 48.8% |
+| 圈定 10% 面积捕获 | 63.0% |
+| 圈定 20% 面积捕获 | 77.0% |
+| 严格矿床子集 AUC | 0.858 |
+
+![预测图](figures/map_prospectivity.png)
+![捕获曲线](figures/capture_curve.png)
+
+### 六类矿床
+
+| 类型 | 矿床数 | AUC | 10%捕获 | 严格子集 AUC |
+| --- | ---: | ---: | ---: | ---: |
+| 斑岩铜 | 1,813 | 0.879 | 63.0% | 0.858 |
+| 造山型金 | 1,029 | 0.818 | 45.4% | 0.862 |
+| VMS | 352 | 0.779 | 40.8% | 0.707 |
+| 矽卡岩 | 612 | 0.766 | 41.9% | 0.834 |
+| 浅成低温金银 | 421 | 0.761 | 44.3% | 0.746 |
+| 岩浆型镍铜 | 144 | 0.529 | 24.6% | 0.479 |
+
+## 四个方法学结论
+
+1. **空间分块交叉验证**是必须的。随机划分虚高 **+0.040 AUC**。
+2. **未检出处理的代价是模型相关的**：树模型 −0.001，逻辑回归 −0.031。
+3. **手工地质比值对树模型无效**（+0.003），价值在可解释性和线性模型。
+4. **严格标签不能用来训练**（117 个正样本 → 0.695），但必须用来报告（宽松训练 → 严格评估 0.858）。
+
+详见 [RESULTS.md](RESULTS.md)，科普版见 [article-prospectivity.md](article-prospectivity.md)。
+
+## 已知缺陷
+
+1. 水系沉积物代表汇水盆地，不是一个点。距离阈值只是粗略替代，正确做法需要 DEM 流向。
+2. 湖泊沉积物（9,180 个）与河流沉积物混用。
+3. 空间块只有 115 个，1°×1° 的块内仍可能有相关性。
+4. 未使用地质图信息（`STRAT` 字段可用但未用）。
+5. 岩浆型镍铜上的失败（AUC 0.529）是尺度问题，不是调参能解决的。
