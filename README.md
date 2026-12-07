@@ -3,8 +3,19 @@
 Predicting porphyry-Cu occurrences in British Columbia from stream-sediment geochemistry.
 Public data, reproducible, CPU only.
 
-**Result: AUC 0.879 under spatial block CV. The top 10% of ranked area captures 63% of known occurrences
-(6.3x lift over random). On the strict subset of producers and developed prospects, AUC 0.858.**
+Two label definitions, both measured end to end:
+
+| Label | Spatial CV AUC | Top-10% capture | **True-holdout lift** |
+| --- | ---: | ---: | ---: |
+| Within 2 km of an occurrence | 0.876 [0.847, 0.903] | 62.7% | **3.4x** |
+| On a reach downstream of one, <=5 km | 0.888 [0.864, 0.909] | 56.7% | **3.2x** |
+
+The catchment label is more defensible and scores slightly better in cross-validation, but the
+prospective skill — measured by withholding every deposit — is unchanged. Refining the label fixed 18%
+of positives without moving the number that matters.
+
+**The honest headline is the holdout: about 3.3x lift over random, not the 6.3x a cross-validated
+score suggests.**
 
 ## What is here
 
