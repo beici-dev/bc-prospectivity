@@ -111,6 +111,7 @@ python src/15_transfer_models.py # 区域迁移 + 模型对比
 
 ![预测图](figures/map_prospectivity.png)
 ![捕获曲线](figures/capture_curve.png)
+![特征重要性与效果排序](figures/importance_and_effects.png)
 
 ### 六类矿床
 
