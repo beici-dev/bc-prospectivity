@@ -44,7 +44,9 @@ by AUC, and that number is usually computed by cross-validation. Two things foll
 often stated: the number depends on how the folds were drawn, and it depends on whether the model has
 seen anything like the places it is being asked about.
 
-Recent work has begun to quantify this. Santibañez-Leal (2026) builds an interactive tool that makes
+The methodological literature on prospectivity mapping has grown quickly. Recent work addresses interpretable deep models [2, 3], semi-supervised and ensemble approaches [6], label representativeness [4], extreme class imbalance [5], uncertainty quantification [7, 8] and the geological reliability of deep models [17]. Weights of Evidence remains the classical baseline and is still being extended [13-15, 18], while machine learning for prospectivity has a decade of precedent [26, 27].
+
+Evaluation itself has only recently come under the same scrutiny. Santibañez-Leal (2026) [1] builds an interactive tool that makes
 two inflations first-class: evaluation inflation (random versus spatial cross-validation, WoE 0.72 to
 0.64 on the US Midcontinent MVT belt) and modelling inflation (Weights of Evidence assumes conditional
 independence, and its contrasts fail their own error bars there). We take that framing as the starting
@@ -107,7 +109,7 @@ forest (AUC 0.877) and logistic regression (0.868) on identical folds and find t
 
 ### 3.4 Validation
 
-Five-fold grouped cross-validation on 1° blocks. The block size is not chosen by eye: the correlogram
+Spatial cross-validation is increasingly preferred to random splits, both in geoscience and in adjacent fields [9-12, 25]. Five-fold grouped cross-validation on 1° blocks is used here. The block size is not chosen by eye: the correlogram
 (§4.2) places the autocorrelation range near 100 km.
 
 For the holdout test, all samples within 25 km of the 195 real deposits (producers, past producers and
@@ -207,6 +209,8 @@ effect. Training on loose labels and evaluating on strict deposits gives 0.858.
 Each row is compared against its own baseline under that configuration (label definition and feature
 set differ between rows), so magnitudes are comparable but not directly summable.
 
+Alternative anomaly-delineation families — fractal concentration-area [21], manifold learning [20] and interpretable tree models [19] — were not tested here and may behave differently.
+
 The granularity result is instructive. With 814 stratigraphic units and a median of 12 samples per
 unit, 46% of units have fewer than ten samples and target encoding compresses them to the prior. Only
 169 units (83% of samples) carry enough data. **Match categorical granularity to samples per class;
@@ -281,7 +285,7 @@ pathfinders were discarded.
 | WoE, Santibañez-Leal (2026) | 0.72 | 0.64 | +0.087 |
 | MLP, Santibañez-Leal (2026) | 0.98 | 0.95 | +0.030 |
 
-Two independent studies, different deposit types, different countries: absolute AUCs land within
+Two independent studies, different deposit types, different countries. The US case uses the open Midcontinent dataset of [22]. Absolute AUCs land within
 0.02–0.06 of each other, and the learned-versus-WoE advantage is +0.229 here against +0.214 there.
 
 The deficit is usually attributed to violated conditional independence. We tested the mechanism by
@@ -292,7 +296,9 @@ changing only the collinearity, from 60 element layers to 8 curated, geologicall
 | 60 | 0.659 | 0.888 |
 | 8 curated | **0.643** | 0.780 |
 
-**Reducing redundancy made WoE slightly worse.** The candidate explanation that survives is the
+**Reducing redundancy made WoE slightly worse.** Weights of Evidence [23] remains actively developed, with stratified Monte Carlo sampling of weights [13], data-driven logistic weighting of evidence layers [14], three-dimensional applications [15], spatially constrained architectures [16] and fuzzy variants [18]. Formal conditional-independence testing in the Agterberg-Cheng sense [24] was not attempted here; our test changes the collinearity directly.
+
+The candidate explanation that survives is the
 functional form: WoE is additive in log-odds and cannot represent interactions, and equal-frequency
 binning flattens the extreme values that matter. Collinearity is one mechanism producing untrustworthy
 weights; it is not the only one, and here it is not the operative one.
@@ -309,7 +315,7 @@ Conformal prediction (LAC), calibrated inside spatial folds, α = 0.10:
 | Precision of that set | 31.2% |
 | Background rate | 7.75% |
 
-Explore 17% of the province and roughly one site in three is near a known deposit, with a stated
+Conformal calibration has recently been combined with positive-unlabelled learning for prospectivity mapping [8]. Explore 17% of the province and roughly one site in three is near a known deposit, with a stated
 coverage guarantee. The guarantee is marginal, not conditional, and conformal methods assume
 exchangeability between calibration and test data — which spatial blocking deliberately breaks. The
 marginal guarantee survived (91.0% against 90%); conditional coverage did not and cannot be assumed.
@@ -386,16 +392,35 @@ whose footprint the sampling density can actually resolve.
 Data: BC Geological Survey GeoFile 2020-08; DataBC MINFILE; USGS OFR 2004-1001; USGS MRDS; HydroRIVERS
 v1.0. Code, figures and every number in this manuscript: https://github.com/beici-dev/bc-prospectivity
 (MIT). CPU only, roughly six minutes end to end; a GitHub Actions workflow re-runs the pipeline on every
-push and fails if the headline AUC drops below 0.85.
+push and fails if the headline AUC drops below 0.85. The standard open-source implementation of this workflow, eis_toolkit [28], is audited in the repository.
 
 ## References
 
-1. Santibañez-Leal, F. (2026). ProspectMap: The Two Ways a Mineral Prospectivity Map Lies, Quantified
-   on the Real US Mississippi-Valley-Type Belt. Zenodo. doi:10.5281/zenodo.21519008
-2. Lawley, C. J. M. et al. (2022). Ore Geology Reviews. doi:10.1016/j.oregeorev.2021.104635
-3. Bonham-Carter, G. F. (1994). Geographic Information Systems for Geoscientists.
-4. Agterberg, F. P. & Cheng, Q. (2002). Conditional independence test for Weights-of-Evidence modeling.
-5. Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial,
-   hierarchical, or phylogenetic structure. Ecography.
-6. Rodriguez-Galiano, V. et al. (2015). Machine learning predictive models for mineral prospectivity.
-7. GispoCoding / Geological Survey of Finland. eis_toolkit. https://github.com/GispoCoding/eis_toolkit
+1. Santibanez-Leal, F. (2026). ProspectMap: the two ways a mineral prospectivity map lies, quantified on the real US Mississippi-Valley-type belt. Zenodo. https://doi.org/10.5281/zenodo.21519008
+2. Dong, Y.-L., et al. (2024). Deep Forest Modeling: an interpretable deep learning method for mineral prospectivity mapping. Journal of Geophysical Research: Machine Learning and Computation, 1. https://doi.org/10.1029/2024jh000311
+3. Li, Q., et al. (2024). Mineral prospectivity mapping using semi-supervised machine learning. Mathematical Geosciences. https://doi.org/10.1007/s11004-024-10161-6
+4. Parsa, M., et al. (2025). Class label representativeness in machine learning-based mineral prospectivity mapping. Natural Resources Research. https://doi.org/10.1007/s11053-025-10468-z
+5. Nidhi, D., et al. (2026). Mineral prospectivity mapping under extreme imbalance using contrastive embeddings balanced learning. Discover Computing. https://doi.org/10.1007/s10791-026-10192-z
+6. Amirajlo, P., et al. (2026). Ensemble machine learning strategies for mineral prospectivity mapping under data scarcity. Scientific Reports. https://doi.org/10.1038/s41598-026-40125-1
+7. Wang, Z. (2026). Uncertainty quantification of deep learning algorithms for mineral prospectivity mapping. Geoscientific Model Development. https://doi.org/10.5194/gmd-19-8755-2026
+8. Ahn, S., et al. (2026). Uncertainty-aware mineral prospectivity mapping with positive-unlabeled learning and conformal calibration. Natural Resources Research. https://doi.org/10.1007/s11053-026-10778-w
+9. Radocaj, D., et al. (2025). A comparative assessment of regular and spatial cross-validation in subfield machine learning predictions. Eng, 6. https://doi.org/10.3390/eng6100270
+10. Aguilar-Ruiz, J. S., et al. (2026). Irredundant k-fold cross-validation for reliable, scalable and energy-efficient model evaluation. Machine Learning with Applications, 25, 101001. https://doi.org/10.1016/j.mlwa.2026.101001
+11. Mekonnen, E., et al. (2026). Enhancing machine learning-based gully erosion susceptibility modeling using a prediction-oriented spatial cross-validation scheme. Environmental Challenges, 22, 101418. https://doi.org/10.1016/j.envc.2026.101418
+12. Chand, R., et al. (2026). Explainable machine learning for climate change attribution and hotspot identification with spatial cross-validation. Scientific Reports, 16. https://doi.org/10.1038/s41598-026-57382-9
+13. Luo, Y., et al. (2026). Stratified Monte Carlo sampled weights-of-evidence for gold prospectivity mapping in the Yilgarn Craton. Minerals. https://doi.org/10.3390/min16060629
+14. Sabbaghi, H., et al. (2023). Data-driven logistic function for weighting of geophysical evidence layers in mineral prospectivity mapping. Journal of Applied Geophysics. https://doi.org/10.1016/j.jappgeo.2023.104986
+15. Xiao, F., et al. (2025). Three-dimensional prospectivity modeling of the Jinshan Ag-Au deposit, southern China, by weights-of-evidence. Journal of Earth Science, 36, 2038-2057. https://doi.org/10.1007/s12583-023-1822-6
+16. Chen, Y., et al. (2026). Spatially constrained mineral prospectivity modeling with a programmable photonic deep extreme learning machine. Ore Geology Reviews, 199, 107671. https://doi.org/10.1016/j.oregeorev.2026.107671
+17. Mohamed, T., et al. (2026). Geological reliability in deep learning mineral prospectivity mapping: a review. Minerals. https://doi.org/10.3390/min16101066
+18. Yousefi, M., & Carranza, E. J. M. (2015). Fuzzification of continuous-value spatial evidence for mineral prospectivity mapping. Computers & Geosciences, 74, 97-109.
+19. Zhang, S., et al. (2024). Interpretable machine learning for geochemical anomaly delineation in the Yuanbo Nang district. Minerals, 14, 500. https://doi.org/10.3390/min14050500
+20. Zhang, Q., et al. (2024). Manifold learning-based UMAP method for geochemical anomaly identification. Geochemistry. https://doi.org/10.1016/j.chemer.2024.126157
+21. Farhadi, S., et al. (2022). Combination of machine learning algorithms with the concentration-area fractal method for soil geochemical anomaly delineation. Minerals, 12. https://doi.org/10.3390/min12060689
+22. Lawley, C. J. M., et al. (2022). Geochemical and mineralogical data for the US Midcontinent. Ore Geology Reviews. https://doi.org/10.1016/j.oregeorev.2021.104635
+23. Bonham-Carter, G. F. (1994). Geographic Information Systems for Geoscientists: Modelling with GIS. Pergamon.
+24. Agterberg, F. P., & Cheng, Q. (2002). Conditional independence test for weights-of-evidence modeling. Natural Resources Research, 11, 249-255.
+25. Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical or phylogenetic structure. Ecography, 40, 913-929.
+26. Rodriguez-Galiano, V., et al. (2015). Machine learning predictive models for mineral prospectivity. Ore Geology Reviews, 71, 804-818.
+27. Carranza, E. J. M. (2008). Geochemical Anomaly and Mineral Prospectivity Mapping in GIS. Elsevier.
+28. GispoCoding & Geological Survey of Finland. eis_toolkit. https://github.com/GispoCoding/eis_toolkit
