@@ -424,6 +424,45 @@ The mechanism is identical in both domains: spatial autocorrelation means a rand
 identical observations on both sides of the fence, and the model is credited with skill it does not have
 on unseen ground.
 
+### 4.12 Spatial cross-validation is a family of numbers, not a number
+
+Every result above that reports a "spatial CV" score implicitly reports one point on a curve. Changing
+only the block size, with the same data, features and model, moves both the score and the measured
+inflation:
+
+**British Columbia, porphyry Cu** (random CV fixed at 0.931)
+
+| Block | Blocks | Spatial CV AUC | Inflation |
+| ---: | ---: | ---: | ---: |
+| 0.5° | 418 | 0.895 | +0.036 |
+| 1.0° | 115 | 0.876 | +0.055 |
+| 2.0° | 38 | 0.867 | +0.064 |
+| 3.0° | 20 | 0.846 | +0.085 |
+
+**Covertype** (random CV fixed at 0.940)
+
+| Block | Blocks | Spatial CV AUC | Inflation |
+| ---: | ---: | ---: | ---: |
+| 1,000 rows | 582 | 0.933 | +0.007 |
+| 2,000 | 291 | 0.924 | +0.016 |
+| 5,000 | 117 | 0.898 | +0.041 |
+| 10,000 | 59 | 0.879 | +0.061 |
+| 20,000 | 30 | 0.856 | +0.084 |
+| 50,000 | 12 | 0.829 | +0.111 |
+
+The inflation is a **monotone function of the block size**, and the range is large: 0.036 to 0.085 in
+British Columbia, 0.007 to 0.111 on Covertype - a factor of sixteen. Small blocks still leak; the
+estimate converges downward as blocks grow, until there are too few blocks left to estimate anything.
+
+**This is the most consequential finding in this paper, and it cuts against the usual advice.** "Report
+spatial cross-validation" is not a well-defined instruction. Reported without the block size and the
+reason for it, a spatial CV score is an arbitrary point on this curve, and two papers using the same
+data and model can differ by more than 0.07 AUC on that choice alone.
+
+The discipline that follows is the one used here: derive the block size from the measured
+autocorrelation range (the correlogram of §4.2), report the curve rather than a point, and say which
+point is being quoted.
+
 ### 4.13 Catchment labels
 
 Using HydroRIVERS, matching every sample to its nearest reach and propagating downstream:
