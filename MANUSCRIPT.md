@@ -276,6 +276,41 @@ Epithermal systems are found through Au-Ag-As-Sb-Hg-Se-Te-Ba; almost none surviv
 transferability ranking computed on one shared feature set silently penalises the families whose
 pathfinders were discarded.
 
+### 4.9 What actually fixes cross-border transfer
+
+Two candidate fixes were tested on the same labels and folds.
+
+**Quantile mapping does not work.** Mapping each US element onto the BC distribution by its own
+percentile removes the scale difference by construction, so every element becomes usable:
+
+| Family | 12 comparable elements | Quantile-mapped, 44 elements |
+| --- | ---: | ---: |
+| Porphyry Cu | 0.796 | **0.719** |
+| Epithermal Au-Ag | 0.625 | **0.449** |
+
+Both got worse, the epithermal by 0.18. The reason is instructive: the model learns absolute thresholds
+("Cu above 120 ppm"), and quantile mapping converts them into rank thresholds ("Cu in the local top
+5%"). The top 5% of US copper is not where US porphyries are, because the two regions have different
+backgrounds. Absolute thresholds transfer better than rank thresholds when the regional distributions
+genuinely differ.
+
+**A small number of local labels does work.** Adding a fraction of the US labels to the BC training
+set, with the evaluation always on US spatial blocks that never entered training:
+
+| Family | BC only | +10% US labels | +25% | +50% |
+| --- | ---: | ---: | ---: | ---: |
+| Porphyry Cu | 0.790 | 0.645 | 0.758 | **0.791** |
+| Epithermal Au-Ag | 0.620 | **0.775** | 0.714 | 0.727 |
+| Skarn | 0.598 | **0.780** | 0.799 | 0.786 |
+
+Epithermal gains 0.155 and skarn 0.182 from a tenth of the local labels. Porphyry dips at 10% because
+it already transfers well (0.790) and a small, upweighted local sample mostly adds variance; by 50% it
+returns to 0.791.
+
+**The bottleneck for cross-border transfer is label availability, not feature harmonisation.** Effort
+spent curating comparable elements buys less than a field campaign that assays a few dozen local
+samples.
+
 ### 4.10 Weights of Evidence: the deficit is not collinearity
 
 | Method | Random CV | Spatial CV | Inflation |
@@ -350,10 +385,13 @@ introduce, and it is the number Santibañez-Leal calls honest. But a holdout tha
 themselves halves the apparent skill again. A prospectivity paper reporting spatial CV alone is still
 overstating what the map can do.
 
-**Transferability is a property of the deposit type.** Porphyry Cu transfers across a border at 0.796;
-VMS does not transfer usefully anywhere. Deposits whose footprint is small relative to the sampling
-resolution cannot be found by this class of method, and the learning curve says this is a data-density
-limit rather than a modelling one.
+**Transferability is a property of the deposit type, but it is a floor, not a ceiling.** Porphyry Cu
+crosses a border at 0.796 with no local data; epithermal and skarn reach only 0.62 and 0.60. That
+ranking is real. What is not fixed is the level: a tenth of the local labels lifts epithermal to 0.775
+and skarn to 0.780, so the limiting factor is how many local assays exist, not how the elements were
+harmonised. Deposits whose footprint is small relative to sampling resolution remain hard - magmatic
+Ni-Cu is the weakest family at 0.619 even in-province - and the learning curve says that is a
+data-density limit rather than a modelling one.
 
 ---
 
