@@ -1,4 +1,4 @@
-# What a prospectivity map is worth: three inflations, measured on 65,000 stream-sediment samples from British Columbia
+# Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover
 
 *Draft manuscript. All numbers regenerate from https://github.com/beici-dev/bc-prospectivity*
 
@@ -6,10 +6,10 @@
 
 ## Abstract
 
-Machine-learning prospectivity maps are routinely published with area-under-curve values above 0.9.
-Using 65,008 stream-sediment geochemical samples and 15,142 mineral occurrences from British Columbia,
-all public, we measure how much of that number is a property of the map rather than of the geology. We
-identify three inflations and quantify each.
+Spatially autocorrelated data are routinely modelled with randomly drawn cross-validation folds, and the number that is reported as the model's skill is inflated every time.
+We measure three such inflations on two unrelated tasks with public data: mineral prospectivity from
+65,008 stream-sediment samples and 15,142 occurrences in British Columbia, and forest cover from 581,012
+survey points in the UCI Covertype benchmark.
 
 *Evaluation inflation.* Replacing a random split with 1-degree spatial blocks moves AUC from 0.931 to
 0.881 for porphyry Cu; Moran's I of the target is 0.680 and the spatial correlogram does not reach zero
@@ -52,7 +52,7 @@ two inflations first-class: evaluation inflation (random versus spatial cross-va
 independence, and its contrasts fail their own error bars there). We take that framing as the starting
 point and ask three further questions:
 
-1. Is spatial cross-validation the honest number, or is it still optimistic?
+1. Is spatial cross-validation the honest number, or is it still optimistic, and does the answer depend on the field?
 2. Why exactly does Weights of Evidence underperform a learned classifier? Is it the conditional
    independence assumption, as commonly assumed, or something else?
 3. Does the answer transfer across deposit types and across national borders, and if not, why not?
@@ -379,6 +379,50 @@ Conformal calibration has recently been combined with positive-unlabelled learni
 coverage guarantee. The guarantee is marginal, not conditional, and conformal methods assume
 exchangeability between calibration and test data — which spatial blocking deliberately breaks. The
 marginal guarantee survived (91.0% against 90%); conditional coverage did not and cannot be assumed.
+
+### 4.14 The same three inflations in an unrelated domain
+
+A claim about evaluation practice is only useful if it generalises beyond the field where it was found.
+The identical protocol was therefore run on UCI Covertype: 581,012 forest survey points, 50 topographic
+and soil predictors, target = Spruce/Fir against all other cover types (36.5% positive). This is a
+standard machine-learning benchmark, not a geoscience dataset, and it shares only one property with the
+prospectivity task: observations that are close together are not independent.
+
+Row order in Covertype is spatially continuous - elevation correlates 0.98 at lag 1 and 0.33 at lag 100 -
+so 5,000-row contiguous blocks serve as spatial blocks, giving 117 of them.
+
+| Inflations | Prospectivity (BC) | Covertype |
+| --- | ---: | ---: |
+| Random CV | 0.931 | 0.940 |
+| Spatial block CV | 0.881 | 0.899 |
+| **Evaluation inflation** | **+0.050** | **+0.041** |
+
+The Covertype gap resamples to +0.0413 with a 95% interval of [+0.0346, +0.0484], positive in all 300
+block-bootstrap replicates. **Two unrelated domains, two unrelated feature sets, and the same inflation
+of four to five points.** This is not a property of geochemistry; it is a property of evaluating any
+spatially autocorrelated classifier with random folds.
+
+The second inflation also reproduces, and is larger. Training on one wilderness area and testing on
+another:
+
+| Train | Test | Test positives | AUC | PR-AUC | Base rate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Wild 1 | Wild 3 | 87,528 | 0.793 | 0.609 | 0.346 |
+| Wild 3 | Wild 1 | 105,717 | 0.682 | 0.566 | 0.405 |
+| Wild 3 | Wild 2 | 18,595 | 0.562 | 0.682 | 0.622 |
+| Wild 1 | Wild 2 | 18,595 | **0.399** | **0.550** | 0.622 |
+
+One transfer lands **below chance (0.399)** and below the base rate on precision (0.550 against 0.622) -
+the model would have done better predicting the regional average. Blocked cross-validation reported 0.899
+for this same task.
+
+The third inflation behaves the same way. Removing three hillshade features changes AUC by +0.0003;
+dropping forty soil-type features, the largest single block of predictors, costs 0.147. Feature choice
+matters less than the evaluation design, and removing a third of the columns can be free.
+
+The mechanism is identical in both domains: spatial autocorrelation means a random split places nearly
+identical observations on both sides of the fence, and the model is credited with skill it does not have
+on unseen ground.
 
 ### 4.13 Catchment labels
 
