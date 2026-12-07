@@ -3,8 +3,8 @@ title: "Three inflations in spatial machine learning: measured in mineral prospe
 message: "If you use this code or these measurements, please cite this repository."
 type: software
 authors:
-  - name: "TODO: family name, given name"
-    orcid: "TODO: 0000-0000-0000-0000"
+  - name: "beici-dev"
+    email: "z1215565586@gmail.com"
 repository-code: "https://github.com/beici-dev/bc-prospectivity"
 license: MIT
 keywords:
