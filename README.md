@@ -41,9 +41,14 @@ is diluted before it ever reaches the sample.
 4. **Strict labels cannot train, but must be reported.** Training on 117 strict positives gives 0.695;
    training on loose labels and evaluating on strict deposits gives 0.858.
 
-Ranked by effect size: label definition (-0.184) > CV scheme (+0.040) > geology features (+0.005)
-> hand-crafted ratios (+0.003) > detection-limit handling (0.000 for trees). **How you validate matters
-more than what you add.**
+Ranked by effect size: label definition (-0.184) > cross-region transfer (-0.11 to -0.055) >
+block size (-0.049) > distance thresholds (-0.092) > geology features (+0.005) > model choice (-0.008)
+> hand-crafted ratios (+0.003) > detection-limit handling (0.000 for trees). **How you define and
+validate the task matters more than what you add or which model you use.**
+
+Transfer check: training on the southern half and predicting the northern half gives AUC 0.821;
+the reverse gives 0.766. A plain logistic regression matches the gradient-boosted tree (0.868 vs 0.876),
+so the signal is in the data and the evaluation, not the algorithm.
 
 ---
 
@@ -128,3 +133,5 @@ python src/12_capture_curve.py  # 捕获曲线
 3. 空间块只有 115 个，1°×1° 的块内仍可能有相关性。
 4. 未使用地质图信息（`STRAT` 字段可用但未用）。
 5. 岩浆型镍铜上的失败（AUC 0.529）是尺度问题，不是调参能解决的。
+6. 同区域 AUC 0.876，但跨区域迁移只有 0.77–0.82。前者是拟合能力，后者才是泛化能力。
+7. 结论对块大小和距离阈值敏感（AUC 0.824–0.925），单点结果应给出区间。
