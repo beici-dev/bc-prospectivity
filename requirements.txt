@@ -1,0 +1,8 @@
+pandas>=2.0
+numpy>=1.26
+openpyxl>=3.1
+pyarrow>=14
+scikit-learn>=1.4
+python-shapefile>=2.3
+dbfread>=2.0
+matplotlib>=3.8
