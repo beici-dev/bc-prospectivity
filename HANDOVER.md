@@ -6,6 +6,19 @@
 
 ## 一、现在的状态
 
+### 新增：上游开源贡献
+
+**[GispoCoding/eis_toolkit#528](https://github.com/GispoCoding/eis_toolkit/issues/528)**
+"Support spatial (grouped) cross-validation in the ML learners"
+
+芬兰地质调查局 EIS 工作流背后的库，这个领域最主流的开源实现。
+它的四种验证方式全部非空间，默认随机划分。issue 里放了本项目的实测对比
+（0.931 vs 0.881 AUC），附二十行改法，并提出愿意提 PR。
+
+**这是第一条真正意义上的上游贡献。** 下一步：等维护者表态，再决定是否提 PR。
+
+
+
 ### 已完成
 
 | 东西 | 位置 | 状态 |
