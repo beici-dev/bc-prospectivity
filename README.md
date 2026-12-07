@@ -153,6 +153,18 @@ python src/15_transfer_models.py # 区域迁移 + 模型对比
 **A reusable checklist of eight self-checks for spatial prediction is in
 [PROTOCOL.md](PROTOCOL.md)** — each item carries the measured cost of skipping it.
 
+### Compared with the standard tool
+
+[`GispoCoding/eis_toolkit`](https://github.com/GispoCoding/eis_toolkit) is the open-source library
+behind the EIS QGIS plugin and the most complete implementation of this workflow. It covers more
+ground than this repository — Weights of Evidence, fuzzy overlay, P-A curves — but all four of its
+validation options (`split`, `kfold_cv`, `skfold_cv`, `loo_cv`) are non-spatial, and the default is a
+random `train_test_split`.
+
+On the same data that is worth **0.931 versus 0.881 AUC**, and roughly a factor of two in apparent
+prospective skill. The audit, with a suggested twenty-line change, is in
+[AUDIT-eis-toolkit.md](AUDIT-eis-toolkit.md).
+
 Full details in [RESULTS.md](RESULTS.md). Write-ups:
 
 - [article-en.md](article-en.md) - English, the four traps and the Ni-Cu failure
