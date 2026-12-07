@@ -40,7 +40,7 @@ score suggests.**
 | VMS | 352 | 0.779 | 40.8% | 0.707 |
 | Skarn | 612 | 0.766 | 41.9% | 0.834 |
 | Epithermal Au-Ag | 421 | 0.761 | 44.3% | 0.746 |
-| Magmatic Ni-Cu-PGE | 144 | 0.529 | 24.6% | 0.479 |
+| Magmatic Ni-Cu-PGE | 144 | 0.619 | 25.4% | 0.562 |
 
 Magmatic Ni-Cu fails at chance level. That is not a tuning problem: stream-sediment samples integrate
 catchments of tens of km2, while these sulphide bodies are tens to hundreds of metres across. The signal
@@ -141,7 +141,7 @@ python src/15_transfer_models.py # 区域迁移 + 模型对比
 | VMS | 352 | 0.779 | 40.8% | 0.707 |
 | 矽卡岩 | 612 | 0.766 | 41.9% | 0.834 |
 | 浅成低温金银 | 421 | 0.761 | 44.3% | 0.746 |
-| 岩浆型镍铜 | 144 | 0.529 | 24.6% | 0.479 |
+| 岩浆型镍铜 | 144 | 0.619 | 25.4% | 0.562 |
 
 ## 四个方法学结论
 
@@ -178,6 +178,6 @@ Full details in [RESULTS.md](RESULTS.md). Write-ups:
 2. 湖泊沉积物（9,180 个）与河流沉积物混用。
 3. 空间块只有 115 个，1°×1° 的块内仍可能有相关性。
 4. 未使用地质图信息（`STRAT` 字段可用但未用）。
-5. 岩浆型镍铜上的失败（AUC 0.529）是尺度问题，不是调参能解决的。
+5. 岩浆型镍铜最弱（AUC 0.619，六类最低）。之前记录的 0.529 是配置不一致的产物，已修正。
 6. 同区域 AUC 0.876，但跨区域迁移只有 0.77–0.82。前者是拟合能力，后者才是泛化能力。
 7. 结论对块大小和距离阈值敏感（AUC 0.824–0.925），单点结果应给出区间。

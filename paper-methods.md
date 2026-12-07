@@ -242,7 +242,7 @@ Same pipeline, six deposit families:
 | VMS | 352 | 0.779 | 0.707 |
 | Skarn | 612 | 0.766 | 0.834 |
 | Epithermal Au-Ag | 421 | 0.761 | 0.746 |
-| **Magmatic Ni-Cu-PGE** | 144 | **0.529** | 0.479 |
+| **Magmatic Ni-Cu-PGE** | 144 | **0.619** | 0.562 |
 
 Ni-Cu fails at chance. Not a tuning problem: a porphyry system has an alteration halo kilometres
 across, while a magmatic sulphide body is tens to hundreds of metres across, and one sample integrates
