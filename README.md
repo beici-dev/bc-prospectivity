@@ -4,6 +4,8 @@
 measures by how much, on two unrelated tasks with public data, and shows that "report spatial
 cross-validation" is not a well-defined instruction either.**
 
+**Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
+
 All data public. All code here. CPU only, about six minutes end to end. A GitHub Actions workflow
 re-runs the pipeline on every push.
 
