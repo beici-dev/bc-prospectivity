@@ -4,6 +4,8 @@ import pandas as pd, numpy as np
 
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+(ROOT / "out").mkdir(exist_ok=True)
+(ROOT / "data").mkdir(exist_ok=True)
 DATA = ROOT / "data"
 OUT  = ROOT / "out"
 OUT.mkdir(exist_ok=True)

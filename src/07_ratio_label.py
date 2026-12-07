@@ -7,6 +7,8 @@ from sklearn.metrics import roc_auc_score
 
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+(ROOT / "out").mkdir(exist_ok=True)
+(ROOT / "data").mkdir(exist_ok=True)
 
 X  = pd.read_parquet(str(ROOT / "out" / "features2.parquet"))
 df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))

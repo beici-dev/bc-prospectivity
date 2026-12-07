@@ -4,7 +4,7 @@
 > stream-sediment geochemistry (65,008 samples) and the provincial mineral occurrence database
 > (15,142 records). Under 1-degree spatial block cross-validation the model reaches AUC 0.879; the
 > top 10% of ranked area captures 63% of known occurrences. Four methodological traps are quantified
-> with controlled ablations: random splits inflate AUC by 0.040, detection-limit handling matters only
+> with controlled ablations: random splits inflate AUC by 0.046, detection-limit handling matters only
 > for non-tree models, hand-crafted geological ratios add almost nothing to gradient-boosted trees, and
 > strict labels are too sparse to train on but essential for honest reporting. The same pipeline applied
 > to six deposit families succeeds for large-footprint types and fails at chance level for magmatic
@@ -63,10 +63,10 @@ LONG       = -119.94
 
 | 划分方式 | AUC | 圈定 10% 捕获 |
 | --- | ---: | ---: |
-| 空间分块交叉验证 | 0.877 | 63.4% |
-| 随机划分 | 0.917 | 71.3% |
+| 空间分块交叉验证 | 0.876 | 62.7% |
+| 随机划分 | 0.922 | 72.8% |
 
-**虚高 0.040 AUC。**
+**虚高 0.046 AUC。**
 
 相邻的化探样点高度相关——它们采样自相邻的汇水区，共享同一套地质背景。随机划分会把"邻居"放进测试集，等于让学生考他刚背过的题。
 
@@ -155,7 +155,7 @@ LONG       = -119.94
 | 干预 | AUC 变化 |
 | --- | ---: |
 | 训练标签用宽松 vs 严格（只剩 117 个正样本） | **−0.184** |
-| 交叉验证：空间分块 vs 随机划分 | **+0.040** |
+| 交叉验证：空间分块 vs 随机划分 | **+0.046** |
 | 加入地层特征 | +0.005 |
 | 加入 26 个地质比值 | +0.003 |
 | 未检出处理（树模型） | −0.001 |
