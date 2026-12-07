@@ -123,7 +123,7 @@ Same pipeline, different target:
 | VMS | 352 | 0.779 | 40.8% | 0.707 |
 | Skarn | 612 | 0.766 | 41.9% | **0.834** |
 | Epithermal Au-Ag | 421 | 0.761 | 44.3% | 0.746 |
-| Magmatic Ni-Cu-PGE | 144 | **0.529** | 24.6% | 0.479 |
+| Magmatic Ni-Cu-PGE | 144 | **0.619** | 25.4% | 0.562 |
 
 Two things stand out.
 
@@ -146,7 +146,7 @@ before it ever reaches the sample.**
 Signal-to-noise is worse still: these deposits sit in ultramafic rocks whose Ni and Cr background is
 already extreme, so anomaly and background barely separate.
 
-Same method. AUC 0.879 on porphyry, 0.529 on Ni-Cu. No amount of tuning closes that gap, because the
+Same method. AUC 0.876 on porphyry, 0.619 on Ni-Cu. No amount of tuning closes that gap, because the
 sampling resolution never had access to the information.
 
 ---

@@ -13,12 +13,16 @@ X  = pd.read_parquet(str(ROOT / "out" / "features2.parquet"))
 df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
 sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s  = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
+# 标准配置：只用水系/湖泊沉积物（与项目其余部分一致）
+s  = s[s.TYPE2.isin(["STRM","LAKE"])].reset_index(drop=True)
 mf = pd.read_csv(str(ROOT / "data" / "minfile.csv"), encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
 mf.columns=[c.strip() for c in mf.columns]
 for c in ("DEPOSIT_TYPE_CODE1","STATUS_DESCRIPTION"): mf[c]=mf[c].astype(str).str.strip()
 STRICT=("Producer","Past Producer","Developed Prospect")
 la, lo = s.LAT.to_numpy(), s.LONG.to_numpy()
-Xd = X.to_numpy(dtype=np.float32)
+# 标准配置：只用元素列，不含 26 个地质比值（R_ 前缀）
+COLS = [c for c in X.columns if not c.startswith("R_")]
+Xd = X[COLS].to_numpy(dtype=np.float32)
 
 def hav(a1,o1,a2,o2):
     R=6371.0; p1,p2=np.radians(a1),np.radians(a2)

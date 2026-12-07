@@ -24,7 +24,7 @@ context at two granularities, local-background anomalies, soft labels — change
 and +0.013, all within the 0.03 sampling noise. One of them (+0.043) turned out to be our own leakage.
 
 Applying the same pipeline to six deposit families shows the method is deposit-scale-dependent: AUC
-0.879 for porphyry Cu down to 0.529 for magmatic Ni-Cu, which is chance. The failure is explicable —
+0.876 for porphyry Cu down to 0.619 for magmatic Ni-Cu. The Ni-Cu weakness is explicable —
 a sulphide body tens of metres across cannot be detected by a survey sampling one site per 14 km².
 
 Crossing a national border requires harmonising analytical protocols, and this is not deposit-type
@@ -225,7 +225,7 @@ about 50 is a reasonable floor.**
 | VMS | 352 | 0.779 | 0.707 |
 | Skarn | 612 | 0.766 | 0.834 |
 | Epithermal Au-Ag | 421 | 0.761 | 0.746 |
-| Magmatic Ni-Cu-PGE | 144 | **0.529** | 0.479 |
+| Magmatic Ni-Cu-PGE | 144 | **0.619** | 0.562 |
 
 Ni-Cu is chance. A porphyry system has an alteration halo kilometres across; a magmatic sulphide body
 is tens to hundreds of metres across, and one sample integrates a catchment of several to tens of km².
