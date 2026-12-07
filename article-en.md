@@ -289,6 +289,42 @@ model you use.** That is true well beyond geology.
 
 ---
 
+## The most honest number in this project
+
+Every AUC above has an unstated caveat: the model has, to some degree, seen data near the deposits.
+Spatial block CV removes the same block, but samples around a deposit can still reach training through
+neighbouring blocks.
+
+A genuine prospective test should hide the target deposits entirely.
+
+So I removed **everything within 25 km of all 195 real deposits** (producers, past producers, developed
+prospects), trained on what was left, and asked the model to find them.
+
+| Metric | Value |
+| --- | ---: |
+| Holdout AUC | 0.856 |
+| Median percentile of real-deposit samples | **15.5%** |
+
+| Fraction of province selected | Real deposits covered | Lift over random |
+| --- | ---: | ---: |
+| 5% | 19.7% | 3.9x |
+| **10%** | **34.2%** | **3.4x** |
+| 20% | 59.0% | 3.0x |
+
+Compare:
+
+| Evaluation | Top-10% capture | Lift |
+| --- | ---: | ---: |
+| In-region spatial CV | 62.7% | **6.3x** |
+| **True holdout (deposits unseen)** | **34.2%** | **3.4x** |
+
+**Spatial cross-validation overstates prospective skill by roughly a factor of two.**
+
+The earlier number is not wrong — it measures how well this data can be fitted. But the only number
+that answers "would this help me find a new deposit" is 3.4x.
+
+Reporting 6.3x without 3.4x misleads the reader.
+
 ## What I did not solve
 
 **A stream sediment sample represents its upstream catchment, not a point.**
