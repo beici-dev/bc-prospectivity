@@ -216,25 +216,50 @@ unit, 46% of units have fewer than ten samples and target encoding compresses th
 169 units (83% of samples) carry enough data. **Match categorical granularity to samples per class;
 about 50 is a reasonable floor.**
 
-### 4.7 Deposit type determines whether the method works at all
+### 4.7 Deposit type determines how much of the map is usable
 
-| Family | Occurrences | AUC | Strict-subset AUC |
-| --- | ---: | ---: | ---: |
-| Porphyry Cu | 1,813 | 0.879 | 0.858 |
-| Orogenic Au | 1,029 | 0.818 | 0.862 |
-| VMS | 352 | 0.779 | 0.707 |
-| Skarn | 612 | 0.766 | 0.834 |
-| Epithermal Au-Ag | 421 | 0.761 | 0.746 |
-| Magmatic Ni-Cu-PGE | 144 | **0.619** | 0.562 |
+Six families, identical features, folds and model. Because the label definition is itself a degree of
+freedom, both are reported: positives by distance alone, and positives restricted to samples whose
+drainage actually reaches the occurrence. Intervals resample spatial blocks, not samples.
 
-Ni-Cu is chance. A porphyry system has an alteration halo kilometres across; a magmatic sulphide body
-is tens to hundreds of metres across, and one sample integrates a catchment of several to tens of km².
-The signal is diluted before it reaches the sample, and the ultramafic host raises the Ni-Cr background
-so contrast is poor. This is a scale mismatch, not a modelling failure, and no amount of tuning closes
-it.
+**Definition A: within 2 km, no drainage requirement**
 
-Note that orogenic gold and skarn score *higher* on their strict subsets than on loose labels — what a
-model finding ore rather than showings looks like.
+| Family | Positives | AUC | 95% CI | PR-AUC | P@10% | Base |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Porphyry Cu | 1,397 | 0.876 | [0.851, 0.900] | 0.290 | 17.9% | 2.9% |
+| Orogenic Au | 738 | 0.818 | [0.769, 0.857] | 0.075 | 6.5% | 1.4% |
+| VMS | 333 | 0.785 | [0.730, 0.827] | 0.024 | 2.2% | 0.6% |
+| Epithermal Au-Ag | 332 | 0.770 | [0.688, 0.830] | 0.065 | 2.6% | 0.6% |
+| Skarn | 339 | 0.756 | [0.685, 0.805] | 0.032 | 2.4% | 0.6% |
+| Magmatic Ni-Cu-PGE | 118 | 0.619 | [0.522, 0.749] | 0.006 | 0.5% | 0.2% |
+
+**Definition B: within 2 km and draining the occurrence**
+
+| Family | Positives | AUC | 95% CI |
+| --- | ---: | ---: | --- |
+| Porphyry Cu | 1,141 | 0.867 | [0.838, 0.895] |
+| Epithermal Au-Ag | 123 | 0.789 | [0.643, 0.860] |
+| Orogenic Au | 206 | 0.768 | [0.702, 0.830] |
+| Magmatic Ni-Cu-PGE | 60 | 0.739 | [0.584, 0.824] |
+| Skarn | 120 | 0.698 | [0.603, 0.761] |
+| VMS | 77 | 0.569 | [0.423, 0.762] |
+
+**Two things the intervals force us to say.**
+
+First, only one conclusion survives both definitions: **porphyry Cu is the best-served family.** The other
+five reorder between definitions, and under Definition A the intervals of VMS [0.730, 0.827], epithermal
+[0.688, 0.830] and skarn [0.685, 0.805] overlap almost completely. **A ranking of those five is not
+supported by these data.** Statements of the form "method X works for deposit type Y better than Z", which
+are common in this literature, need intervals of this kind before they mean anything.
+
+Second, AUC understates how much the families differ, because the positive rate differs. Reported as
+precision against the base rate, porphyry reaches a tenfold enrichment (0.290 against 0.029), orogenic gold
+fivefold, VMS fourfold and magmatic Ni-Cu threefold. **Every family carries signal; they differ in how
+much.** Framing Ni-Cu as a failure was wrong: at 0.619 with a 3x enrichment it is weak, not absent.
+
+The mechanism is still what the scale argument predicts - a porphyry system has an alteration halo
+kilometres across, a magmatic sulphide body tens to hundreds of metres, and one sample integrates a
+catchment of several to tens of km2 - but the data support "less signal", not "no signal".
 
 ### 4.8 Spatial transfer within the province
 
@@ -276,7 +301,7 @@ Epithermal systems are found through Au-Ag-As-Sb-Hg-Se-Te-Ba; almost none surviv
 transferability ranking computed on one shared feature set silently penalises the families whose
 pathfinders were discarded.
 
-### 4.9 What actually fixes cross-border transfer
+### 4.10 What actually fixes cross-border transfer
 
 Two candidate fixes were tested on the same labels and folds.
 
@@ -311,7 +336,7 @@ returns to 0.791.
 spent curating comparable elements buys less than a field campaign that assays a few dozen local
 samples.
 
-### 4.10 Weights of Evidence: the deficit is not collinearity
+### 4.11 Weights of Evidence: the deficit is not collinearity
 
 | Method | Random CV | Spatial CV | Inflation |
 | --- | ---: | ---: | ---: |
@@ -338,7 +363,7 @@ functional form: WoE is additive in log-odds and cannot represent interactions, 
 binning flattens the extreme values that matter. Collinearity is one mechanism producing untrustworthy
 weights; it is not the only one, and here it is not the operative one.
 
-### 4.11 An operational statement
+### 4.12 An operational statement
 
 Conformal prediction (LAC), calibrated inside spatial folds, α = 0.10:
 
@@ -355,7 +380,7 @@ coverage guarantee. The guarantee is marginal, not conditional, and conformal me
 exchangeability between calibration and test data — which spatial blocking deliberately breaks. The
 marginal guarantee survived (91.0% against 90%); conditional coverage did not and cannot be assumed.
 
-### 4.12 Catchment labels
+### 4.13 Catchment labels
 
 Using HydroRIVERS, matching every sample to its nearest reach and propagating downstream:
 
