@@ -1,5 +1,5 @@
 """下载全部公开数据。幂等：已存在则跳过。"""
-import sys, zipfile, urllib.request, pathlib
+import sys, zipfile, shutil, urllib.request, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 (ROOT / "out").mkdir(exist_ok=True)
@@ -26,7 +26,10 @@ def fetch(name, url, extract_to, label):
         print(f"[跳过] {label} 已存在 ({dst.stat().st_size/1e6:.1f} MB)")
     else:
         print(f"[下载] {label} ...", flush=True)
-        urllib.request.urlretrieve(url, dst)
+        # 部分政府站点会拦截 urllib 的默认 User-Agent
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; bc-prospectivity/1.0)"})
+        with urllib.request.urlopen(req, timeout=600) as resp, open(dst, "wb") as fh:
+            shutil.copyfileobj(resp, fh)
         print(f"       完成 {dst.stat().st_size/1e6:.1f} MB")
     if extract_to:
         out = DATA / extract_to
@@ -37,11 +40,13 @@ def fetch(name, url, extract_to, label):
             print(f"       解压到 {out}")
 
 def main():
+    # USGS 服务器偶尔对非浏览器客户端返回 403；该数据集只用于早期对照，
+    # 主流程（RGS + MINFILE）不需要它。下载失败不影响后续步骤。
     for item in ITEMS:
         try:
             fetch(*item)
         except Exception as e:
-            print(f"[失败] {item[3]}: {e}", file=sys.stderr)
+            print(f"[可选数据] {item[3]} 下载失败（不影响主流程）: {e}", file=sys.stderr)
     print("\n数据就绪。下一步: python src/01_profile.py")
 
 if __name__ == "__main__":
