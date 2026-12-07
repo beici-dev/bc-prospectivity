@@ -1,0 +1,239 @@
+# Finding porphyry copper with 65,000 public stream-sediment samples: four traps and one instructive failure
+
+I mapped porphyry-Cu prospectivity across British Columbia using only public data. The model reaches
+AUC 0.876 under spatial block cross-validation, and the top 10% of ranked area captures 62.7% of known
+occurrences — a 6.3x lift over random.
+
+But the headline number is the least interesting part. What follows is what I got wrong on the way
+there, each measured with a controlled ablation.
+
+---
+
+## The data
+
+| Dataset | Source | Size |
+| --- | --- | --- |
+| Regional Geochemical Survey | BCGS GeoFile 2020-08 | 65,008 samples, 133 analytical columns |
+| MINFILE occurrences | DataBC | 15,142 deposits and prospects |
+| National Geochemical Survey | USGS OFR 2004-1001 | 74,408 sites (pilot only) |
+
+The survey covers more than 80% of the province. The occurrence database carries a full genetic
+classification, which lets you model deposit types separately instead of a generic "ore / no ore".
+
+---
+
+## Trap 1: a negative sign means two different things
+
+Open the table and the first thing you see is this:
+
+```
+Mo_INA_PPM = -1        W_INA_PPM = -1        LONG = -119.94
+```
+
+The first two are **below detection limit**, and the absolute value is that limit. The third is a
+**west longitude**.
+
+I assumed this was fatal. It is not, and the ablation says so:
+
+| Model | Detection limits handled | Raw negatives | Difference |
+| --- | ---: | ---: | ---: |
+| Gradient-boosted trees | 0.876 | 0.877 | **+0.001** |
+| Logistic regression | 0.868 | 0.837 | **-0.031** |
+
+**Trees are immune.** They only care about the ordering of a feature, and replacing one constant
+with another constant moves no split point.
+
+So the widely repeated warning — never feed negative concentrations to a model — is true for linear
+models, neural networks, and anything distance-based. For gradient-boosted trees it is simply false.
+
+What *is* universal: if you take logs, `log(-1)` is NaN, and pandas will drop those rows without
+telling you. That is how detection limits become silent data loss.
+
+---
+
+## Trap 2: random splits are self-deception
+
+This is the one that matters.
+
+| Split | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| Spatial block CV | 0.876 | 62.7% |
+| Random CV | 0.922 | 72.8% |
+
+**An inflation of 0.046 AUC.**
+
+Adjacent stream-sediment samples drain adjacent catchments and share a geological setting. A random
+split puts neighbours in the test set — it lets the model memorise and call it skill.
+
+Almost all spatial data has this structure. A number produced with a random split is not evidence.
+
+---
+
+## Trap 3: hand-crafted geological ratios do very little for trees
+
+I built 26 ratios that any geochemist would reach for: K/Rb for fractionation, Sr/Y for an adakitic
+signature, Cu/Mo for porphyry zoning, Ba/Sr for alteration, plus Th/U, La/Yb and others.
+
+| Features | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| 60 elements | 0.876 | 62.7% |
+| 60 elements + 26 ratios | 0.879 | 63.0% |
+
+**+0.003.**
+
+A gradient-boosted tree already learns the interaction of two features on its own. Ratios earn their
+keep in *interpretation* and in *linear models* — not in tree scores.
+
+If a paper claims geological ratios significantly improved a gradient-boosted model, check the seeds.
+
+---
+
+## Trap 4: strict labels cannot train, but must be reported
+
+In the occurrence database, `Showing` accounts for about 70% of records. Many are a mineral stain on
+an outcrop. Treating a producing mine and a stain as the same positive teaches the model where rocks
+are, not where ore is.
+
+I tried training on strict labels only (producer, past producer, developed prospect):
+
+| Training labels | Evaluated on | AUC |
+| --- | --- | ---: |
+| Loose (all 1,813) | loose positives | 0.879 |
+| Loose (all 1,813) | **strict deposits (195)** | **0.858** |
+| Strict (195) | strict deposits | 0.695 |
+
+The third row looks like "better labels broke the model". It did not. **117 positive samples is simply
+not enough to train on.**
+
+The second row is the point: **a model trained on loose labels still reaches 0.858 on actual deposits.**
+It learned geology, not exploration history.
+
+**Protocol: train loose, report strict.**
+
+---
+
+## Six deposit families: where the method works and where it does not
+
+Same pipeline, different target:
+
+| Family | Occurrences | AUC | Top-10% capture | Strict-subset AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Porphyry Cu | 1,813 | **0.879** | 63.0% | 0.858 |
+| Orogenic Au | 1,029 | 0.818 | 45.4% | **0.862** |
+| VMS | 352 | 0.779 | 40.8% | 0.707 |
+| Skarn | 612 | 0.766 | 41.9% | **0.834** |
+| Epithermal Au-Ag | 421 | 0.761 | 44.3% | 0.746 |
+| Magmatic Ni-Cu-PGE | 144 | **0.529** | 24.6% | 0.479 |
+
+Two things stand out.
+
+**First:** orogenic gold and skarn score *higher* on the strict deposits than on the loose labels
+(0.862 vs 0.818; 0.834 vs 0.766). That is what a model finding ore rather than showings looks like.
+
+**Second:** magmatic Ni-Cu fails at chance level.
+
+---
+
+## Why Ni-Cu fails: a scale mismatch, not a modelling problem
+
+A porphyry copper system has an alteration halo kilometres across. Potassic, phyllic and propylitic
+zones spread out far enough that a stream-sediment sample almost cannot avoid the anomaly.
+
+A magmatic sulphide body is tens to hundreds of metres across. The survey samples one site per
+14 km², and each sample integrates a catchment of several to tens of km². **The signal is diluted
+before it ever reaches the sample.**
+
+Signal-to-noise is worse still: these deposits sit in ultramafic rocks whose Ni and Cr background is
+already extreme, so anomaly and background barely separate.
+
+Same method. AUC 0.879 on porphyry, 0.529 on Ni-Cu. No amount of tuning closes that gap, because the
+sampling resolution never had access to the information.
+
+---
+
+## How stable are these numbers
+
+A reviewer will ask why 2 km and 10 km. Fair question.
+
+**Block size:**
+
+| Block | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| 0.5° | 0.895 | 65.7% |
+| 1.0° | 0.876 | 62.7% |
+| 2.0° | 0.867 | 59.3% |
+| 3.0° | 0.846 | 55.0% |
+
+**Smaller blocks give higher AUC — that is leakage, not progress.** Smaller blocks put training and
+test blocks closer together. The 0.5° number is inflated; 0.846 at 3° is the conservative floor.
+
+**Distance thresholds:**
+
+| Positives | Negatives | AUC | Top-10% capture |
+| --- | --- | ---: | ---: |
+| ≤2 km | ≥5 km | 0.824 | 50.3% |
+| ≤2 km | ≥10 km | 0.876 | 62.7% |
+| ≤2 km | ≥20 km | 0.916 | 71.7% |
+| ≤5 km | ≥30 km | 0.925 | 49.9% |
+
+Push the background farther away and the task gets easier, because most of the planet genuinely has
+no deposit.
+
+**So the honest interval is AUC 0.824–0.925 and capture 49–72%.** My 2 km / 10 km choice sits in the
+middle, which is defensible — but **any prospectivity paper that reports a single number should be
+asked both questions.**
+
+---
+
+## Ranked by effect size
+
+| Intervention | AUC change |
+| --- | ---: |
+| Loose vs strict training labels (117 positives) | **-0.184** |
+| Cross-region vs in-region | -0.11 to -0.055 |
+| Distance thresholds (negatives 5 km vs 20 km) | -0.092 |
+| Block size (0.5° vs 3°) | -0.049 |
+| Cross-validation: spatial vs random | **+0.046** |
+| Geology features (stratigraphy) | +0.005 |
+| Model choice (GBDT vs logistic regression) | -0.008 |
+| Detection-limit handling (trees) | -0.001 |
+
+Two cross-checks support this ordering. Training on the southern half of the province and predicting
+the north gives AUC 0.821; the reverse gives 0.766 — above chance across 1,000 km, but well below the
+in-region 0.876. And a plain logistic regression matches the gradient-boosted tree (0.868 vs 0.876),
+so the signal lives in the data and the evaluation, not in the algorithm.
+
+**How you define and validate the task matters an order of magnitude more than what you add or which
+model you use.** That is true well beyond geology.
+
+---
+
+## What I did not solve
+
+**A stream sediment sample represents its upstream catchment, not a point.**
+
+I used the simplest possible labelling: a sample within 2 km of a deposit counts as positive. But a
+sample 5 km downstream of a deposit probably carries its geochemical signal just the same.
+
+Doing this properly needs flow direction from a DEM, tracing whether each sample actually drains the
+deposit. **That is the largest methodological gap here**, and the one most often skipped in this
+literature.
+
+---
+
+## Reproduce
+
+All code is in the repository. CPU only, about six minutes end to end.
+
+| Quantity | Value |
+| --- | --- |
+| Porphyry Cu AUC (spatial block CV) | 0.876 |
+| Top-10% capture | 62.7% |
+| Strict-deposit subset AUC | 0.858 |
+| Inflation from random splits | +0.046 |
+| Gain from hand-crafted ratios | +0.003 |
+
+---
+
+*Data: BC Geological Survey, DataBC, USGS. Method: HistGradientBoosting with 1° x 1° spatial block
+cross-validation.*

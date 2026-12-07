@@ -130,7 +130,10 @@ python src/15_transfer_models.py # 区域迁移 + 模型对比
 3. **手工地质比值对树模型无效**（+0.003），价值在可解释性和线性模型。
 4. **严格标签不能用来训练**（117 个正样本 → 0.695），但必须用来报告（宽松训练 → 严格评估 0.858）。
 
-详见 [RESULTS.md](RESULTS.md)，科普版见 [article-prospectivity.md](article-prospectivity.md)。
+Full details in [RESULTS.md](RESULTS.md). Write-ups:
+
+- [article-en.md](article-en.md) - English, the four traps and the Ni-Cu failure
+- [article-prospectivity.md](article-prospectivity.md) - Chinese
 
 ## 已知缺陷
 
