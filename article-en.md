@@ -232,6 +232,40 @@ the intervals.
 **So when you read "adding feature X significantly improved performance", ask for the confidence
 interval first.**
 
+## I found a leak in my own result
+
+The evidence says task definition matters most, so I tried a task-definition change: **soft labels**.
+Instead of discarding the 2-10 km buffer entirely, weight those samples by exp(-d/3) and let them
+train the model.
+
+First run:
+
+| Scheme | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| Hard labels (buffer discarded) | 0.884 | 63.6% |
+| Soft labels | **0.927** | **73.4%** |
+
+**+0.043 AUC and +9.7 percentage points** — larger than every feature-engineering attempt combined.
+
+Then I asked why the gain was so large, and found the problem was mine: the extra training samples in
+the 2-10 km buffer were **not excluded from the test folds' spatial blocks**. They sit right next to
+the test positives, so the model was being handed the answer.
+
+After the fix:
+
+| Scheme | AUC | Top-10% capture |
+| --- | ---: | ---: |
+| Hard labels | 0.884 | 63.6% |
+| Soft labels (blocks excluded) | 0.897 | 67.4% |
+
+**+0.043 became +0.013, back inside the noise.**
+
+A single methodological slip inflated the result by a factor of 3.3. It raised no error and gave no
+warning — it just made the number look better.
+
+**Every spatial prediction paper should be asked one question: are your training samples in the same
+spatial block as the locations you are predicting?**
+
 ## Ranked by effect size
 
 | Intervention | AUC change |
