@@ -113,6 +113,11 @@ python src/15_transfer_models.py # 区域迁移 + 模型对比
 ![捕获曲线](figures/capture_curve.png)
 ![特征重要性与效果排序](figures/importance_and_effects.png)
 
+![候选靶区](figures/prospective_targets.png)
+
+> The candidate areas cluster along known belts and scores decay with distance from known
+> occurrences. The model interpolates within known belts; it does not discover new ones.
+
 ### 六类矿床
 
 | 类型 | 矿床数 | AUC | 10%捕获 | 严格子集 AUC |
@@ -130,6 +135,9 @@ python src/15_transfer_models.py # 区域迁移 + 模型对比
 2. **未检出处理的代价是模型相关的**：树模型 −0.001，逻辑回归 −0.031。
 3. **手工地质比值对树模型无效**（+0.003），价值在可解释性和线性模型。
 4. **严格标签不能用来训练**（117 个正样本 → 0.695），但必须用来报告（宽松训练 → 严格评估 0.858）。
+
+**A reusable checklist of eight self-checks for spatial prediction is in
+[PROTOCOL.md](PROTOCOL.md)** — each item carries the measured cost of skipping it.
 
 Full details in [RESULTS.md](RESULTS.md). Write-ups:
 
