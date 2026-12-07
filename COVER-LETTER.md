@@ -1,6 +1,6 @@
-[Your name]
-[Affiliation]
-[Email] · [ORCID]
+[Full name]
+Independent researcher, [City], [Country]
+[Email] · ORCID [0000-0000-0000-0000]
 
 [Date]
 
@@ -70,6 +70,9 @@ differed between scripts; that inconsistency was found and removed, and the manu
 - The manuscript is not under consideration elsewhere and has not been published previously. A preprint
   may be posted to EarthArXiv; we will indicate the DOI here if so.
 - All authors have approved the submission and declare no competing interests.
+- The author is an independent researcher with no institutional affiliation. The work was carried out
+  using public data and open-source software only, and every result is reproducible from the public
+  repository without institutional resources; the pipeline runs on a CPU in about six minutes.
 - Data and code: https://github.com/beici-dev/bc-prospectivity (MIT). The manuscript contains a data and
   code availability statement naming every source.
 - The manuscript is [19] pages with [14] tables and [3] figures, and [28] references, of which 75% are
@@ -90,4 +93,7 @@ Thank you for considering the manuscript.
 
 Yours sincerely,
 
-[Your name]
+[Full name]
+Independent researcher
+ORCID [0000-0000-0000-0000]
+[Email]
