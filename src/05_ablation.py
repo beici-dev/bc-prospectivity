@@ -5,14 +5,17 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold, StratifiedKFold
 from sklearn.metrics import roc_auc_score
 
-X = pd.read_parquet(r"D:\geo\out\features.parquet")
-L = pd.read_parquet(r"D:\geo\out\labels.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+X = pd.read_parquet(str(ROOT / "out" / "features.parquet"))
+L = pd.read_parquet(str(ROOT / "out" / "labels.parquet"))
 cols = X.columns.tolist()
 Xa = np.ascontiguousarray(X.to_numpy(dtype=np.float32))
 y  = L.y.to_numpy().astype(int); g = L.block.to_numpy()
 
-raw = pd.read_parquet(r"D:\geo\data\litho.parquet")
-sd  = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
+raw = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+sd  = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s   = raw.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
 Xn = s[cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=np.float32)
 d = s.dist_por_km.to_numpy(); yn = np.full(len(s), -1); yn[d<=2]=1; yn[d>=10]=0
@@ -46,7 +49,7 @@ for name, Xd, yd, gg, sp in [
     t=time.time(); r=run(Xd, yd, gg, sp)
     print(f"{name:<18} AUC {r['auc']:.3f}   10%捕获 {r['cap10']*100:5.1f}%   提升 {r['lift10']:.2f}×   ({time.time()-t:.0f}s)")
     rows.append({"配置":name, **r})
-pd.DataFrame(rows).to_csv(r"D:\geo\out\ablation.csv", index=False, encoding="utf-8-sig")
+pd.DataFrame(rows).to_csv(str(ROOT / "out" / "ablation.csv"), index=False, encoding="utf-8-sig")
 A,B,C,D = rows
 print("\n=== 谁造成了虚高 ===")
 print(f"  未检出不处理（A→C）: {C['auc']-A['auc']:+.3f} AUC")

@@ -7,13 +7,16 @@ from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score
 
-X = pd.read_parquet(r"D:\geo\out\features.parquet")
-L = pd.read_parquet(r"D:\geo\out\labels.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+X = pd.read_parquet(str(ROOT / "out" / "features.parquet"))
+L = pd.read_parquet(str(ROOT / "out" / "labels.parquet"))
 cols = X.columns.tolist(); Xa = X.to_numpy(dtype=np.float64)
 y = L.y.to_numpy().astype(int); g = L.block.to_numpy()
 
-raw = pd.read_parquet(r"D:\geo\data\litho.parquet")
-sd  = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
+raw = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+sd  = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s   = raw.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
 Xn = s[cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=np.float64)
 d = s.dist_por_km.to_numpy(); yn = np.full(len(s), -1); yn[d<=2]=1; yn[d>=10]=0
@@ -40,4 +43,4 @@ print(f"  原值（负值当浓度）   : AUC {auc_raw:.3f}")
 print(f"  差距                 : {auc_raw-auc_log:+.3f}")
 pd.DataFrame([{"模型":"逻辑回归","处理":"log+DL/2", "auc":auc_log},
               {"模型":"逻辑回归","处理":"原值",     "auc":auc_raw}]).to_csv(
-    r"D:\geo\out\linear_check.csv", index=False, encoding="utf-8-sig")
+    str(ROOT / "out" / "linear_check.csv"), index=False, encoding="utf-8-sig")

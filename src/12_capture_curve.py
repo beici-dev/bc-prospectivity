@@ -5,11 +5,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-oof = np.load(r"D:\geo\out\oof_loose.npy")
-sd  = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
-df  = pd.read_parquet(r"D:\geo\data\litho.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+oof = np.load(str(ROOT / "out" / "oof_loose.npy"))
+sd  = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
+df  = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
 s   = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
-mf  = pd.read_csv(r"D:\geo\data\minfile.csv", encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
+mf  = pd.read_csv(str(ROOT / "data" / "minfile.csv"), encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
 mf.columns=[c.strip() for c in mf.columns]
 for c in ("DEPOSIT_TYPE_CODE1","STATUS_DESCRIPTION"): mf[c]=mf[c].astype(str).str.strip()
 
@@ -35,12 +38,12 @@ ax.legend(loc="lower left", fontsize=8, framealpha=0.25, facecolor="black", labe
 ax.set_facecolor("#08111c")
 cb = fig.colorbar(sc, ax=ax, shrink=0.72, pad=0.02); cb.set_label("Predicted probability")
 fig.tight_layout()
-fig.savefig(r"D:\geo\out\map_prospectivity.png", dpi=160, facecolor="#08111c")
+fig.savefig(str(ROOT / "out" / "map_prospectivity.png"), dpi=160, facecolor="#08111c")
 print("已存 map_prospectivity.png", flush=True)
 
 # 捕获曲线
 fig2, ax2 = plt.subplots(figsize=(6.2, 4.6))
-y = pd.read_parquet(r"D:\geo\out\labels.parquet").y.to_numpy().astype(int)
+y = pd.read_parquet(str(ROOT / "out" / "labels.parquet")).y.to_numpy().astype(int)
 o = np.argsort(-oof[ok]); yy = y[o]
 cum = np.cumsum(yy) / yy.sum()
 frac = np.arange(1, len(yy)+1) / len(yy)
@@ -53,5 +56,5 @@ for p in (5,10,20):
 ax2.set_xlabel("% of area ranked highest"); ax2.set_ylabel("% of known occurrences captured")
 ax2.set_title("Capture curve, porphyry family", fontsize=10)
 ax2.legend(fontsize=8); ax2.grid(alpha=0.3)
-fig2.tight_layout(); fig2.savefig(r"D:\geo\out\capture_curve.png", dpi=160)
+fig2.tight_layout(); fig2.savefig(str(ROOT / "out" / "capture_curve.png"), dpi=160)
 print("已存 capture_curve.png", flush=True)

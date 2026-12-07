@@ -4,11 +4,14 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-oof = np.load(r"D:\geo\out\oof_loose.npy")
-sd  = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
-df  = pd.read_parquet(r"D:\geo\data\litho.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+oof = np.load(str(ROOT / "out" / "oof_loose.npy"))
+sd  = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
+df  = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
 s   = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
-mf  = pd.read_csv(r"D:\geo\data\minfile.csv", encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
+mf  = pd.read_csv(str(ROOT / "data" / "minfile.csv"), encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
 mf.columns=[c.strip() for c in mf.columns]
 for c in ("DEPOSIT_TYPE_CODE1","STATUS_DESCRIPTION"): mf[c]=mf[c].astype(str).str.strip()
 ok = ~np.isnan(oof)
@@ -31,5 +34,5 @@ fig.text(0.5, 0.938, "out-of-fold predictions | spatial block CV (1 deg) | 65,00
          ha="center", fontsize=7.5, color="#9fb3c8")
 cb = fig.colorbar(sc, ax=ax, shrink=0.66, pad=0.02); cb.set_label("Predicted probability", color="white")
 cb.ax.yaxis.set_tick_params(color="white"); plt.setp(plt.getp(cb.ax.axes,"yticklabels"), color="white")
-fig.savefig(r"D:\geo\out\map_prospectivity.png", dpi=160, facecolor="#08111c", bbox_inches="tight")
+fig.savefig(str(ROOT / "out" / "map_prospectivity.png"), dpi=160, facecolor="#08111c", bbox_inches="tight")
 print("map fixed", flush=True)

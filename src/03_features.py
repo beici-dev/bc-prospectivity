@@ -1,9 +1,12 @@
 import io, sys, re, time
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 import pandas as pd, numpy as np
+
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 t0=time.time()
-df = pd.read_parquet(r"D:\geo\data\litho.parquet")
-sd = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
+df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s  = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
 ana = [c for c in df.columns if re.match(r"^[A-Za-z]{1,3}_(ICP|INA|AAS|FA|NAD|ISE|GRV|LIF)_", c)]
 recs=[]
@@ -41,5 +44,5 @@ print(f"比值 {len(built)} 个: {', '.join(built)}")
 print("缺失:", ", ".join(sorted(set(RATIOS)-set(built))))
 Xl = np.log(X.where(X>0))
 print("最终特征:", Xl.shape[1])
-Xl.to_parquet(r"D:\geo\out\features2.parquet", index=False)
+Xl.to_parquet(str(ROOT / "out" / "features2.parquet"), index=False)
 print(f"{time.time()-t0:.0f}s")

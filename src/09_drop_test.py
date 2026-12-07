@@ -4,10 +4,13 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score
 
-X  = pd.read_parquet(r"D:\geo\out\features2.parquet")
-L  = pd.read_parquet(r"D:\geo\out\labels.parquet")
-sd = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
-df = pd.read_parquet(r"D:\geo\data\litho.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+X  = pd.read_parquet(str(ROOT / "out" / "features2.parquet"))
+L  = pd.read_parquet(str(ROOT / "out" / "labels.parquet"))
+sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
+df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
 s  = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
 msk = (s.dist_por_km.to_numpy()<=2)|(s.dist_por_km.to_numpy()>=10)
 cols = [c for c in X.columns if not c.startswith("R_")]
@@ -42,6 +45,6 @@ res["全特征"]=cv_eval(cols,"全特征 60")
 res["去Ni"]=cv_eval([c for c in cols if c!="Ni_ICP_PPM"],"去 Ni")
 res["去镁铁组"]=cv_eval([c for c in cols if c not in ("Ni_ICP_PPM","V_ICP_PPM","Ti_ICP_PCT","Mg_ICP_PCT","Cr_ICP_PPM","Co_ICP_PPM")],"去 Ni+V+Ti+Mg+Cr+Co")
 res["只留Cu系"]=cv_eval([c for c in CU_SET if c in cols],"只留 Cu-Mo-Au-As-Sb-Ba-Sr-K-Rb-Th-U")
-pd.Series(res).to_csv(r"D:\geo\out\drop_test.csv", encoding="utf-8-sig")
+pd.Series(res).to_csv(str(ROOT / "out" / "drop_test.csv"), encoding="utf-8-sig")
 print("\n结论: 去掉镁铁组后 AUC 变化 = {0:+.3f}".format(res["去镁铁组"]-res["全特征"]), flush=True)
 print("      只用 11 个 Cu 系元素 AUC 变化 = {0:+.3f}".format(res["只留Cu系"]-res["全特征"]), flush=True)

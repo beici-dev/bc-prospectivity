@@ -2,8 +2,14 @@ import io, sys, time
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 import pandas as pd, numpy as np
 
-df  = pd.read_parquet(r"D:\geo\data\litho.parquet")
-mf  = pd.read_csv(r"D:\geo\data\minfile.csv", encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT  = ROOT / "out"
+OUT.mkdir(exist_ok=True)
+
+df  = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+mf  = pd.read_csv(str(ROOT / "data" / "minfile.csv"), encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
 mf.columns = [c.strip() for c in mf.columns]
 for c in ("DEPOSIT_TYPE_CODE1","STATUS_DESCRIPTION"):
     mf[c] = mf[c].astype(str).str.strip()
@@ -39,5 +45,5 @@ print(f"最近距离计算完成 {time.time()-t0:.0f}s")
 for r in (1,2,3,5,10):
     print(f"  距斑岩矿床 ≤{r:>2} km: {(mind<=r).sum():6d} 个样点")
 print("\n距离分位数:", np.round(np.percentile(mind,[1,5,25,50,75,95]),1))
-s[["MASTERID","LAT","LONG","TYPE2","dist_por_km"]].to_parquet(r"D:\geo\data\samples_dist.parquet", index=False)
-print("\n已存 D:\\geo\\data\\samples_dist.parquet")
+s[["MASTERID","LAT","LONG","TYPE2","dist_por_km"]].to_parquet(str(ROOT / "data" / "samples_dist.parquet"), index=False)
+print("\n已存", DATA / "samples_dist.parquet")

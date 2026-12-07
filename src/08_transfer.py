@@ -5,11 +5,14 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score
 
-X  = pd.read_parquet(r"D:\geo\out\features2.parquet")
-df = pd.read_parquet(r"D:\geo\data\litho.parquet")
-sd = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+X  = pd.read_parquet(str(ROOT / "out" / "features2.parquet"))
+df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s  = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
-mf = pd.read_csv(r"D:\geo\data\minfile.csv", encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
+mf = pd.read_csv(str(ROOT / "data" / "minfile.csv"), encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
 mf.columns=[c.strip() for c in mf.columns]
 for c in ("DEPOSIT_TYPE_CODE1","STATUS_DESCRIPTION"): mf[c]=mf[c].astype(str).str.strip()
 
@@ -50,4 +53,4 @@ print(f"AUC  strict-deposit vs background = {roc_auc_score(strict_pos[sel].astyp
 
 pos_all = (d_all<=2); sel2 = pos_all | bg
 print(f"AUC  loose-positive vs background  = {roc_auc_score(pos_all[sel2].astype(int), oof[sel2]):.3f}")
-np.save(r"D:\geo\out\oof_loose.npy", oof)
+np.save(str(ROOT / "out" / "oof_loose.npy"), oof)

@@ -2,7 +2,13 @@ import io, sys, re, collections
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 import pandas as pd, numpy as np
 
-df = pd.read_parquet(r"D:\geo\data\litho.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+OUT  = ROOT / "out"
+OUT.mkdir(exist_ok=True)
+
+df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
 print("形状:", df.shape)
 
 # 坐标检查
@@ -41,5 +47,5 @@ print(prof.nlargest(15, "pct")[["col","n","pct","dl"]].to_string(index=False, fl
 print("\n=== 覆盖最差的 10 个（样本数）===")
 print(prof.nsmallest(10, "n")[["col","n","pct"]].to_string(index=False, float_format=lambda x: f"{x:.1f}"))
 
-prof.to_csv(r"D:\geo\out\column_profile.csv", index=False, encoding="utf-8-sig")
-print("\n已写 D:\\geo\\out\\column_profile.csv")
+prof.to_csv(str(ROOT / "out" / "column_profile.csv"), index=False, encoding="utf-8-sig")
+print("\n已写", OUT / "column_profile.csv")

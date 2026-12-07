@@ -4,11 +4,14 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import roc_auc_score
 
-X  = pd.read_parquet(r"D:\geo\out\features2.parquet")
-df = pd.read_parquet(r"D:\geo\data\litho.parquet")
-sd = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+X  = pd.read_parquet(str(ROOT / "out" / "features2.parquet"))
+df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s  = df.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
-mf = pd.read_csv(r"D:\geo\data\minfile.csv", encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
+mf = pd.read_csv(str(ROOT / "data" / "minfile.csv"), encoding="utf-8-sig", skipinitialspace=True, low_memory=False)
 mf.columns=[c.strip() for c in mf.columns]
 for c in ("DEPOSIT_TYPE_CODE1","STATUS_DESCRIPTION"): mf[c]=mf[c].astype(str).str.strip()
 STRICT=("Producer","Past Producer","Developed Prospect")
@@ -59,5 +62,5 @@ for name, codes in FAM:
     print(f"{name:<20} 矿床 {len(g):4d} 严格 {len(gs):3d} 正 {int(ya.sum()):5d}  AUC {auc:.3f}  10%捕获 {cap*100:5.1f}%  严格子集AUC {auc_strict:.3f}", flush=True)
     rows.append({"family":name,"codes":",".join(codes),"n_occ":len(g),"n_strict":len(gs),
                  "n_pos":int(ya.sum()),"auc":auc,"cap10":cap,"auc_strict":auc_strict})
-pd.DataFrame(rows).to_csv(r"D:\geo\out\deposit_families.csv", index=False, encoding="utf-8-sig")
+pd.DataFrame(rows).to_csv(str(ROOT / "out" / "deposit_families.csv"), index=False, encoding="utf-8-sig")
 print("\n已存 deposit_families.csv", flush=True)

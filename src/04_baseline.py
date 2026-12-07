@@ -5,8 +5,11 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold, StratifiedKFold
 from sklearn.metrics import roc_auc_score
 
-X = pd.read_parquet(r"D:\geo\out\features.parquet")
-L = pd.read_parquet(r"D:\geo\out\labels.parquet")
+import pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+X = pd.read_parquet(str(ROOT / "out" / "features.parquet"))
+L = pd.read_parquet(str(ROOT / "out" / "labels.parquet"))
 Xa = np.ascontiguousarray(X.to_numpy(dtype=np.float32))
 y  = L.y.to_numpy().astype(int); g = L.block.to_numpy()
 print("X:", Xa.shape, " 正样本:", int(y.sum()), f"({y.mean()*100:.2f}%)", " 空间块:", len(np.unique(g)))
@@ -39,8 +42,8 @@ for p in (5,10,20):
     print(f"  圈定 {p:>2}% → 捕获 {res_sp[f'cap{p}']*100:5.1f}%   提升 {res_sp[f'lift{p}']:.1f}×")
 
 # 错误做法
-raw = pd.read_parquet(r"D:\geo\data\litho.parquet")
-sd  = pd.read_parquet(r"D:\geo\data\samples_dist.parquet")
+raw = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
+sd  = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
 s   = raw.merge(sd[["MASTERID","dist_por_km"]], on="MASTERID", how="inner")
 cols = X.columns.tolist()
 Xn = s[cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=np.float32)
@@ -54,6 +57,6 @@ for p in (5,10,20):
     print(f"  圈定 {p:>2}% → 捕获 {res_nv[f'cap{p}']*100:5.1f}%   提升 {res_nv[f'lift{p}']:.1f}×")
 
 pd.DataFrame([{"方式":"正确 DL/2+空间CV", **res_sp},{"方式":"错误 原值+随机CV", **res_nv}]).to_csv(
-    r"D:\geo\out\baseline_result.csv", index=False, encoding="utf-8-sig")
-np.save(r"D:\geo\out\oof_correct.npy", oof_sp)
+    str(ROOT / "out" / "baseline_result.csv"), index=False, encoding="utf-8-sig")
+np.save(str(ROOT / "out" / "oof_correct.npy"), oof_sp)
 print("\n已存结果")
