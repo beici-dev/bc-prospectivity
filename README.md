@@ -15,6 +15,7 @@ Public data, reproducible, CPU only.
 | Labels | within 2 km of an occurrence = positive, beyond 10 km = negative, buffer discarded |
 | Validation | 1 deg x 1 deg spatial block CV, 5-fold GroupKFold |
 | Model | HistGradientBoosting, class-balanced |
+| Geology context | stratigraphic unit adds +0.005 AUC (+2.7pp capture) |
 
 ## Six deposit families
 
@@ -39,6 +40,10 @@ is diluted before it ever reaches the sample.
 3. **Hand-crafted geological ratios barely help trees** (+0.003). GBDTs learn the interaction themselves.
 4. **Strict labels cannot train, but must be reported.** Training on 117 strict positives gives 0.695;
    training on loose labels and evaluating on strict deposits gives 0.858.
+
+Ranked by effect size: label definition (-0.184) > CV scheme (+0.040) > geology features (+0.005)
+> hand-crafted ratios (+0.003) > detection-limit handling (0.000 for trees). **How you validate matters
+more than what you add.**
 
 ---
 
