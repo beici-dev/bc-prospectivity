@@ -179,6 +179,37 @@ cross-region. Difficulty is ordered by how similar the held-out region is to the
 how many deposits it contains. A model transferred to a new region should be recalibrated on a small
 number of local known deposits rather than applied directly.
 
+### Check 6c. Can it cross a survey boundary?
+
+I trained on British Columbia and predicted in the United States, using USGS MRDS
+(376 porphyry-Cu occurrences) and the USGS National Geochemical Survey (74,408 sites).
+
+First, compare the two datasets element by element. Median ratio (US / BC):
+
+| Agree within 2x | Disagree by more than 10x |
+| --- | --- |
+| Fe, Mg, Zn, Co, Cu, Ni, Cr, Mn, Li, V, P, U | **Na 62x, Zr 65x, Sn 40x, Nb 35x, K 23x, Sb 19x, Rb 17x, Bi 160x** |
+
+This is not a unit error — Fe, Mg and Zn agree to within 15%. It is a difference in analytical
+protocol: partial digestions under-recover resistant minerals, so zirconium, potassium and sodium come
+out systematically low.
+
+Transfer results:
+
+| Setup | AUC |
+| --- | ---: |
+| Raw values, all 44 shared elements | 0.707 |
+| Per-dataset z-standardisation | 0.692 |
+| **Only the 12 elements that agree between surveys** | **0.801** |
+| Reference: in-province spatial CV | 0.876 |
+
+Three conclusions. The signal does transfer (0.707 is far above chance). Standardisation does not help,
+so the discrepancy is not a location-scale shift. And restricting to comparable elements recovers
+**+0.094**.
+
+**Before claiming a model transfers between regions, compare per-element medians between the two
+surveys.** It costs minutes and it separates geological difference from analytical difference.
+
 ### Check 7. Where does your method fail?
 
 Same pipeline, six deposit families:
