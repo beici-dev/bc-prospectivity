@@ -322,6 +322,24 @@ so the marginal guarantee survived here — but conditional coverage did not and
 Three model classes land within 0.011 of each other (GBDT 0.876, random forest 0.877, logistic
 regression 0.868). The signal is in the data and the evaluation, not the algorithm.
 
+**One comparison does separate cleanly, though.** A hand-written Weights of Evidence baseline (equal-
+frequency bins, Laplace smoothing) on the same spatial folds:
+
+| Config | Layers | WofE AUC | GBDT AUC |
+| --- | ---: | ---: | ---: |
+| All elements | 60 | 0.659 | **0.888** |
+| Curated, less redundant | 8 | 0.643 | 0.780 |
+
+I expected the conditional-independence assumption to explain the gap, and tested it by cutting from
+60 correlated layers to 8 geologically motivated ones. WofE got *worse*, not better.
+
+The real cause is the functional form: WofE is additive in log-odds and cannot represent interactions
+("high Cu **and** high Mo" scores the same as "high Cu, low Mo"), and equal-frequency binning flattens
+extreme values into the same bin as values just over the threshold. Trees handle both.
+
+That is a decomposable explanation rather than "machine learning beats the classical method" — and the
+baseline here is a plain implementation, not a fuzzy or regularised WofE, which would score higher.
+
 ---
 
 ## 5. A leak I made myself
