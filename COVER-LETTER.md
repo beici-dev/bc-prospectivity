@@ -1,6 +1,6 @@
 [Full name]
 Independent researcher, [City], [Country]
-[Email] · ORCID [0000-0000-0000-0000]
+z1215565586@gmail.com · ORCID [0000-0000-0000-0000]
 
 [Date]
 
@@ -96,4 +96,4 @@ Yours sincerely,
 [Full name]
 Independent researcher
 ORCID [0000-0000-0000-0000]
-[Email]
+z1215565586@gmail.com
