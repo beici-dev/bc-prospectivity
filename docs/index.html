@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three inflations in spatial machine learning</title>
+<meta name="description" content="Random cross-validation overstates the skill of spatially autocorrelated models. Measured on mineral prospectivity and forest cover: +0.050 and +0.041 AUC. The spatial CV score itself is a monotone function of the block size, ranging from 0.007 to 0.111.">
+<meta name="keywords" content="spatial cross-validation, data leakage, spatial autocorrelation, mineral prospectivity, geochemistry, model evaluation, block cross-validation, AUC inflation">
+<meta property="og:title" content="Three inflations in spatial machine learning">
+<meta property="og:description" content="Random CV overstates skill by 0.04-0.05 on two unrelated spatial tasks. Spatial CV is itself a family of numbers indexed by block size.">
+<style>
+:root{--ink:#111;--mute:#5a6672;--line:#e2e6ea;--accent:#0a6b7c;--warn:#8a1c1c;--bg:#fbfcfd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:1.05rem;margin:0 0 2rem}
+h2{font-size:1.18rem;margin:2.6rem 0 .8rem;letter-spacing:-.01em}
+h3{font-size:1rem;margin:1.6rem 0 .5rem;color:var(--accent)}
+p{margin:.7rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .6rem;text-align:left}
+th{font-weight:600;color:var(--mute);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code{background:#eef2f5;padding:.12em .38em;border-radius:4px;font-size:.88em}
+pre{background:#11212b;color:#dbe7ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+pre code{background:none;color:inherit;padding:0}
+.lead{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:1.4rem 0;color:#22303a}
+.warn{border-left:3px solid var(--warn);background:#fdf4f4;padding:.9rem 1rem;border-radius:0 6px 6px 0;margin:1.4rem 0}
+.meta{color:var(--mute);font-size:.88rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:1.2rem}
+a{color:var(--accent)}
+ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+.big{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Three inflations in spatial machine learning</h1>
+<p class="sub">measured in mineral prospectivity and forest cover</p>
+
+<div class="lead">
+Random cross-validation overstates the skill of a spatially autocorrelated model. This page reports by
+how much, on two unrelated public datasets — and why <em>"report spatial cross-validation"</em> is not a
+well-defined instruction either.
+</div>
+
+<h2>1. The inflation reproduces across unrelated domains</h2>
+<table>
+<tr><th></th><th class="num">Mineral prospectivity (BC)</th><th class="num">UCI Covertype</th></tr>
+<tr><td>Random 5-fold CV</td><td class="num">0.931</td><td class="num">0.940</td></tr>
+<tr><td>Spatial block CV</td><td class="num">0.881</td><td class="num">0.899</td></tr>
+<tr><td><strong>Inflation</strong></td><td class="num"><strong>+0.050</strong></td><td class="num"><strong>+0.041</strong></td></tr>
+</table>
+<p>Sixty geochemical elements versus fifty topographic and soil variables. Two unrelated label processes.
+The same magnitude. The Covertype gap resamples to <strong>+0.0413, 95% CI [+0.0347, +0.0484]</strong>,
+positive in all 300 block-bootstrap replicates.</p>
+
+<h2>2. Spatial CV is a family of numbers, not a number</h2>
+<p>Holding data, features and model fixed and changing <em>only the block size</em>:</p>
+<table>
+<tr><th>Covertype block</th><th class="num">Spatial CV AUC</th><th class="num">Inflation</th></tr>
+<tr><td>1,000 rows</td><td class="num">0.933</td><td class="num">+0.007</td></tr>
+<tr><td>5,000</td><td class="num">0.898</td><td class="num">+0.041</td></tr>
+<tr><td>50,000</td><td class="num">0.829</td><td class="num"><strong>+0.111</strong></td></tr>
+</table>
+<p>Non-overlapping intervals at the two ends: <strong>+0.0413 [+0.0347, +0.0484]</strong> against
+<strong>+0.1107 [+0.0886, +0.1437]</strong>. A factor of sixteen from one design choice. British Columbia
+shows the same shape, 0.036 at 0.5° to 0.085 at 3°.</p>
+<div class="warn">
+Two papers using the same data and model can differ by more than 0.07 AUC on that choice alone, and the
+field has no convention for which point to quote.
+</div>
+
+<h2>3. Withholding the targets costs more than the split choice</h2>
+<table>
+<tr><th>Evaluation</th><th class="num">Top-10% capture</th><th class="num">Lift over random</th></tr>
+<tr><td>In-region spatial CV</td><td class="num">62.7%</td><td class="num">6.3×</td></tr>
+<tr><td>True holdout</td><td class="num">34.2%</td><td class="num"><strong>3.4×</strong></td></tr>
+</table>
+<p>Excluding every sample within 25 km of all 195 known ore-grade deposits and retraining. Roughly half
+the reported skill — a larger loss than the random-versus-spatial gap itself.</p>
+
+<h2>4. Autocorrelated predictors alone do not produce it</h2>
+<table>
+<tr><th>Generative setting</th><th class="num">Inflation</th></tr>
+<tr><td>Autocorrelated predictors, label fully determined by them</td><td class="num">−0.003 to +0.001</td></tr>
+<tr><td>Add an unobserved autocorrelated component</td><td class="num">+0.008 to +0.018</td></tr>
+<tr><td>Long-range structure</td><td class="num">+0.005 to +0.012</td></tr>
+<tr><td>3 to 60 smooth continuous predictors</td><td class="num">+0.000 to +0.006</td></tr>
+<tr><td><strong>Categorical location-encoding + unobserved component</strong></td><td class="num"><strong>+0.028</strong></td></tr>
+</table>
+<p>Data can be strongly autocorrelated and still give an honest random-CV estimate, if the predictors
+fully determine the label. The effect appears only when predictors encode <em>where you are</em> while
+leaving part of the label's spatial structure unexplained. Positive in eighty of eighty runs.</p>
+
+<h2>A protocol, if you take it seriously</h2>
+<ul>
+<li>Measure the autocorrelation range before choosing anything. A correlogram costs minutes.</li>
+<li>Set the block size from that range, not from the sample count, and report both.</li>
+<li>Report the curve, not a single point. Three block sizes are enough to show whether it is stable.</li>
+<li>Distinguish the split choice from the target-withholding test. The second is stronger.</li>
+<li>Give intervals that resample spatial units, not observations.</li>
+<li>Report precision against the base rate, not AUC alone.</li>
+</ul>
+
+<h3>Autocorrelation range, in Python</h3>
+<pre><code>from libpysal.weights import KNN
+from esda.moran import Moran
+
+w = KNN.from_array(coords_km, k=8)
+w.transform = "r"
+print(Moran(y, w, permutations=999).I)   # how strong is the dependence
+
+# then: block id per row, sized from the correlogram range
+from sklearn.model_selection import GroupKFold
+for tr, te in GroupKFold(n_splits=5).split(X, y, block_id):
+    ...</code></pre>
+
+<h3>Two things that are easy to get wrong</h3>
+<ul>
+<li><strong>Residual autocorrelation is not a validity check.</strong> Random CV can leave
+<em>whiter</em> residuals than spatial CV, because the model has absorbed the spatial signal into its
+predictions. Low residual autocorrelation can be a symptom of leakage.</li>
+<li><strong>Detection limits are model-dependent.</strong> Trees are rank-invariant and unaffected
+(−0.001); a logistic regression on the same data lost 0.031 depending on how below-detection values were
+handled.</li>
+</ul>
+
+<h2>Code, data, manuscript</h2>
+<p>Everything regenerates from one entry point. CPU only, about six minutes. A GitHub Actions workflow
+re-runs the pipeline on every push and fails if the headline AUC drops below 0.85.</p>
+<p><a href="https://github.com/beici-dev/bc-prospectivity">github.com/beici-dev/bc-prospectivity</a>
+&nbsp;·&nbsp; <a href="https://github.com/beici-dev/bc-prospectivity/blob/main/MANUSCRIPT.pdf">manuscript (PDF)</a>
+&nbsp;·&nbsp; <a href="https://github.com/beici-dev/bc-prospectivity/blob/main/RESULTS.md">all 22 batches, including every negative result</a></p>
+
+<div class="meta">
+<p>Data: BC Regional Geochemical Survey (BCGS GeoFile 2020-08) · MINFILE (DataBC) · USGS National
+Geochemical Survey · USGS MRDS · HydroRIVERS v1.0 · UCI Covertype. All public.</p>
+<p>Two numbers in earlier drafts were wrong and were corrected in public: the magmatic Ni-Cu score
+(0.529, quoted as chance, came from a non-standard configuration; the standard one gives 0.619) and the
+deposit-type ranking (block-bootstrap intervals overlap across five of six families).</p>
+<p>MIT licensed · contact: z1215565586@gmail.com</p>
+</div>
+
+</div>
+</body>
+</html>
