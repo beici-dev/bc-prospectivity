@@ -261,9 +261,11 @@ samples can be in the same block as the locations being predicted.
 
 ## 6. Limitations
 
-1. **Stream sediments integrate catchments, not points.** The 2 km buffer is a proxy. Doing this
-   properly requires flow direction from a DEM to test whether a sample actually drains a deposit.
-   This is the largest methodological gap.
+1. **Stream sediments integrate catchments, not points.** The 2 km buffer is a proxy. A
+   downstream-based label is implemented in `src/27_catchment.py` and unit-tested on a synthetic
+   Y-shaped network (confluence, up/downstream asymmetry, cycles), but has not been run on real data:
+   the HydroRIVERS archive would not download reliably from this host. This remains the largest
+   methodological gap.
 2. Lake sediments (9,180 samples) are pooled with stream sediments despite more diffuse catchments.
 3. Only 115 spatial blocks at 1°; within-block correlation remains. The 3° result (0.846) should be
    read as the conservative bound.
