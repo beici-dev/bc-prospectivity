@@ -325,16 +325,49 @@ that answers "would this help me find a new deposit" is 3.4x.
 
 Reporting 6.3x without 3.4x misleads the reader.
 
+## The last trap: a stream sediment is not a point
+
+Every label above rests on a crude assumption: a sample within 2 km of a deposit counts as positive.
+But a stream sediment sample integrates its upstream catchment, not a circle.
+
+I downloaded HydroRIVERS (117,847 reaches in the BC window), matched every sample to its nearest
+reach, and propagated downstream from each occurrence:
+
+```
+samples within 2 km of a deposit      1,397
+  whose reach actually drains it      1,141  (81.7%)
+  whose reach does not                  256  (18.3%)  <- false positives
+```
+
+**The distance rule is wrong on 18% of positives.** Those 256 samples sit next to a deposit on the map,
+but the water does not flow from it.
+
+Switching to "downstream and within 5 km":
+
+| Label | Positives | AUC | Top-10% capture |
+| --- | ---: | ---: | ---: |
+| Within 2 km | 1,397 | 0.881 | 61.8% |
+| **Downstream and <=5 km** | 3,370 | **0.888** | 56.7% |
+
+Cross-validation improves and there are 2.4x more positives. **But the true holdout barely moves:
+3.4x to 3.2x.**
+
+Those 256 mislabelled samples were never driving the score. The model is reading regional-scale
+geochemical structure, not whether one sample happens to drain one deposit.
+
+**Say clearly how you defined positives. But do not expect a better definition to buy you prospective
+skill.**
+
 ## What I did not solve
 
-**A stream sediment sample represents its upstream catchment, not a point.**
+**Cross-survey comparability was checked only crudely.** I compared per-element medians and dropped
+the elements that disagree. I did not use reference materials, align detection limits, or model the
+non-linear effects of different digestions.
 
-I used the simplest possible labelling: a sample within 2 km of a deposit counts as positive. But a
-sample 5 km downstream of a deposit probably carries its geochemical signal just the same.
-
-Doing this properly needs flow direction from a DEM, tracing whether each sample actually drains the
-deposit. **That is the largest methodological gap here**, and the one most often skipped in this
-literature.
+**There is no quantitative model linking deposit size to sampling resolution.** I can say that a
+magmatic sulphide body tens of metres across cannot be seen by a survey at one site per 14 km², but I
+cannot give the formula that says which deposit sizes this sampling density can detect. That formula
+would be the genuinely useful thing.
 
 ---
 
