@@ -34,14 +34,14 @@ is diluted before it ever reaches the sample.
 
 ## Four methodological findings
 
-1. **Spatial CV matters most.** Random splits inflate AUC by **+0.040**.
+1. **Spatial CV matters most.** Random splits inflate AUC by **+0.046**.
 2. **Detection-limit handling is model-dependent.** Trees: -0.001. Logistic regression: -0.031.
    Trees only care about rank, so replacing a constant with another constant changes nothing.
 3. **Hand-crafted geological ratios barely help trees** (+0.003). GBDTs learn the interaction themselves.
 4. **Strict labels cannot train, but must be reported.** Training on 117 strict positives gives 0.695;
    training on loose labels and evaluating on strict deposits gives 0.858.
 
-Ranked by effect size: label definition (-0.184) > cross-region transfer (-0.11 to -0.055) >
+Ranked by effect size: label definition (-0.184) > cross-region transfer (-0.11 to -0.055) > CV scheme (+0.046) >
 block size (-0.049) > distance thresholds (-0.092) > geology features (+0.005) > model choice (-0.008)
 > hand-crafted ratios (+0.003) > detection-limit handling (0.000 for trees). **How you define and
 validate the task matters more than what you add or which model you use.**

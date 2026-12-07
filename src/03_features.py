@@ -4,6 +4,8 @@ import pandas as pd, numpy as np
 
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+(ROOT / "out").mkdir(exist_ok=True)
+(ROOT / "data").mkdir(exist_ok=True)
 t0=time.time()
 df = pd.read_parquet(str(ROOT / "data" / "litho.parquet"))
 sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))

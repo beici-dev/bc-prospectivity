@@ -7,6 +7,8 @@ from matplotlib.colors import LinearSegmentedColormap
 
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+(ROOT / "out").mkdir(exist_ok=True)
+(ROOT / "data").mkdir(exist_ok=True)
 
 oof = np.load(str(ROOT / "out" / "oof_loose.npy"))
 sd  = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))

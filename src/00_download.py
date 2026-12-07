@@ -2,6 +2,8 @@
 import sys, zipfile, urllib.request, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+(ROOT / "out").mkdir(exist_ok=True)
+(ROOT / "data").mkdir(exist_ok=True)
 DATA = ROOT / "data"
 DATA.mkdir(exist_ok=True)
 
