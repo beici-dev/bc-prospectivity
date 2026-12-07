@@ -68,7 +68,10 @@ pip install -r requirements.txt
 # 1. 下载数据（约 60 MB）
 python src/00_download.py
 
-# 2. 依次运行
+# 2. 转换 xlsx 为 parquet（约 1 分钟）
+python src/00b_convert.py
+
+# 3. 依次运行
 python src/01_profile.py        # 数据体检：覆盖率、未检出率
 python src/02_labels.py         # 计算样点到矿床的距离
 python src/03_features.py       # 特征矩阵：元素 + 地质比值
@@ -81,6 +84,9 @@ python src/09_drop_test.py      # 特征剔除实验
 python src/10_families.py       # 六类矿床
 python src/11_map.py            # 成矿预测图
 python src/12_capture_curve.py  # 捕获曲线
+python src/13_geology.py        # 地质背景特征
+python src/14_sensitivity.py    # 敏感性分析
+python src/15_transfer_models.py # 区域迁移 + 模型对比
 ```
 
 ## 数据
