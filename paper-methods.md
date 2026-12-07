@@ -253,6 +253,56 @@ of what it learns may be rock type rather than mineralisation. That belongs in t
 
 ---
 
+### Check 9. Is your block size derived or guessed?
+
+Compute the correlogram — Moran's I of the target as a function of distance band — and read the range
+off it.
+
+| Band | Moran's I |
+| ---: | ---: |
+| 10 km | +0.666 |
+| 25 km | +0.347 |
+| 50 km | +0.140 |
+| 100 km | +0.054 |
+| 300 km | +0.010 |
+
+Global Moran's I of the target is **0.680** (p = 0.001). It does not cross zero even at 300 km, and
+falls below 0.05 at roughly 100 km — which is why 1-degree blocks (111 km) are the minimum defensible
+choice here, and 3 degrees is conservative.
+
+A counterintuitive corollary: **residual autocorrelation is not a validity check.**
+
+| Split | AUC | Residual Moran's I |
+| --- | ---: | ---: |
+| Random CV | 0.928 | **+0.473** |
+| Spatial CV | 0.881 | **+0.510** |
+
+Random CV leaves *whiter* residuals precisely because the model has absorbed the spatial signal into
+its predictions. Low residual autocorrelation can be a symptom of leakage, not a sign of health.
+
+### Check 10. Does your map come with uncertainty?
+
+A global AUC says nothing about how much to trust one pixel. Conformal prediction attaches a coverage
+guarantee to each prediction set.
+
+LAC conformal prediction, calibrated inside spatial folds, alpha = 0.10:
+
+| Metric | Value |
+| --- | ---: |
+| Empirical coverage (nominal 90%) | **91.0%** |
+| Positive-class set covers | **16.9% of the area** |
+| Recall on known deposits | **68.1%** |
+| Precision of that set | **31.2%** |
+| Background rate | 7.75% |
+
+Explore 17% of the province and roughly one site in three is near a known deposit — a 4.0x enrichment,
+with a stated guarantee.
+
+Two caveats. The guarantee is **marginal**, not conditional: a sub-region can be badly miscalibrated
+while the overall coverage holds. And conformal methods assume exchangeability between calibration and
+test data; spatial blocking deliberately breaks it. Coverage came out at 91.0% against a nominal 90%,
+so the marginal guarantee survived here — but conditional coverage did not and cannot be assumed.
+
 ## 4. Ranked by effect size
 
 | Intervention | AUC change | Category |
