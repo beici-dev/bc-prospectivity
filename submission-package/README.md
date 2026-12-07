@@ -6,6 +6,8 @@ cross-validation" is not a well-defined instruction either.**
 
 **Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24958028.svg)](https://doi.org/10.5281/zenodo.24958028)  Archived release: **[10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)**
+
 All data public. All code here. CPU only, about six minutes end to end. A GitHub Actions workflow
 re-runs the pipeline on every push.
 

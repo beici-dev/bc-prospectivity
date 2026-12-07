@@ -73,7 +73,7 @@ differed between scripts; that inconsistency was found and removed, and the manu
 - The author is an independent researcher with no institutional affiliation. The work was carried out
   using public data and open-source software only, and every result is reproducible from the public
   repository without institutional resources; the pipeline runs on a CPU in about six minutes.
-- Data and code: https://github.com/beici-dev/bc-prospectivity (MIT). The manuscript contains a data and
+- Data and code: https://github.com/beici-dev/bc-prospectivity (MIT). Archived release with a DOI: https://doi.org/10.5281/zenodo.24958028. The manuscript contains a data and
   code availability statement naming every source.
 - The manuscript is [19] pages with [14] tables and [3] figures, and [28] references, of which 75% are
   from 2021 or later.
