@@ -97,6 +97,19 @@ the reported skill — a larger loss than the random-versus-spatial gap itself.<
 fully determine the label. The effect appears only when predictors encode <em>where you are</em> while
 leaving part of the label's spatial structure unexplained. Positive in eighty of eighty runs.</p>
 
+<h2>5. It is not autocorrelation, it is location</h2>
+<p>A controlled test on a third dataset - California housing, 20,640 census tracts. Same data, same model,
+same target; the only difference is whether the model gets two coordinate columns.</p>
+<table>
+<tr><th>Block size</th><th class="num">Without coordinates</th><th class="num">With coordinates</th><th class="num">Inflation without</th><th class="num">Inflation with</th></tr>
+<tr><td>0.25&deg;</td><td class="num">0.9228</td><td class="num">0.9396</td><td class="num">+0.005</td><td class="num"><strong>+0.028</strong></td></tr>
+<tr><td>0.50&deg;</td><td class="num">0.9223</td><td class="num">0.9304</td><td class="num">+0.005</td><td class="num">+0.037</td></tr>
+<tr><td>1.00&deg;</td><td class="num">0.9231</td><td class="num">0.9266</td><td class="num">+0.005</td><td class="num"><strong>+0.041</strong></td></tr>
+</table>
+<div class="warn">Without coordinates the inflation is 0.005 - essentially nothing. With them it is 0.041,
+matching the other two domains. <strong>Autocorrelation is not the mechanism. Location-encoding predictors
+are.</strong></div>
+
 <h2>A protocol, if you take it seriously</h2>
 <ul>
 <li>Measure the autocorrelation range before choosing anything. A correlogram costs minutes.</li>
