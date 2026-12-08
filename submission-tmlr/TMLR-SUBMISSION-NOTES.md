@@ -65,3 +65,25 @@ Two zero-cost fallbacks, both subscription-model journals with no author charge:
 - Computers & Geosciences (Elsevier): "No publication fee charged to authors."
 
 Both are paywalled, so the preprint and repository remain the visible route.
+
+
+## Action editor: three candidates
+
+The board is large and the submission form only asks you to *recommend* an editor; the editors-in-chief
+assign. Picking someone close but not exact is fine, picking someone clearly unrelated is a common cause
+of a slow desk decision.
+
+From the published board listing, the closest matches to this paper are:
+
+1. **Jana Doppa** (Washington State University). Listed interests include "conformal prediction and
+   uncertainty quantification, robust machine learning, ai for science and engineering". The paper has a
+   conformal section and is AI-for-science; this is the best single fit on the published list.
+2. **Seungjin Choi** (aSSIST University). "Uncertainty quantification, probabilistic models, distribution
+   shift, conformal prediction". Distribution shift is the closest listed topic to the question the paper
+   asks about generalisation.
+3. **A. Feder Cooper** (Yale University). Listed under machine learning systems and evaluation. If what you
+   want emphasised is the evaluation-methodology framing rather than the conformal one, this is the fit.
+
+Before submitting, scan the full board yourself for anyone working on spatial statistics, geostatistics or
+scientific ML evaluation - the published list is long and the interest strings are keyword lists, so a
+better match may exist that these three miss.
