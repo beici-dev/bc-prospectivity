@@ -17,6 +17,23 @@ re-runs the pipeline on every push.
 
 ---
 
+### Test it on your own data in 30 seconds
+
+```bash
+python src/64_quick_ablation.py
+```
+
+Runs on a bundled public dataset with no setup. It removes the location-encoding columns, reruns both
+cross-validations, and tells you which of the two causes you have:
+
+```
+                        random CV  spatial CV   inflation
+without location           0.9276      0.9223     +0.0053
+with location              0.9676      0.9304     +0.0371
+```
+
+Point `load_my_data()` at your own arrays and it gives the same verdict for your model.
+
 ## The four results
 
 ### 1. The inflation is reproducible across unrelated domains
