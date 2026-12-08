@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://beici-dev.github.io/bc-prospectivity/">
 <title>Three inflations in spatial machine learning</title>
-<meta name="description" content="Random cross-validation overstates the skill of spatially autocorrelated models. Measured on mineral prospectivity and forest cover: +0.050 and +0.041 AUC. The spatial CV score itself is a monotone function of the block size, ranging from 0.007 to 0.111.">
+<meta name="description" content="Random cross-validation overstates the skill of spatially autocorrelated models. Measured on mineral prospectivity, forest cover and house value: +0.050, +0.041 and +0.041 AUC. A controlled ablation shows that removing two coordinate columns drops the inflation to 0.005. The spatial CV score itself is a monotone function of the block size, ranging from 0.007 to 0.111.">
 <meta name="keywords" content="spatial cross-validation, data leakage, spatial autocorrelation, mineral prospectivity, geochemistry, model evaluation, block cross-validation, AUC inflation">
 <meta property="og:title" content="Three inflations in spatial machine learning">
 <meta property="og:description" content="Random CV overstates skill by 0.04-0.05 on two unrelated spatial tasks. Spatial CV is itself a family of numbers indexed by block size.">
@@ -39,7 +39,7 @@ li{margin:.35rem 0}
 <div class="wrap">
 
 <h1>Three inflations in spatial machine learning</h1>
-<p class="sub">measured in mineral prospectivity and forest cover</p>
+<p class="sub">measured on three public spatial tasks: mineral prospectivity, forest cover, house value</p>
 <p class="sub"><a href="https://doi.org/10.5281/zenodo.24958028">doi:10.5281/zenodo.24958028</a></p>
 
 <div class="lead">

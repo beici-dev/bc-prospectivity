@@ -9,8 +9,8 @@ Machine Learning: Science and Technology
 
 Dear Editors,
 
-Please consider the enclosed manuscript, **"Three inflations in spatial machine learning: measured in
-mineral prospectivity and forest cover"**, for publication as a research paper.
+Please consider the enclosed manuscript, **"Three inflations in spatial machine learning, measured on
+three public spatial tasks"**, for publication as a research paper.
 
 ## What the paper does
 
