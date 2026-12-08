@@ -57,7 +57,9 @@ for tr_w in (1,3):
         s = m.predict_proba(X[te])[:,1]
         a = roc_auc_score(y[te], s); p = average_precision_score(y[te], s)
         print(f"  Wild{tr_w} 训练{'':<5}{te_w:>7}{int(y[te].sum()):>10}{a:>9.4f}{p:>9.4f}{y[te].mean():>9.4f}", flush=True)
-        rows.append({"train":f"Wild{tr_w}","test":f"Wild{te_w}","auc":a,"pr":p,"n_pos":int(y[te].sum())})
+        rows.append({"train":f"Wild{tr_w}","test":f"Wild{te_w}","auc":a,"pr":p,
+                     "n_pos":int(y[te].sum()),"n_test":int(len(te)),
+                     "base_rate":float(y[te].mean())})
 pd.DataFrame(rows).to_csv(ROOT/"out"/"covertype_transfer.csv", index=False, encoding="utf-8-sig")
 
 print("\n=== 3. 特征虚高：去掉特征组 ===", flush=True)

@@ -65,6 +65,11 @@ jobs:
       - name: Deposit families
         run: python src/10_families.py
 
+      # Every decimal in the committed manuscript must trace to a file the pipeline just produced.
+      # This is what makes 'every number regenerates' a check rather than a claim.
+      - name: Every number in the manuscript traces to a result file
+        run: python src/98_audit_numbers.py
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
