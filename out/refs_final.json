@@ -1,0 +1,110 @@
+[
+ {
+  "doi": "10.1007/s12583-023-1822-6",
+  "title": "Three-Dimensional Prospectivity Modeling of Jinshan Ag-Au Deposit, Southern China by Weights-of-Evidence",
+  "year": 2025,
+  "journal": "Journal of Earth Science",
+  "volume": "36",
+  "issue": "5",
+  "page": "2038-2057",
+  "authors": [
+   "Xiao, Fan",
+   "Cheng, Qiuming",
+   "Hou, Weisheng",
+   "Agterberg, Frederik P."
+  ],
+  "n_authors": 4
+ },
+ {
+  "doi": "10.1016/j.oregeorev.2026.107671",
+  "title": "Spatially constrained mineral prospectivity modeling with a programmable photonic deep extreme learning machine",
+  "year": 2026,
+  "journal": "Ore Geology Reviews",
+  "volume": "199",
+  "issue": "",
+  "page": "107671",
+  "authors": [
+   "Chen, Yongliang",
+   "Yang, Jifeng"
+  ],
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1029/2024jh000311",
+  "title": "Deep Forest Modeling: An Interpretable Deep Learning Method for Mineral Prospectivity Mapping",
+  "year": 2024,
+  "journal": "Journal of Geophysical Research: Machine Learning and Computation",
+  "volume": "1",
+  "issue": "4",
+  "page": "",
+  "authors": [
+   "Dong, Yue‐Lin",
+   "Zhang, Zhen‐Jie"
+  ],
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1016/j.mlwa.2026.101001",
+  "title": "Irredundant k-fold cross-validation for reliable, scalable, and energy-efficient model evaluation",
+  "year": 2026,
+  "journal": "Machine Learning with Applications",
+  "volume": "25",
+  "issue": "",
+  "page": "101001",
+  "authors": [
+   "Aguilar–Ruiz, Jesus S."
+  ],
+  "n_authors": 1
+ },
+ {
+  "doi": "10.1016/j.envc.2026.101418",
+  "title": "Enhancing machine learning-based gully erosion susceptibility modeling using a prediction-oriented spatial cross-validation framework",
+  "year": 2026,
+  "journal": "Environmental Challenges",
+  "volume": "22",
+  "issue": "",
+  "page": "101418",
+  "authors": [
+   "Mekonnen, Eyasu",
+   "Kebede, Asfaw",
+   "Feyissa, Samuel",
+   "Asfaw, Solomon",
+   "Zemedu, Lemma"
+  ],
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1038/s41598-026-57382-9",
+  "title": "Explainable machine learning for climate change attribution and hotspot identification: spatial cross-validation analysis in South Asian Region",
+  "year": 2026,
+  "journal": "Scientific Reports",
+  "volume": "16",
+  "issue": "1",
+  "page": "",
+  "authors": [
+   "Chand, Ram",
+   "Sheikh, Saeeddudin",
+   "Kanjwani, Barkha",
+   "Bukhari, Saqia",
+   "Kumar, Harsh"
+  ],
+  "n_authors": 5
+ },
+ {
+  "doi": "10.3390/min14050500",
+  "title": "Interpretable Machine Learning for Geochemical Anomaly Delineation in the Yuanbo Nang District, Gansu Province, China",
+  "year": 2024,
+  "journal": "Minerals",
+  "volume": "14",
+  "issue": "5",
+  "page": "500",
+  "authors": [
+   "Zhang, Shuai",
+   "Carranza, Emmanuel John M.",
+   "Fu, Changliang",
+   "Zhang, Wenzhi",
+   "Qin, Xiang"
+  ],
+  "n_authors": 5
+ }
+]

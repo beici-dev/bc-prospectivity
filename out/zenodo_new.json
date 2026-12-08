@@ -1,0 +1,75 @@
+{
+ "created": "2026-12-07T22:43:43.546155+00:00",
+ "modified": "2026-12-07T22:43:43.588708+00:00",
+ "id": 24957104,
+ "conceptrecid": "24957103",
+ "metadata": {
+  "title": "Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover",
+  "publication_date": "2026-12-07",
+  "description": "Random cross-validation overstates the skill of models trained on spatially autocorrelated data. We measure three such inflations on two unrelated tasks with fully public data: mineral prospectivity from 65,008 stream-sediment samples and 15,142 mineral occurrences in British Columbia, and forest cover from the 581,012-point UCI Covertype benchmark.\n\nEvaluation inflation. Random 5-fold CV gives 0.931 against 0.881 under spatial block CV on the geoscience task (+0.050), and 0.940 against 0.899 on Covertype (+0.041). The Covertype gap resamples to +0.0413, 95% interval [+0.0347, +0.0484].\n2. Spatial cross-validation is itself a family of numbers. Holding data, features and model fixed and changing only the block size moves the measured inflation from 0.007 to 0.111 on Covertype, a factor of sixteen, with non-overlapping bootstrap intervals at the two ends.\n3. Holdout inflation. Excluding every sample within 25 km of all 195 known ore-grade deposits reduces the apparent enrichment from 6.3x to 3.4x, roughly half the reported skill and larger than the random-versus-spatial gap.\n4. Mechanism. Across six synthetic experiments with twenty seeds each, spatially autocorrelated predictors alone produce no inflation (-0.003 to +0.001) when the label is fully determined by the predictors. The effect appears when predictors encode location while leaving part of the label's spatial structure unexplained, and is then positive in eighty of eighty runs.\nThe manuscript also reports negative results: quantile mapping one survey onto another makes cross-region transfer worse, and the Weights of Evidence deficit is not caused by the conditional-independence violation usually blamed for it.\nCode, data and every number: https://github.com/beici-dev/bc-prospectivity (MIT). CPU only, about six minutes.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "resource_type": {
+   "title": "Preprint",
+   "type": "publication",
+   "subtype": "preprint"
+  },
+  "license": {
+   "id": "cc-by-4.0"
+  },
+  "relations": {
+   "version": [
+    {
+     "index": 0,
+     "is_last": false,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "24957103"
+     }
+    }
+   ]
+  }
+ },
+ "title": "Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover",
+ "links": {
+  "self": "https://zenodo.org/api/records/24957104/draft",
+  "self_html": "https://zenodo.org/uploads/24957104",
+  "preview_html": "https://zenodo.org/records/24957104?preview=1",
+  "reserve_doi": "https://zenodo.org/api/records/24957104/draft/pids/doi",
+  "self_iiif_manifest": "https://zenodo.org/api/iiif/draft:24957104/manifest",
+  "self_iiif_sequence": "https://zenodo.org/api/iiif/draft:24957104/sequence/default",
+  "files": "https://zenodo.org/api/records/24957104/draft/files",
+  "media_files": "https://zenodo.org/api/records/24957104/draft/media-files",
+  "versions": "https://zenodo.org/api/records/24957104/versions",
+  "record": "https://zenodo.org/api/records/24957104",
+  "record_html": "https://zenodo.org/records/24957104",
+  "publish": "https://zenodo.org/api/records/24957104/draft/actions/publish",
+  "review": "https://zenodo.org/api/records/24957104/draft/review",
+  "access_links": "https://zenodo.org/api/records/24957104/access/links",
+  "access_grants": "https://zenodo.org/api/records/24957104/access/grants",
+  "access_users": "https://zenodo.org/api/records/24957104/access/users",
+  "access_request": "https://zenodo.org/api/records/24957104/access/request",
+  "access": "https://zenodo.org/api/records/24957104/access",
+  "communities": "https://zenodo.org/api/records/24957104/communities",
+  "communities-suggestions": "https://zenodo.org/api/records/24957104/communities-suggestions",
+  "quota_increase": "https://zenodo.org/api/records/24957104/quota-increase",
+  "requests": "https://zenodo.org/api/records/24957104/requests"
+ },
+ "updated": "2026-12-07T22:43:43.588708+00:00",
+ "recid": "24957104",
+ "revision": 5,
+ "files": [],
+ "owners": [
+  {
+   "id": "2076510"
+  }
+ ],
+ "status": "draft",
+ "state": "unsubmitted",
+ "submitted": false
+}

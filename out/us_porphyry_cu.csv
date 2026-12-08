@@ -1,0 +1,377 @@
+﻿dep_id,site_name,latitude,longitude,country,state,commod1,commod2,commod3,dep_type,prod_size,dev_stat,model
+10000187,Charles,56.05366,-130.06981,United States,Alaska,"Lead, Zinc, Silver, Gold, Copper",,,,,Occurrence,54: Porphyry Cu (North America)85: Polymetallic veins
+10000682,Snoopy,63.25959,-149.47283,United States,Alaska,"Copper, Gold, Silver",,,,,Occurrence,78: Porphyry Cu-Au85: Polymetallic veins
+10000686,Flaurier,63.23958,-149.61283,United States,Alaska,"Silver, Gold",Copper,,,,Prospect,"58: Porphyry Cu, skarn-related"
+10000694,Mayflower,63.21569,-149.64589,United States,Alaska,"Gold, Copper, Silver","Lead, Arsenic, Antimony, Zinc",,,,Prospect,59: Skarn Cu78: Porphyry Cu-Au85: Polymetallic veins
+10000727,"Gold Hill, Su",63.09962,-147.7397,United States,Alaska,"Copper, Gold",Molybdenum,,,,Prospect,78: Porphyry Cu-Au
+10000728,Wickersham,63.10962,-147.7047,United States,Alaska,Copper,,,,,Occurrence,78: Porphyry Cu-Au
+10000779,Horsfeld,62.04401,-141.21848,United States,Alaska,Copper,"Silver, Gold, Molybdenum",,,,Prospect,53: Porphyry Cu79: Porphyry Cu-Mo
+10000887,Unnamed,62.30756,-152.63087,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10000978,Rusaw Creek,61.73959,-147.44263,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10001056,London and Cape,61.5666,-143.71946,United States,Alaska,Copper,"Molybdenum, Silver",,,,Prospect,79: Porphyry Cu-Mo
+10001078,Unnamed (southwest flank of Granite Peak),61.7416,-143.86642,United States,Alaska,Copper,"Gold, Silver, Molybdenum",,,,Occurrence,53: Porphyry Cu
+10001085,Unnamed (north of Beaver Creek),61.9836,-141.09941,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10001142,Unnamed (northeast of Hogan Hill),62.67965,-145.45266,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10001143,Unnamed (on Hogan Hill),62.66159,-145.48155,United States,Alaska,Copper,"Lead, Zinc",,,,Prospect,"58: Porphyry Cu, skarn-related85: Polymetallic veins"
+10001145,Indian,62.81968,-144.22264,United States,Alaska,"Lead, Copper, Gold, Silver",,,,,Prospect,53: Porphyry Cu
+10001146,Elizabeth,62.79968,-144.17263,United States,Alaska,"Copper, Molybdenum","Silver, Lead, Zinc, Tin",,,,Prospect,"80: Porphyry Mo, low-F"
+10001153,Unnamed (south of Flat Creek),62.72968,-144.13263,United States,Alaska,Copper,"Gold, Tungsten, Lead",,,,Prospect,79: Porphyry Cu-Mo
+10001216,Unnamed (near Angiaak Pass),67.43959,-155.06347,United States,Alaska,"Molybdenum, Arsenic, Fluorine-Fluorite","Lead, Copper, Silver",,,,Occurrence,50: Climax Mo54: Porphyry Cu (North America)
+10001396,Evelyn Lee,67.65972,-149.26334,United States,Alaska,"Copper, Gold, Silver",,,,,Prospect,"58: Porphyry Cu, skarn-related"
+10001397,Geroe Creek,67.67973,-148.81333,United States,Alaska,"Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10001418,Unnamed,62.85764,-149.31972,United States,Alaska,Molybdenum,"Copper, Zinc",,,,Prospect,79: Porphyry Cu-Mo
+10001419,Bear Gulch,62.28263,-149.41662,United States,Alaska,"Copper, Molybdenum","Gold, Zinc, Lead",,,,Prospect,79: Porphyry Cu-Mo
+10001420,Grizzly Bear,62.9885,-147.88387,United States,Alaska,Copper,"Tungsten, Gold",,,,Prospect,78: Porphyry Cu-Au85: Polymetallic veins273: Low-sulfide Au-quartz vein
+10001671,Mallard Duck Bay,56.23039,-158.51356,United States,Alaska,"Zinc, Lead, Molybdenum, Copper, Silver, Gold",Arsenic,,,,Occurrence,53: Porphyry Cu79: Porphyry Cu-Mo85: Polymetallic veins
+10001426,Unnamed (west of lake 2710),62.55764,-148.92468,United States,Alaska,Copper,"Gold, Molybdenum",,,,Prospect,78: Porphyry Cu-Au85: Polymetallic veins273: Low-sulfide Au-quartz vein
+10001427,Treasure Creek,62.87958,-149.30278,United States,Alaska,"Copper, Molybdenum","Zinc, Gold",,,,Prospect,79: Porphyry Cu-Mo
+10001452,Phoenix,62.33068,-149.09162,United States,Alaska,Copper,Iron,,,,Prospect,78: Porphyry Cu-Au85: Polymetallic veins
+10001453,Mint,62.86847,-149.36084,United States,Alaska,"Lead, Copper, Gold, Silver",,,,,Past Producer,78: Porphyry Cu-Au85: Polymetallic veins
+10001567,Lucky Four,55.5228,-131.75872,United States,Alaska,Copper,Gold,,,,Prospect,53: Porphyry Cu
+10001665,Unnamed (on Cape Kumlik),56.62931,-157.48246,United States,Alaska,Copper,"Molybdenum, Gold, Silver",,,,Occurrence,53: Porphyry Cu
+10001666,Braided Creeks,56.52623,-158.57553,United States,Alaska,"Zinc, Lead, Copper, Gold, Silver",Arsenic,,,,Prospect,54: Porphyry Cu (North America)85: Polymetallic veins
+10001668,Unnamed (on western Nakchamik Island),56.3393,-157.88245,United States,Alaska,Copper,"Zinc, Lead",,,,Prospect,53: Porphyry Cu
+10001669,Bearskin Gulch,56.24927,-158.95246,United States,Alaska,"Molybdenum, Copper, Gold, Silver",,,,,Occurrence,53: Porphyry Cu78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10001672,Windy Bay,56.14234,-158.78134,United States,Alaska,"Copper, Molybdenum","Lead, Gold, Zinc",,,,Occurrence,53: Porphyry Cu78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10001674,Foot Bay,56.04734,-158.77133,United States,Alaska,Copper,"Gold, Molybdenum, Silver",,,,Occurrence,53: Porphyry Cu79: Porphyry Cu-Mo
+10001677,Mike,57.05321,-157.23748,United States,Alaska,Molybdenum,"Lead, Zinc, Copper",,molybdenum porphyry,,Prospect,"80: Porphyry Mo, low-F"
+10001678,Rex,57.25432,-157.08638,United States,Alaska,"Gold, Copper","Molybdenum, Lead, Zinc",,,,Prospect,78: Porphyry Cu-Au
+10001681,Cape Kubugakli Lode,57.89937,-155.1025,United States,Alaska,Gold,"Lead, Antimony, Copper, Molybdenum",,,,Occurrence,53: Porphyry Cu79: Porphyry Cu-Mo85: Polymetallic veins
+10001745,Mosquito,63.88972,-143.47271,United States,Alaska,"Copper, Molybdenum","Silver, Zinc, Lead",,,,Prospect,79: Porphyry Cu-Mo
+10001746,Peternie,63.60972,-142.99267,United States,Alaska,"Zinc, Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10001747,Mt. Fairplay,63.68974,-142.24266,United States,Alaska,Copper,"Gold, Lead, Zinc, Molybdenum",,,,Prospect,79: Porphyry Cu-Mo
+10001748,Pika Canyon,63.82976,-141.41264,United States,Alaska,Copper,,,,,Prospect,79: Porphyry Cu-Mo
+10001751,Pushbush,63.51975,-141.32261,United States,Alaska,"Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10001755,ASARCO,63.36972,-142.51263,United States,Alaska,"Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10002112,Kontrashibuna (Lake),60.15943,-154.00264,United States,Alaska,Molybdenum,"Copper, Zinc",,,,Occurrence,"79: Porphyry Cu-Mo80: Porphyry Mo, low-F"
+10002117,Bonanza Hills,60.70554,-154.59577,United States,Alaska,"Silver, Copper, Lead",Gold,,,,Prospect,53: Porphyry Cu85: Polymetallic veins
+10002119,West Gladiator,60.18943,-153.93265,United States,Alaska,Copper,"Zinc, Silver",,,,Occurrence,53: Porphyry Cu85: Polymetallic veins
+10002122,West Ospook,60.13943,-153.92265,United States,Alaska,Copper,"Molybdenum, Lead",,,,Occurrence,79: Porphyry Cu-Mo
+10002126,North Currant Creek,60.31943,-153.93266,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10002133,Neacola River,60.95946,-153.0527,United States,Alaska,"Copper, Molybdenum",Lead,,,,Occurrence,79: Porphyry Cu-Mo
+10002135,Kijik River,60.35943,-154.32268,United States,Alaska,Copper,"Zinc, Lead, Molybdenum, Silver, Gold",,,,Prospect,53: Porphyry Cu85: Polymetallic veins
+10002137,Kijik Lake,60.33943,-154.38267,United States,Alaska,Copper,"Silver, Zinc",,,,Occurrence,53: Porphyry Cu
+10002163,Unnamed (head of Hartman River),61.72475,-153.68611,United States,Alaska,"Tungsten, Gold, Molybdenum","Silver, Antimony, Copper",,,,Occurrence,81: Porphyry W
+10002168,Unnamed (head of South Fork Kuskokwim River),61.5178,-153.48304,United States,Alaska,"Tin, Molybdenum, Copper, Silver",,,,,Occurrence,79: Porphyry Cu-Mo85: Polymetallic veins
+10002169,Unnamed (head of Kuskokwim River),61.48947,-153.48525,United States,Alaska,"Zinc, Molybdenum, Copper, Gold",,,,,Occurrence,81: Porphyry W
+10002171,Jimmy Lake,61.73337,-153.20055,United States,Alaska,"Silver, Zinc, Lead, Molybdenum, Copper",,,,,Occurrence,79: Porphyry Cu-Mo85: Polymetallic veins
+10002173,Unnamed (near Styx River),61.66004,-153.04526,United States,Alaska,"Lead, Copper, Gold, Silver, Zinc",,,,,Occurrence,54: Porphyry Cu (North America)85: Polymetallic veins
+10002180,West Chilligan,61.46614,-153.24997,United States,Alaska,"Lead, Molybdenum, Copper, Silver, Zinc",,,,,Occurrence,79: Porphyry Cu-Mo
+10002176,Chill,61.48254,-153.05274,United States,Alaska,"Tin, Lead, Copper, Gold, Silver, Zinc",,,,,Prospect,53: Porphyry Cu85: Polymetallic veins
+10002178,Pass Lake,61.39919,-153.23607,United States,Alaska,"Zinc, Molybdenum, Copper",,,,,Occurrence,79: Porphyry Cu-Mo
+10002216,Unnamed (west of Rendu Glacier),59.02972,-136.80213,United States,Alaska,"Tungsten, Silver, Gold, Copper",Zinc,,,,Occurrence,"58: Porphyry Cu, skarn-related72: Polymetallic replacement"
+10002211,Inspiration Point,59.59976,-135.16211,United States,Alaska,"Lead, Silver","Gold, Zinc, Copper",,,,Prospect,"58: Porphyry Cu, skarn-related72: Polymetallic replacement"
+10002214,Unnamed (on the west side of Tarr Inlet),59.00972,-137.01213,United States,Alaska,"Silver, Copper, Lead, Zinc",Gold,,,,Occurrence,53: Porphyry Cu
+10002243,Unnamed (west of Tarr Inlet),58.97972,-137.00212,United States,Alaska,Copper,"Zinc, Silver",,,,Occurrence,53: Porphyry Cu
+10002244,Unnamed (3850 Nunatak west of Tarr Inlet),58.95361,-136.99407,United States,Alaska,Copper,"Silver, Zinc",,,,Occurrence,"58: Porphyry Cu, skarn-related"
+10002260,Unnamed (west head of Hugh Miller Glacier),58.78472,-136.76711,United States,Alaska,Copper,"Silver, Gold, Manganese, Iron",,,,Occurrence,"58: Porphyry Cu, skarn-related62: Skarn Fe"
+10002261,Unnamed (west of Rendu Inlet),58.93972,-136.69212,United States,Alaska,Molybdenum,Copper,,,,Occurrence,"53: Porphyry Cu80: Porphyry Mo, low-F"
+10002265,Unnamed (southwest Gilbert Peninsula),58.77472,-136.56321,United States,Alaska,"Copper, Molybdenum","Bismuth, Silver, Zinc",,,,Occurrence,79: Porphyry Cu-Mo
+10002278,Unnamed (on Threesome Mountain),58.53166,-136.56792,United States,Alaska,"Molybdenum, Tungsten","Silver, Copper",,,,Prospect,"42: W skarn80: Porphyry Mo, low-F"
+10002524,McLeod East,63.27078,-159.27276,United States,Alaska,Molybdenum,"Silver, Copper, Manganese, Lead, Tin, Tungsten",,,,Occurrence,"50: Climax Mo80: Porphyry Mo, low-F"
+10002531,Round Top,64.17638,-157.57004,United States,Alaska,"Copper, Molybdenum","Silver, Zinc, Tungsten, Lead",,,,Prospect,79: Porphyry Cu-Mo
+10002590,Ozzna Creek,62.29447,-153.94895,United States,Alaska,"Zinc, Lead, Copper, Gold, Silver",Molybdenum,,,,Prospect,79: Porphyry Cu-Mo
+10003125,Unnamed,63.47912,-171.8132,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10003126,Moghoweyik R.,63.44912,-171.6132,United States,Alaska,Molybdenum,Copper,,,,Occurrence,"80: Porphyry Mo, low-F"
+10003127,Poovookpuk Mountain,63.44912,-171.5332,United States,Alaska,"Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10003267,Makushin Valley SE,53.8991,-166.71907,United States,Alaska,Copper,Silver,,,,Occurrence,53: Porphyry Cu
+10003270,Humpback Bay,53.76577,-166.93572,United States,Alaska,"Gold, Copper",,,,,Occurrence,53: Porphyry Cu
+10003280,Anderson Bay,53.65743,-166.80238,United States,Alaska,"Silver, Gold, Molybdenum, Copper",,,,,Occurrence,"53: Porphyry Cu79: Porphyry Cu-Mo105: Epithermal vein, generic"
+10003271,Unnamed,53.74912,-166.16905,United States,Alaska,Copper,Silver,,,,Occurrence,53: Porphyry Cu
+10003272,Unnamed,53.70243,-166.98572,United States,Alaska,"Silver, Copper",,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003274,"Beaver Inlet, Amugul Bay, Tanaskan Bay",53.73244,-166.43572,United States,Alaska,"Copper, Silver, Gold",Zinc,,,,Occurrence,53: Porphyry Cu
+10003275,"Beaver Inlet, Erskine Bay, Kisselem Bay",53.72411,-166.58572,United States,Alaska,"Copper, Silver, Gold",Zinc,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003276,Unnamed,53.70743,-166.95239,United States,Alaska,"Copper, Gold",,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003279,Tarasof Point,53.68243,-166.93572,United States,Alaska,"Gold, Silver, Copper, Molybdenum",,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003281,Naginak Cove,53.6691,-166.83238,United States,Alaska,"Silver, Molybdenum, Copper, Gold",Zinc,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003282,Mt. Aspid,53.41576,-167.40237,United States,Alaska,"Gold, Molybdenum, Copper",,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003315,Unnamed,55.0442,-162.38909,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10003318,Mt. Dutton,55.16587,-162.2591,United States,Alaska,"Silver, Copper","Gold, Zinc, Lead",,,,Occurrence,"53: Porphyry Cu85: Polymetallic veins105: Epithermal vein, generic"
+10003357,Morzhovoi Bay,54.94251,-163.07742,United States,Alaska,"Copper, Gold, Silver",,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003362,Unnamed,54.71585,-163.25241,United States,Alaska,Copper,Gold,,,,Occurrence,"53: Porphyry Cu105: Epithermal vein, generic"
+10003415,Big River,58.67941,-153.87254,United States,Alaska,Copper,"Lead, Zinc, Gold, Molybdenum, Silver",,,,Occurrence,54: Porphyry Cu (North America)79: Porphyry Cu-Mo85: Polymetallic veins
+10003497,Beaver Creek,61.57952,-150.99271,United States,Alaska,"Gold, Copper",Iron,,,,Prospect,"58: Porphyry Cu, skarn-related59: Skarn Cu"
+10003511,Unnamed (northeast of VABM Watana),62.96961,-147.84275,United States,Alaska,Copper,"Gold, Silver",,,,Occurrence,"58: Porphyry Cu, skarn-related273: Low-sulfide Au-quartz vein"
+10003526,Unnamed (in upper Granite Creek),62.32959,-147.9627,United States,Alaska,"Silver, Gold, Copper, Zinc",,,,,Occurrence,78: Porphyry Cu-Au85: Polymetallic veins
+10003533,Unnamed (near Indian Mountain),62.87958,-149.60279,United States,Alaska,Silver,"Copper, Lead, Gold",,,,Prospect,78: Porphyry Cu-Au85: Polymetallic veins
+10003539,Unnamed (upper Black River),62.27959,-148.0927,United States,Alaska,"Copper, Molybdenum","Gold, Tungsten",,,,Occurrence,78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10003603,Pass Lake West,60.40942,-154.55268,United States,Alaska,"Silver, Copper","Molybdenum, Zinc",,,,Occurrence,79: Porphyry Cu-Mo
+10003606,Upper South Currant Creek,60.27333,-153.55154,United States,Alaska,Copper,Molybdenum,,,,Occurrence,53: Porphyry Cu
+10003607,Unnamed,60.95945,-153.51271,United States,Alaska,Copper,"Zinc, Silver",,,,Occurrence,53: Porphyry Cu59: Skarn Cu
+10003609,Twin Lakes East,60.71945,-153.70269,United States,Alaska,Copper,,,,,Occurrence,"58: Porphyry Cu, skarn-related184: Massive sulfide, kuroko"
+10003614,Gull,60.28943,-154.24267,United States,Alaska,Gold,"Copper, Lead",,,,Prospect,78: Porphyry Cu-Au
+10008353,Wilson Peak,37.85,-108.00064,United States,Colorado,"Molybdenum, Copper",,,,N,Occurrence,53: Porphyry Cu
+10008482,Mineral Creek,47.42482,-121.25563,United States,Washington,Copper,,"Gold, Silver, Molybdenum",,S,Past Producer,53: Porphyry Cu
+10008495,Glacier Peak,48.1976,-120.98037,United States,Washington,"Molybdenum, Copper","Tungsten, Silver, Gold",,porphyry copper,N,Prospect,79: Porphyry Cu-Mo
+10009065,Gold Mountain,48.22509,-121.559,United States,Washington,Copper,"Gold, Silver","Antimony, Lead, Zinc",,U,Occurrence,53: Porphyry Cu
+10012285,Tyrone Mine,32.6404,-108.37284,United States,New Mexico,"Copper, Gold, Silver","Zinc, Lead, Fluorine-Fluorite, Gemstone","Vanadium, Molybdenum, Uranium",,L,Producer,79: Porphyry Cu-Mo
+10014072,Rialto Molybdenum Prospect,33.49539,-105.78333,United States,New Mexico,"Molybdenum, Copper",Gold,,,N,Occurrence,"80: Porphyry Mo, low-F"
+10026848,Chilito Mine,33.0662,-110.79791,United States,Arizona,"Copper, Silica","Gold, Silver, Molybdenum",,"Porphyry Cu, skarn-related",S,Past Producer,"58: Porphyry Cu, skarn-related"
+10026888,Sanchez Copper Deposit,32.88149,-109.53454,United States,Arizona,Copper,"Gold, Silver, Molybdenum",,Porphyry Cu,S,Past Producer,53: Porphyry Cu78: Porphyry Cu-Au
+10026923,Squaw Peak Mine,34.48255,-111.85712,United States,Arizona,"Molybdenum, Copper","Silver, Lead, Zinc",,Porphyry Cu-Mo,S,Past Producer,79: Porphyry Cu-Mo
+10027008,San Juan Mine,32.94593,-109.65288,United States,Arizona,Copper,"Gold, Silver",Molybdenum,Hydrothermal Stockwork,S,Past Producer,53: Porphyry Cu78: Porphyry Cu-Au
+10027031,Safford Deposit,32.94177,-109.60565,United States,Arizona,"Copper, Molybdenum","Zinc, Lead, Silver, Gold",,Porphyry Cu,N,Past Producer,53: Porphyry Cu
+10033433,Lone Buck Group,44.22486,-118.09325,United States,Oregon,"Silver, Gold, Copper",,,,N,Occurrence,53: Porphyry Cu
+10036279,Farnham Property,42.01793,-118.66295,United States,Oregon,Copper,,Gold,,N,Occurrence,53: Porphyry Cu
+10036827,Kromona Mine,47.91592,-121.59399,United States,Washington,"Copper, Silver, Gold","Molybdenum, Tungsten",Iron,,M,Producer,79: Porphyry Cu-Mo
+10037018,Desert View Prospect,41.60515,-118.72434,United States,Nevada,"Copper, Silver, Molybdenum",,Iron,Vein,U,Occurrence,"80: Porphyry Mo, low-F"
+10037125,Pine Flat Mine,34.36394,-112.33407,United States,Arizona,"Molybdenum, Copper","Silver, Gold",,Porphyry Cu-Mo,N,Prospect,79: Porphyry Cu-Mo
+10037318,Tripp Pit,39.26133,-115.02448,United States,Nevada,Copper,,,,L,Producer,"58: Porphyry Cu, skarn-related"
+10037319,Morris-Brooks Shaft,39.25994,-115.02059,United States,Nevada,Copper,,,,S,Past Producer,"58: Porphyry Cu, skarn-related"
+10037320,Liberty Pit,39.25772,-114.99865,United States,Nevada,Copper,,"Molybdenum, Gold, Palladium, Zinc, Lead, Platinum, Silver",,L,Producer,"58: Porphyry Cu, skarn-related"
+10037321,Veteran Pit,39.263,-115.03087,United States,Nevada,Copper,,,,L,Producer,"58: Porphyry Cu, skarn-related"
+10039463,Childs-Aldwinkle Mine,32.75316,-110.48235,United States,Arizona,"Molybdenum, Copper","Silver, Gold","Arsenic, Zinc, Lead, Bismuth, Antimony",Porphyry Cu,S,Past Producer,
+10039593,Pima Open Pit Mine,31.98651,-111.07319,United States,Arizona,Copper,"Silver, Molybdenum","Zinc, Lead, Gold",,L,Producer,"58: Porphyry Cu, skarn-related85: Polymetallic veins"
+10039668,San Xavier Mine,32.02762,-111.08152,United States,Arizona,"Copper Oxide, Copper Sulfide",Silver,Molybdenum,,M,Producer,53: Porphyry Cu
+10039675,Saginaw Mine,32.14568,-111.0793,United States,Arizona,"Copper, Silver","Gold, Lead, Zinc",Molybdenum,Porphyry Cu,S,Past Producer,53: Porphyry Cu
+10039684,El Tiro Open Pit Mine,32.41622,-111.53764,United States,Arizona,Copper,"Gold, Lead, Silver, Molybdenum",,Porphyry Cu,L,Past Producer,53: Porphyry Cu
+10039685,Oxide Mine,32.39705,-111.50264,United States,Arizona,"Silver, Copper",Molybdenum,"Lead, Gold",Porphyry Cu,L,Producer,53: Porphyry Cu
+10039895,North Silver Bell Mine,32.44094,-111.5332,United States,Arizona,Copper,,"Lead, Zinc, Molybdenum",Porphyry Cu,S,Past Producer,53: Porphyry Cu
+10040246,Arizona,42.12793,-118.65129,United States,Oregon,"Gold, Copper, Manganese",,,,N,Occurrence,53: Porphyry Cu
+10041702,Crescent Mine,48.45038,-120.58313,United States,Washington,Copper,,,,U,Occurrence,53: Porphyry Cu
+10042180,Southwest Tintic,39.89856,-112.10301,United States,Utah,"Copper, Lead, Silver, Gold, Molybdenum",,,Porphyry Cu,S,Prospect,53: Porphyry Cu
+10042397,Pickwick Mine,47.50121,-120.97507,United States,Washington,Copper,"Gold, Silver","Tungsten, Molybdenum, Nickel",,Y,Past Producer,79: Porphyry Cu-Mo
+10043790,Guanomi Mine,39.84433,-119.45433,United States,Nevada,Molybdenum,"Copper, Silver, Gold",,,N,Occurrence,"80: Porphyry Mo, low-F"
+10044011,Crown Point Extension Claim,40.61768,-117.03427,United States,Nevada,Copper,,,,S,Past Producer,79: Porphyry Cu-Mo
+10044059,Renton Copper Prospect,40.63268,-117.18984,United States,Nevada,Copper,,Iron,Unknown,N,Occurrence,"80: Porphyry Mo, low-F"
+10044060,Trenton Mine,40.61657,-117.20067,United States,Nevada,"Silver, Copper",,"Lead, Zinc, Iron",Vein,S,Past Producer,79: Porphyry Cu-Mo
+10044218,Uv Industries Property,38.79381,-117.85983,United States,Nevada,"Molybdenum, Silver, Copper, Tungsten",,,,N,Occurrence,"80: Porphyry Mo, low-F"
+10046235,Sacramento Mine,31.43708,-109.90176,United States,Arizona,"Silver, Gold, Copper",Vanadium,"Cadmium, Bismuth",Contact Metamorphic,M,Past Producer,"53: Porphyry Cu58: Porphyry Cu, skarn-related"
+10046238,Lavender Pit,31.43264,-109.89898,United States,Arizona,Copper,"Zinc, Silver, Gold, Gemstone",,Porphyry Cu,L,Past Producer,53: Porphyry Cu
+10046248,Copper Queen Mine,31.44097,-109.91509,United States,Arizona,"Copper, Gemstone, Semiprecious Gemstone","Lead, Zinc, Gold, Silver",,Polymetallic replacement,L,Past Producer,"53: Porphyry Cu58: Porphyry Cu, skarn-related72: Polymetallic replacement"
+10046282,Vekol Hills,32.58927,-112.05461,United States,Arizona,Copper,"Silver, Gold, Molybdenum","Lead, Zinc",Porphyry Cu,N,Past Producer,53: Porphyry Cu
+10047318,Son No. 6 Claim,40.74018,-117.50985,United States,Nevada,Silver,"Copper, Molybdenum, Lead, Gold","Zinc, Tungsten, Manganese",,N,Occurrence,"80: Porphyry Mo, low-F"
+10047670,NBMG Sample Site 3948,39.46074,-118.30874,United States,Nevada,"Silver, Copper, Molybdenum, Tungsten","Lead, Zinc",Manganese,,N,Occurrence,"80: Porphyry Mo, low-F"
+10047804,Silver Creek Prospect,48.97288,-121.13344,United States,Washington,Copper,"Gold, Molybdenum","Silver, Tungsten",,U,Occurrence,79: Porphyry Cu-Mo
+10047836,Camp Creek Mine,46.36064,-121.79007,United States,Washington,Copper,,"Gold, Platinum, Molybdenum, Zinc, Lead",,S,Past Producer,53: Porphyry Cu
+10047843,Golconda Mine,46.34731,-122.07091,United States,Washington,Gold,Copper,"Lead, Zinc",porphyry Cu,S,Prospect,85: Polymetallic veins
+10048292,Metcalf Mines,33.11371,-109.36121,United States,Arizona,Copper,"Silver, Gold, Molybdenum",Zinc,,S,Past Producer,53: Porphyry Cu
+10048335,Sunnyside Mine Group,31.45125,-110.74678,United States,Arizona,Copper,"Arsenic, Molybdenum, Lead, Silver","Gold, Zinc",Porphyry Cu,S,Producer,
+10048337,Red Mountain Mine,31.50375,-110.71928,United States,Arizona,"Aluminum, Copper","Molybdenum, Zinc, Lead","Gold, Potassium, Kaolin",Porphyry Cu,S,Past Producer,53: Porphyry Cu
+10048437,Buckindy,48.35482,-121.21788,United States,Washington,Copper,Molybdenum,"Tungsten, Silver",,N,Occurrence,79: Porphyry Cu-Mo
+10048438,Round Mountain,48.21843,-120.55702,United States,Washington,Copper,Molybdenum,,,U,Occurrence,53: Porphyry Cu
+10048439,Red Mountain,47.37538,-121.12508,United States,Washington,"Tungsten, Molybdenum, Copper",,,,U,Occurrence,79: Porphyry Cu-Mo
+10048440,North Fork,47.689,-121.662,United States,Washington,Copper,,,Porphyry copper,N,Prospect,53: Porphyry Cu
+10048441,Gold Creek,47.45482,-121.33536,United States,Washington,"Silver, Gold, Molybdenum, Copper",,,,U,Occurrence,53: Porphyry Cu
+10048444,Three Brothers Zone,47.51792,-121.3456,United States,Washington,"Molybdenum, Copper",,"Lead, Gold, Arsenic, Silver",porphyry Cu,U,Occurrence,53: Porphyry Cu
+10048445,Mesatchee Creek Prospects,46.87899,-121.41535,United States,Washington,Copper,"Gold, Silver",,,N,Occurrence,53: Porphyry Cu
+10048446,Seacrest,47.95288,-121.41593,United States,Washington,"Copper, Molybdenum","Nickel, Chromium","Zinc, Lead",,U,Occurrence,53: Porphyry Cu
+10048447,Esmeralda,48.15843,-120.88592,United States,Washington,"Gold, Copper",Silver,Arsenic,,N,Occurrence,53: Porphyry Cu
+10048448,Goericke,48.27176,-120.85676,United States,Washington,Copper,Silver,,,N,Occurrence,53: Porphyry Cu
+10048449,Monument Peak,48.76177,-120.41814,United States,Washington,Copper,Molybdenum,"Gold, Silver",,N,Occurrence,53: Porphyry Cu
+10048588,Matt,47.94426,-121.41343,United States,Washington,"Copper, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10048594,Red Mountain,47.94565,-121.40399,United States,Washington,"Copper, Silver, Gold",,,,N,Occurrence,53: Porphyry Cu
+10048596,Fortress Mountain,48.17788,-120.9437,United States,Washington,Copper,Molybdenum,,,N,Occurrence,79: Porphyry Cu-Mo
+10048601,Goff,47.98315,-121.15064,United States,Washington,"Silver, Copper, Gold",,,,N,Occurrence,53: Porphyry Cu
+10048648,Goat Rocks,46.52065,-121.47118,United States,Washington,"Copper, Molybdenum",,"Cobalt, Nickel, Lead, Silver, Zinc",,N,Occurrence,53: Porphyry Cu
+10048655,Pedro Zone,47.52093,-121.34037,United States,Washington,Copper,"Lead, Zinc, Molybdenum",,porphyry Cu,S,Occurrence,53: Porphyry Cu
+10048777,I-10,32.09012,-110.03066,United States,Arizona,Copper,,,,N,Occurrence,53: Porphyry Cu
+10048830,Ann Mason,38.95991,-119.27098,United States,Nevada,Copper,,,,N,Occurrence,53: Porphyry Cu
+10053081,Auzrite Mine,42.2507,-118.71074,United States,Oregon,Gold,"Silver, Copper",,,Y,Past Producer,53: Porphyry Cu
+10055223,Bunn Level Occurrence,35.35649,-78.83781,United States,North Carolina,Molybdenum,"Copper, Silver",,Hydrothermal Stockwork,U,Occurrence,79: Porphyry Cu-Mo
+10055332,Moss-Richardson Prospect,36.23647,-77.88832,United States,North Carolina,Molybdenum,Copper,,,U,Occurrence,79: Porphyry Cu-Mo
+10055334,Ellis Prospect,36.28036,-77.88999,United States,North Carolina,Molybdenum,Copper,Tungsten,,U,Occurrence,79: Porphyry Cu-Mo
+10055922,Clipper,47.51788,-121.34564,United States,Washington,"Copper, Molybdenum",,"Gold, Lead, Zinc, Arsenic",,N,Occurrence,53: Porphyry Cu
+10055923,Condor-Hemlock,47.49649,-121.3693,United States,Washington,"Molybdenum, Copper","Gold, Silver",,porphyry Cu,N,Occurrence,79: Porphyry Cu-Mo
+10056009,Mazama,48.61455,-120.38313,United States,Washington,Copper,,,,N,Past Producer,53: Porphyry Cu
+10064808,Continental Breccia Pipe,32.85289,-108.09783,United States,New Mexico,"Zinc, Copper, Molybdenum",,,Hydrothermal Breccia-Filling,N,Prospect,53: Porphyry Cu
+10067172,Mineral Butte Prospect,33.11398,-111.57988,United States,Arizona,Copper,"Gold, Molybdenum",,Porphyry Cu,N,Prospect,53: Porphyry Cu
+10068211,Stevenson Bowers Hill Copper Mine,41.39299,-73.16854,United States,Connecticut,Copper,,,Metamorphosed Volcanic An,S,Past Producer,53: Porphyry Cu
+10069296,Bingham Open Pit Mine,40.52077,-112.1458,United States,Utah,"Gold, Silver, Molybdenum, Copper","Zinc, Platinum, Bismuth, Lead","Selenium, Tellurium, Nickel, Palladium",Porphyry Cu-Mo,L,Producer,53: Porphyry Cu
+10071376,Mike Horse Mine,47.02314,-112.36262,United States,Montana,"Zinc, Lead, Silver","Copper, Gold",,porphyry copper,Y,Past Producer,
+10072137,Copper Basin,34.49172,-112.58408,United States,Arizona,Copper,Molybdenum,"Gold, Lead, Zinc, Silver",Porphyry Cu,S,Past Producer,53: Porphyry Cu
+10078685,Cumo Prospect,44.03598,-115.78426,United States,Idaho,"Copper, Molybdenum","Silver, Tungsten","Lead, Rhenium, Zinc, Gallium",Cu-Mo porphyry,N,Prospect,"79: Porphyry Cu-Mo80: Porphyry Mo, low-F"
+10080427,Ruth Mine,39.25772,-114.97198,United States,Nevada,Copper,"Rhenium, Gold, Silver, Molybdenum",,,L,Past Producer,"58: Porphyry Cu, skarn-related"
+10081559,Cuttingsville Mine,43.4858,-72.88232,United States,Vermont,Copper,"Tungsten, Molybdenum",,,N,Occurrence,78: Porphyry Cu-Au
+10084508,Catheart Mountain,45.534,-70.2161,United States,Maine,"Copper, Molybdenum, Rhenium",Fluorine-Fluorite,,Stockwork/Pipe,N,Occurrence,53: Porphyry Cu
+10085455,La Muda [23-5],18.32843,-66.07585,United States,Puerto Rico,"Copper, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10085421,Laundry Creek Prospect,18.28955,-66.83836,United States,Puerto Rico,Copper,,,,N,Occurrence,78: Porphyry Cu-Au
+10085422,Copper Creek Prospect,18.27149,-66.8203,United States,Puerto Rico,Copper,,,,N,Occurrence,78: Porphyry Cu-Au
+10085423,Tanama Deposit,18.25899,-66.79086,United States,Puerto Rico,"Copper, Gold",,,,N,Occurrence,78: Porphyry Cu-Au
+10085452,La Muda [23-2],18.33898,-66.11363,United States,Puerto Rico,"Copper, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10085453,La Muda [23-3],18.33259,-66.0989,United States,Puerto Rico,"Copper, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10085454,La Muda [23-4],18.32509,-66.08557,United States,Puerto Rico,"Copper, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10085468,Helecho Deposit,18.24455,-66.79947,United States,Puerto Rico,"Copper, Gold, Silver",,,,N,Occurrence,78: Porphyry Cu-Au
+10085480,Piedra Hueca Deposit,18.19788,-66.68614,United States,Puerto Rico,Copper,,,,N,Occurrence,78: Porphyry Cu-Au
+10085481,Sapo Alegre Prospect,18.19788,-66.67864,United States,Puerto Rico,"Copper, Molybdenum",,,,N,Occurrence,78: Porphyry Cu-Au
+10085482,Cala Abajo Deposit,18.18955,-66.68003,United States,Puerto Rico,"Copper, Gold",,,,N,Prospect,78: Porphyry Cu-Au
+10085511,Barranquitas Prospect,18.20205,-66.3089,United States,Puerto Rico,"Gold, Copper",,,,N,Occurrence,53: Porphyry Cu
+10085548,Rio Cuyon,18.11177,-66.24529,United States,Puerto Rico,Copper,Molybdenum,,,N,Occurrence,53: Porphyry Cu
+10085554,Cacao,18.01373,-66.03835,United States,Puerto Rico,Copper,,,,N,Occurrence,53: Porphyry Cu
+10085727,Red Hills Prospect,29.804,-104.40218,United States,Texas,"Copper, Molybdenum",,,porphyry copper,N,Prospect,53: Porphyry Cu
+10086452,Rio Santiago Copper Prospect,18.20066,-65.73278,United States,Puerto Rico,"Copper, Iron, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10086453,Humacao Copper Prospect,18.18399,-65.86612,United States,Puerto Rico,"Copper, Iron, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10087992,Chino Mine,32.794,-108.06644,United States,New Mexico,"Copper, Gold, Silver, Molybdenum",PGE,Lead,Porphyry Cu,L,Producer,"58: Porphyry Cu, skarn-related"
+10089294,Empire Mine,43.89197,-113.66932,United States,Idaho,"Gold, Copper, Silver","Zinc, Molybdenum, Tungsten",Lead,Cu-Zn skarn deposit,S,Past Producer,53: Porphyry Cu
+10093872,Unnamed 33-6,18.19483,-66.52864,United States,Puerto Rico,"Copper, Molybdenum",,,,N,Occurrence,53: Porphyry Cu
+10093977,Jumbo,63.23958,-149.61283,United States,Alaska,Copper,,,,,Prospect,"58: Porphyry Cu, skarn-related"
+10093982,Silver King,63.25959,-149.55283,United States,Alaska,"Copper, Silver, Gold","Bismuth, Cobalt, Antimony",,,,Prospect,"59: Skarn Cu78: Porphyry Cu-Au85: Polymetallic veins180: Simple Sb (veins, pods, etc)"
+10093989,Unnamed (north side of Carl Creek),62.0486,-141.5886,United States,Alaska,Copper,"Silver, Gold, Molybdenum",,,,Prospect,53: Porphyry Cu
+10094004,The Dome,62.80968,-144.08263,United States,Alaska,"Lead, Copper",,,,,Prospect,53: Porphyry Cu
+10094023,Venus,67.62972,-149.32333,United States,Alaska,"Silver, Gold, Copper",Molybdenum,,,,Prospect,"53: Porphyry Cu58: Porphyry Cu, skarn-related"
+10094026,Coal Creek,62.98263,-149.86087,United States,Alaska,Tin,"Copper, Gold, Molybdenum, Silver, Zinc, Tungsten",,,,Prospect,76: Porphyry Sn
+10094052,Weasel Mountain,56.48929,-158.19246,United States,Alaska,"Copper, Molybdenum","Zinc, Lead, Silver, Gold",,,,Occurrence,53: Porphyry Cu79: Porphyry Cu-Mo
+10094054,Taurus,63.64975,-141.35262,United States,Alaska,"Copper, Molybdenum, Gold",,,,,Prospect,79: Porphyry Cu-Mo
+10094056,Noah,63.1597,-143.41264,United States,Alaska,Copper,,,,,Prospect,79: Porphyry Cu-Mo
+10094067,Pass,60.37942,-154.47268,United States,Alaska,"Copper, Lead","Zinc, Antimony, Molybdenum, Silver",,,,Prospect,79: Porphyry Cu-Mo
+10095027,Korn Kob Mine,32.38733,-110.57762,United States,Arizona,"Tungsten, Molybdenum, Copper","Iron, Gold, Zinc, Silver",,Porphyry Cu,N,Past Producer,"58: Porphyry Cu, skarn-related"
+10095161,Camp Creek Prospects,44.30264,-118.21715,United States,Oregon,"Copper, Molybdenum, Silver, Zinc",,,,N,Occurrence,79: Porphyry Cu-Mo
+10095364,Sunrise Prospect,48.00841,-121.50451,United States,Washington,"Copper, Tungsten, Molybdenum","Gold, Silver","Bismuth, Lead, Zinc",Breccia Pipe,N,Prospect,79: Porphyry Cu-Mo
+10095811,Red Bird,46.79399,-121.35701,United States,Washington,Tungsten,"Copper, Molybdenum",Arsenic,,S,Occurrence,79: Porphyry Cu-Mo
+10095910,Newell Prospect,35.28316,-80.55091,United States,North Carolina,"Molybdenum, Copper",,,,U,Occurrence,79: Porphyry Cu-Mo
+10096770,Nim,63.27959,-149.43283,United States,Alaska,"Copper, Molybdenum, Silver, Gold","Lead, Zinc",,,,Prospect,78: Porphyry Cu-Au85: Polymetallic veins
+10096858,Bobcat Gulch Prospect,45.35629,-113.99452,United States,Idaho,"Molybdenum, Copper",,Gold,Porphyry Cu-Au,N,Prospect,78: Porphyry Cu-Au
+10096999,Dos Pobres Mine,32.96149,-109.67455,United States,Arizona,Copper,"Molybdenum, Gold",Silver,Porphyry Cu-Au,N,Unknown,78: Porphyry Cu-Au
+10097315,Margaret,46.3562,-122.08202,United States,Washington,"Copper, Molybdenum","Gold, Silver","Zinc, Arsenic, Lead",porphyry Cu,N,Prospect,53: Porphyry Cu78: Porphyry Cu-Au
+10097383,Hermosa Mountain Prospect,32.84761,-108.09728,United States,New Mexico,Copper,,,Supergene Enrichment,N,Prospect,53: Porphyry Cu
+10097911,Hanover Mountain Mine,32.85428,-108.07978,United States,New Mexico,"Copper, Iron","Gold, Silver, Lead, Zinc",,,S,Past Producer,53: Porphyry Cu
+10100755,Polar Star Mine,46.35231,-122.1073,United States,Washington,Copper,"Silver, Gold","Arsenic, Molybdenum","Vein, porphyry copper",S,Prospect,
+10101379,OK Mine,38.48329,-113.13136,United States,Utah,Copper,"Silver, Iron, Molybdenum, Gold",,Porphyry Cu-Breccia pipe,M,Producer,53: Porphyry Cu
+10101419,Copper Mining Co.,46.76871,-121.35035,United States,Washington,Copper,Tungsten,"Silver, Gold, Molybdenum",,S,Past Producer,79: Porphyry Cu-Mo
+10104070,Bisbee Coalition Mines,31.48875,-109.98704,United States,Arizona,"Copper, Gold, Silver",,,,S,Past Producer,53: Porphyry Cu
+10104088,Gibson Mine,33.33425,-110.94236,United States,Arizona,Copper,"Gold, Silver",,Porphyry Cu,S,Past Producer,53: Porphyry Cu
+10106252,CK Gold,41.14469,-105.18615,United States,Wyoming,"Gold, Copper",,Silver,Porphyry Cu-Au,S,Past Producer,78: Porphyry Cu-Au
+10107717,Dutch Miller,47.55899,-121.2398,United States,Washington,Copper,"Gold, Silver, Lead, Zinc","Arsenic, Antimony",,S,Producer,53: Porphyry Cu
+10107742,Mountain Beaver,48.79066,-120.32036,United States,Washington,Copper,"Silver, Gold",Bismuth,,S,Producer,78: Porphyry Cu-Au
+10109418,Superior,40.2032,-120.77465,United States,California,Copper,"Gold, Silver","Zinc, Lead",,S,Producer,53: Porphyry Cu
+10111429,Mission Mine,31.99234,-111.0643,United States,Arizona,"Silver, Molybdenum, Copper","PGE, Gold, Lead, Zinc","Cadmium, Tungsten, Tin, Fluorine-Fluorite","Porphyry Cu, Skarn related",L,Producer,"58: Porphyry Cu, skarn-related"
+10113259,San Manuel Mine,32.6837,-110.69348,United States,Arizona,Copper,"Vanadium, Zinc, Rhenium, Molybdenum, Lead, Silver, Gold",Titanium,Porphyry Cu-Mo,,Past Producer,53: Porphyry Cu
+10113316,Santa Cruz,32.89979,-111.88242,United States,Arizona,Copper,Molybdenum,"Gold, Silver",Porphyry Cu,,Past Producer,53: Porphyry Cu
+10113726,Alvarez Claims,33.03569,-111.2163,United States,Arizona,"Iron, Copper, Stone",Gold,,Porphyry Cu,,Past Producer,53: Porphyry Cu
+10113911,Mineral Park,35.36422,-114.15026,United States,Arizona,"Silver, Molybdenum, Copper",Gold,,"Porphyry Cu-Mo, Vein, polymetallic, porphyry Cu-related",,Producer,79: Porphyry Cu-Mo85: Polymetallic veins
+10129805,Bingham Canyon,40.52074,-112.1458,United States,Utah,Copper,"Silver, Gold, Molybdenum",,Porphyry Cu-Mo,,Plant,"58: Porphyry Cu, skarn-related79: Porphyry Cu-Mo"
+10131061,Middle Fork Property,47.51152,-121.3498,United States,Washington,Copper,"Silver, Molybdenum, Gold",,Porphyry copper,,Past Producer,53: Porphyry Cu
+10133042,Kirwin,43.87493,-109.28465,United States,Wyoming,Copper,"Silver, Molybdenum, Gold, Lead, Zinc",,Porphyry Cu,,Past Producer,53: Porphyry Cu
+10137553,Superior,33.30539,-111.0651,United States,Arizona,"Molybdenum, Silver, Gold, Copper","Manganese, Zinc, Lead","Bismuth, Silica, Iron, Arsenic, Cadmium",Porphyry Cu,,Past Producer,53: Porphyry Cu
+10137918,Sierrita,31.87152,-111.14879,United States,Arizona,Copper,"Zinc, Lead, Silver, Gold, Molybdenum",Rhenium,Porphyry Cu-Mo,,Producer,79: Porphyry Cu-Mo
+10149678,Yerington Mine,38.98351,-119.19408,United States,Nevada,Copper,"Iron, Gold","Molybdenum, Silver, Uranium",Porphyry Cu,,Past Producer,53: Porphyry Cu59: Skarn Cu
+10150841,Copper Flat,32.96821,-107.5417,United States,New Mexico,Copper,"Silver, Molybdenum, Gold",,Porphyry Cu,,Past Producer,79: Porphyry Cu-Mo
+10161576,Bee Creek,56.5117,-158.3846,United States,Alaska,Copper,Molybdenum,"Zinc, Silver, Gold, Lead",Porphyry Cu,,Prospect,53: Porphyry Cu79: Porphyry Cu-Mo
+10161929,Silver Bell mine,32.39371,-111.5015,United States,Arizona,Copper,Silver,Molybdenum,Porphyry Cu-Mo,,Producer,79: Porphyry Cu-Mo
+10162257,Tohono,32.5168,-111.90071,United States,Arizona,"Copper Oxide, Copper Sulfide",Molybdenum,"Silver, Zinc, Gold, Silica, Lead",,,Producer,"58: Porphyry Cu, skarn-related"
+10162326,Bagdad,34.58474,-113.20857,United States,Arizona,"Copper, Copper Sulfide","Silver, Molybdenum, Gold, Lead, Zinc, Semiprecious Gemstone, Titanium, Metal, Rhodium",,Porphyry Cu,,Producer,53: Porphyry Cu
+10173000,Montana Resources (Butte/Berkely/Continental),46.0202,-112.52729,United States,Montana,"Copper, Silver, Molybdenum",Gold,"Zinc, Manganese, Lead",Porphyry Cu-Mo,,Producer,79: Porphyry Cu-Mo
+10174772,Tyrone,32.63622,-108.37312,United States,New Mexico,"Silver, Gold, Copper","Lead, Zinc, Gemstone, Fluorine-Fluorite","Vanadium, Molybdenum, Uranium",Porphyry Cu,,Producer,53: Porphyry Cu
+10184420,Miami East,33.40698,-110.87569,United States,Arizona,Copper,"Silver, Molybdenum, Gold",,Porphyry Copper,,Past Producer,53: Porphyry Cu
+10185792,Bluebird,33.40978,-110.90489,United States,Arizona,Copper,,,Porphyry Cu,,Past Producer,53: Porphyry Cu
+10186051,Cyprus Miami,33.40818,-110.88679,United States,Arizona,"Copper, Molybdenum","Silver, Gold","Rhodium, Zinc, Lead, PGE",Porphyry Cu-Mo,,Producer,79: Porphyry Cu-Mo
+10186598,Florence,33.04785,-111.43072,United States,Arizona,"Copper Sulfide, Copper Oxide",Molybdenum,,,,Prospect,"58: Porphyry Cu, skarn-related"
+10193063,Sultana Project,43.88977,-113.67517,United States,Idaho,"Silver, Gold, Copper",Molybdenum,,,,Prospect,53: Porphyry Cu64: Skarn Au
+10209543,Lone Star,32.93085,-109.62307,United States,Arizona,Copper,,,Porphyry Cu-Au,,Past Producer,78: Porphyry Cu-Au
+10209824,Lonesome Pine and Esther Groups,33.34178,-110.90349,United States,Arizona,Copper,"Molybdenum, Tungsten, Lead",,Porphyry Cu,,Prospect,53: Porphyry Cu
+10210123,Baultoff,62.10512,-141.21838,United States,Alaska,Copper,,"Molybdenum, Gold, Silver",,,Prospect,53: Porphyry Cu79: Porphyry Cu-Mo
+10210616,Ray Mine,33.18315,-110.99236,United States,Arizona,Copper,"Silver, Gold","Zinc, Lead, Molybdenum",Porphyry Cu-Mo,,Producer,79: Porphyry Cu-Mo
+10210685,Helvetia East,31.83263,-110.75878,United States,Arizona,"Copper, Silver","Lead, Zinc, Molybdenum, Gold",,"Porphyry Cu, Skarn Related",,Past Producer,"58: Porphyry Cu, skarn-related"
+10221947,Heddleston Deposit,47.0233,-112.3627,United States,Montana,Copper,"Gold, Zinc, Lead, Silver, Molybdenum",,Porphyry Cu-Mo,,Past Producer,"79: Porphyry Cu-Mo80: Porphyry Mo, low-F"
+10234135,Christmas,33.05899,-110.74239,United States,Arizona,Copper,"Iron, Silver, Gold",,Porphyry Cu-Skarn related,,Past Producer,"58: Porphyry Cu, skarn-related"
+10234825,Twin Buttes,31.90822,-111.05069,United States,Arizona,"Copper Sulfide, Copper Oxide","Lead, Silver, Molybdenum, Gold","Uranium, Zinc, Wollastonite","Porphyry Cu, Skarn Related",,Past Producer,"58: Porphyry Cu, skarn-related"
+10257231,Copper Cities & Diamond H,33.44588,-110.88209,United States,Arizona,Copper,"Gold, Zinc, Silver, Molybdenum, Lead","Uranium, Gemstone",Porphyry Cu-Mo,,Past Producer,79: Porphyry Cu-Mo
+10258264,Pebble Deposit,59.8971,-155.2952,United States,Alaska,"Copper, Gold","Molybdenum, Silver",,,,Prospect,78: Porphyry Cu-Au
+10258292,Pinto Valley,33.41228,-110.9646,United States,Arizona,Copper,"Molybdenum, Gold, Silver, Gemstone","Rhenium, Barium-Barite, Fluorine-Fluorite",Porphyry Cu-Mo,,Producer,53: Porphyry Cu
+10258737,Unnamed (north of upper Antler Creek),62.20369,-142.84744,United States,Alaska,"Molybdenum, Copper","Gold, Silver",Zinc,,,Prospect,79: Porphyry Cu-Mo
+10261965,Lights Creek Copper Deposits,40.21657,-120.78434,United States,California,Copper,"Gold, Silver",,,,Past Producer,53: Porphyry Cu
+10264283,Allard Stock,37.40671,-108.08895,United States,Colorado,Copper,,"Gold, Silver, PGE, Lead",,,Occurrence,53: Porphyry Cu
+10277595,Germania,46.35591,-122.08449,United States,Washington,Copper,,Gold,,,Prospect,78: Porphyry Cu-Au
+10282444,Morenci Mine,33.089,-109.35375,United States,Arizona,Copper,"Gold, Silver, Molybdenum, Gemstone","REE, Zinc, Uranium, Lead, Talc-Soapstone, Gypsum-Anhydrite, Garnet",Porphyry Cu-Mo,,Producer,79: Porphyry Cu-Mo
+10282707,Cochise,31.44044,-109.90755,United States,Arizona,Copper,,,Porphyry Cu-supergene enrichment,,Prospect,53: Porphyry Cu
+10282788,Chathenda Creek,62.19969,-142.70254,United States,Alaska,"Molybdenum, Copper","Silver, Gold",,,,Prospect,79: Porphyry Cu-Mo
+10282908,Van Dyke,33.39178,-110.87569,United States,Arizona,Copper,"Silver, Fluorine-Fluorite",,Porphyry Cu,,Past Producer,53: Porphyry Cu
+10283179,Sacaton,32.95465,-111.8166,United States,Arizona,"Molybdenum, Copper","Gold, Silver",,Porphyry Cu-Au,,Past Producer,78: Porphyry Cu-Au
+10283204,New Cornelia Ajo,32.354,-112.86854,United States,Arizona,Copper,"Zinc, Silver, Molybdenum, Gold, Semiprecious Gemstone","Iron, Niobium (Columbium), Titanium, Rubidium",Porphyry Cu,,Past Producer,53: Porphyry Cu
+10307318,Unnamed (Between Portage Bay and Chignik Lake),56.19928,-158.70245,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10307312,Unnamed (near the head of Portage Bay),56.20928,-158.61245,United States,Alaska,Copper,Silver,,,,Occurrence,53: Porphyry Cu
+10307313,Unnamed (at the head of Kuiukta Bay),56.18928,-158.51245,United States,Alaska,Copper,"Lead, Silver, Gold",,,,Occurrence,53: Porphyry Cu
+10307315,Unnamed (between arms of Castle Bay),56.20929,-158.31244,United States,Alaska,Copper,"Silver, Molybdenum",,,,Occurrence,53: Porphyry Cu
+10307316,Unnamed (in Knife Peak area),56.26927,-159.09246,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10307317,Unnamed (west of Hook Bay),56.49929,-158.20246,United States,Alaska,"Zinc, Copper",,,,,Occurrence,53: Porphyry Cu
+10307479,Unnamed (in headwaters of Grubstake Creek),62.78768,-144.03263,United States,Alaska,"Gold, Copper","Zinc, Lead, Iron",,,,Prospect,78: Porphyry Cu-Au
+10307480,Unnamed (in upper Slope Creek),62.78968,-144.01263,United States,Alaska,"Gold, Copper","Zinc, Lead, Iron",,,,Prospect,78: Porphyry Cu-Au
+10307485,Unnamed (near the West Fork of Ahtell Creek),62.83968,-144.11264,United States,Alaska,"Copper, Gold",,,,,Occurrence,78: Porphyry Cu-Au
+10307492,Judy,62.98969,-144.05265,United States,Alaska,Copper,Gold,,,,Prospect,"58: Porphyry Cu, skarn-related"
+10307563,Green Spike,63.0996,-148.88779,United States,Alaska,"Silver, Molybdenum, Copper","Zinc, Tin",,,,Prospect,76: Porphyry Sn
+10307566,Unnamed (west end of Reindeer Hills),63.4006,-148.86882,United States,Alaska,"Molybdenum, Copper",,,,,Occurrence,79: Porphyry Cu-Mo
+10307569,Unnamed (north of upper Schist Creek),63.47161,-148.61682,United States,Alaska,"Molybdenum, Copper, Silver",,,,,Occurrence,79: Porphyry Cu-Mo
+10307653,Ready Mix,55.35974,-131.68177,United States,Alaska,"Molybdenum, Copper, Gold",,,,,Prospect,"80: Porphyry Mo, low-F85: Polymetallic veins273: Low-sulfide Au-quartz vein"
+10307717,Unnamed (near Winter Creek),65.41966,-148.62503,United States,Alaska,"Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10307763,Unnamed (north of Neacola River),61.08176,-153.41892,United States,Alaska,"Copper, Molybdenum",,,,,Occurrence,79: Porphyry Cu-Mo
+10307773,Neirod - East,63.53546,-155.998,United States,Alaska,Gold,"Zinc, Copper, Mercury, Antimony, Lead, Arsenic",,,,Prospect,78: Porphyry Cu-Au
+10307777,Tarn,63.53449,-154.54197,United States,Alaska,"Gold, Copper","Antimony, Arsenic",,,,Prospect,78: Porphyry Cu-Au
+10307778,Mystery Mountains East,63.52349,-154.56297,United States,Alaska,Copper,"Antimony, Arsenic, Silver",,,,Prospect,78: Porphyry Cu-Au
+10307780,Copenhagen Hill,63.51449,-154.62897,United States,Alaska,Copper,"Gold, Silver",,,,Prospect,78: Porphyry Cu-Au
+10307782,Frozen Creek,63.53149,-154.51597,United States,Alaska,"Copper, Gold",Silver,,,,Prospect,78: Porphyry Cu-Au
+10307785,Von Frank - South,63.5275,-154.33797,United States,Alaska,"Copper, Gold","Molybdenum, Arsenic",,,,Prospect,78: Porphyry Cu-Au
+10307822,Unnamed (on Candle Creek),62.86245,-155.83693,United States,Alaska,Gold,"Antimony, Copper, Mercury, Silver",,,,Prospect,78: Porphyry Cu-Au
+10308082,Pmrgx-5,55.18021,-161.82243,United States,Alaska,"Copper, Silver, Gold","Zinc, Lead, Molybdenum",,,,Occurrence,53: Porphyry Cu78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10308093,Four Bear,55.60623,-161.10244,United States,Alaska,"Zinc, Lead, Copper, Gold, Silver","Arsenic, Mercury",,,,Prospect,53: Porphyry Cu78: Porphyry Cu-Au
+10308102,Unnamed (between Balboa Bay and Dorenoi Bay),55.61924,-160.49244,United States,Alaska,"Zinc, Lead, Gold, Copper, Silver","Molybdenum, Antimony, Arsenic, Mercury",,,,Prospect,53: Porphyry Cu79: Porphyry Cu-Mo85: Polymetallic veins
+10308105,Pmrgx-19,55.69824,-160.52644,United States,Alaska,"Copper, Silver",,,,,Occurrence,53: Porphyry Cu
+10308124,Unnamed (southwest of head of Zachary Bay),55.28323,-160.70942,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu78: Porphyry Cu-Au
+10308130,Unnamed (south of Zachary Bay),55.25323,-160.63542,United States,Alaska,"Copper, Gold",Molybdenum,,,,Prospect,53: Porphyry Cu78: Porphyry Cu-Au
+10308156,Unnamed (east of Sapsuk Lake),55.66923,-160.92244,United States,Alaska,"Zinc, Lead, Copper, Silver","Gold, Molybdenum",,,,Occurrence,53: Porphyry Cu79: Porphyry Cu-Mo
+10308207,Ivanof,55.88726,-159.42244,United States,Alaska,"Molybdenum, Copper, Gold, Silver","Zinc, Lead, Arsenic",,,,Prospect,53: Porphyry Cu78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10308208,Clark Bay,55.82925,-159.90244,United States,Alaska,Copper,"Zinc, Gold, Molybdenum, Silver",,,,Occurrence,53: Porphyry Cu78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10308209,Dent Point,55.84925,-159.79244,United States,Alaska,"Gold, Silver, Copper","Lead, Zinc, Molybdenum, Arsenic",,,,Occurrence,53: Porphyry Cu78: Porphyry Cu-Au79: Porphyry Cu-Mo
+10308367,Baggage,63.66976,-141.10262,United States,Alaska,Copper,,,,,Prospect,79: Porphyry Cu-Mo
+10308377,Shady Ridge,63.09974,-141.10257,United States,Alaska,"Molybdenum, Copper",,,,,Prospect,79: Porphyry Cu-Mo
+10308351,Unnamed (southeast Nakchamik Island),56.3193,-157.82244,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10308352,Unnamed (east tip of Sutwik Island),56.49932,-156.90244,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10308354,Unnamed (east of Yantarni Creek),56.89931,-157.30247,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10308355,Unnamed (on Unavikshak Island),56.4893,-157.72245,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10308356,Unnamed (near headwaters of Main Creek),56.89931,-157.50248,United States,Alaska,Copper,,,,,Occurrence,53: Porphyry Cu
+10308370,J-26,63.98173,-143.28372,United States,Alaska,"Molybdenum, Copper","Zinc, Lead, Gold, Silver",,,,Prospect,79: Porphyry Cu-Mo
+10308376,Oreo,63.37974,-141.81261,United States,Alaska,Copper,,,,,Prospect,79: Porphyry Cu-Mo
+10308379,"VW, VABM West",63.74573,-142.83468,United States,Alaska,"Molybdenum, Copper",Gold,,,,Prospect,79: Porphyry Cu-Mo
+10308445,Unnamed (on the Yentna Glacier),62.73653,-151.68083,United States,Alaska,"Molybdenum, Copper",,,,,Occurrence,"79: Porphyry Cu-Mo80: Porphyry Mo, low-F"
+10308446,Unnamed (on the Yentna Glacier),62.70653,-151.71883,United States,Alaska,"Molybdenum, Copper",,,,,Occurrence,"79: Porphyry Cu-Mo80: Porphyry Mo, low-F"
+10308453,Unnamed (on Portage Creek),62.00849,-152.90279,United States,Alaska,"Molybdenum, Copper, Gold",Arsenic,,,,Occurrence,53: Porphyry Cu
+10308478,Unnamed (on western Rootok Island),54.04113,-165.5634,United States,Alaska,"Silver, Gold, Copper","Zinc, Molybdenum",,,,Occurrence,53: Porphyry Cu
+10308504,McLeod,63.2705,-159.28776,United States,Alaska,Molybdenum,"Uranium, Tungsten, Lead, Tin, Manganese, Copper, Silver",,,,Prospect,"80: Porphyry Mo, low-F"
+10308505,Moly Dike,63.27439,-159.29137,United States,Alaska,Molybdenum,"Tungsten, Lead, Tin, Manganese, Copper, Silver",,,,Occurrence,"80: Porphyry Mo, low-F"
+10308542,Eva,67.64971,-149.41334,United States,Alaska,Copper,"Gold, Silver",,,,Prospect,"58: Porphyry Cu, skarn-related"
+10308543,Victor,67.62971,-149.38334,United States,Alaska,Copper,Gold,,,,Prospect,"58: Porphyry Cu, skarn-related"
+10308610,Venitia,55.32974,-131.62177,United States,Alaska,"Gold, Molybdenum",Copper,,,,Prospect,"80: Porphyry Mo, low-F"
+10308803,Warner Bay,56.14928,-158.41244,United States,Alaska,"Zinc, Lead, Molybdenum, Copper, Gold, Silver","Tin, Tungsten",,,,Prospect,79: Porphyry Cu-Mo
+10308916,Nunatak (Muir Inlet),58.98973,-136.1051,United States,Alaska,Molybdenum,"Copper, Gold, Silver",,,,Prospect,"80: Porphyry Mo, low-F"
+10308917,Unnamed (Bruce Hills),58.98273,-136.34311,United States,Alaska,"Molybdenum, Copper","Zinc, Lead, Silver",,,,Prospect,53: Porphyry Cu54: Porphyry Cu (North America)
+10308923,Orange Hill,62.20549,-142.84454,United States,Alaska,"Copper, Molybdenum, Gold, Silver",,,,,Prospect,79: Porphyry Cu-Mo
+10308987,Pyramid,55.62924,-160.67244,United States,Alaska,"Copper, Molybdenum","Zinc, Antimony, Lead, Gold, Silver",,,,Prospect,53: Porphyry Cu54: Porphyry Cu (North America)79: Porphyry Cu-Mo
+10309002,Margerie,59.00972,-137.09213,United States,Alaska,"Tungsten, Copper, Gold, Silver, Cobalt","Molybdenum, Zinc","Bismuth, Arsenic, Barium-Barite",,,Prospect,53: Porphyry Cu54: Porphyry Cu (North America)
+10310307,Copper Canyon Porphyry Copper Deposit,40.545,-117.12611,United States,Nevada,"Copper, Gold, Silver","Lead, Zinc",Iron,"Porphyry Copper, skarn",M,Past Producer,{53: Porphyry Cu}{59: Skarn Cu}
+10310303,Copper Canyon Skarn Deposits,40.50851,-117.14262,United States,Nevada,"Gold, Silver, Copper","Lead, Zinc","Arsenic, Bismuth, Tellurium","skarn, replacement, stratiform, stratabound",S,Past Producer,"58: Porphyry Cu, skarn-related64: Skarn Au"
+10310305,Buckingham Molybdenum Deposit,40.6134,-117.0375,United States,Nevada,"Molybdenum, Silver","Copper, Gold, Tungsten","Lead, Zinc",replacement,S,Past Producer,"80: Porphyry Mo, low-F"
+10310327,Copper Basin Open Pit Mine Area,40.61212,-117.0365,United States,Nevada,"Copper, Gold","Molybdenum, Silver, Lead, Zinc",,"replacement, fracture fillings; secondarily-enriched.",S,Past Producer,"58: Porphyry Cu, skarn-related"
+10310342,Pine Nut Molybdenum Prospect,38.87019,-119.62488,United States,Nevada,"Molybdenum, Tungsten","Gold, Copper",,Pluton-related,S,Past Producer,"80: Porphyry Mo, low-F"
+10310360,Sullivan Mine,38.78159,-117.9515,United States,Nevada,"Gold, Silver, Copper",,,Porphyry Cu,S,Past Producer,"{53: Porphyry Cu}{105: Epithermal vein, generic}"
+10310364,Hall Molybdenum Mine,38.3211,-117.2969,United States,Nevada,"Copper, Molybdenum","Silver, Gold",,"vein, porphyry, pluton-related",Y,Producer,"80: Porphyry Mo, low-F"
+10310385,Ann Mason Copper Deposit,38.95991,-119.27098,United States,Nevada,Copper,"Molybdenum, Silver, Gold",,Porphyry copper,N,Prospect,53: Porphyry Cu
+10310387,MacArthur Copper Deposit,39.04741,-119.2407,United States,Nevada,Copper,,,disseminated,S,Past Producer,53: Porphyry Cu
+10310388,Lago Deposit,39.01491,-119.18459,United States,Nevada,"Copper, Molybdenum","Silver, Gold",,Porphyry copper,N,Prospect,53: Porphyry Cu79: Porphyry Cu-Mo
+10310402,Robinson Mine,39.25661,-114.99948,United States,Nevada,"Copper, Gold","Molybdenum, Silver",,Porphyry Cu-Au,L,Producer,"58: Porphyry Cu, skarn-related78: Porphyry Cu-Au"
+10310421,Phoenix Project,40.5473,-117.1247,United States,Nevada,"Gold, Copper",Silver,"Palladium, Molybdenum, Lead, Zinc, Arsenic","contact metasomatic, wallrock porphyry, partial replacement",M,Producer,"58: Porphyry Cu, skarn-related"
+10310475,Mount Hope Molybdenum Deposit,39.79159,-116.17591,United States,Nevada,"Molybdenum, Copper","Silver, Gold, Zinc, Lead",Cadmium,pluton-related porphyry molybdenum,L,Past Producer,50: Climax Mo
+10310521,Contact District Copper Project,41.78056,-114.77639,United States,Nevada,"Silver, Copper","Molybdenum, Gold",Barium-Barite,"skarn-related porphyry copper; Disseminated, replacement, and vein",S,Past Producer,"58: Porphyry Cu, skarn-related"
+10310523,Victoria Mine,40.32909,-114.55226,United States,Nevada,Copper,"Gold, Silver","Bismuth, Lead",replacement-contact zone,Y,Producer,53: Porphyry Cu59: Skarn Cu
+10310559,New York Canyon/Longshot Ridge Project,38.50798,-118.09705,United States,Nevada,Copper,"Iron, Tungsten",,Porphyry Cu-skarn related,S,Prospect,"53: Porphyry Cu58: Porphyry Cu, skarn-related"
+10310568,Buffalo Valley Molybdenum Prospect,40.54237,-117.25129,United States,Nevada,"Copper, Molybdenum","Lead, Zinc",,"pluton-related, porphyry molybdenum",S,Prospect,"80: Porphyry Mo, low-F"
+10400191,"Butte, Veins (Anaconda)",46.0199,-112.53089,United States,Montana,"Copper, Silver, Gold","Bismuth, Cadmium, Manganese, Zinc, Lead, Selenium",Tellurium,"Vein, Polymetallic, Porphyry Cu-Mo related",,Past Producer,85: Polymetallic veins
+10400263,Blanca District,37.57174,-105.48731,United States,Colorado,"Copper, Zinc, Lead, Silver","Molybdenum, Tungsten, Gold, Antimony",,hydrothermal veins,,Past Producer,79: Porphyry Cu-Mo85: Polymetallic veins
+10400304,Sheep Mountain,34.0375,-112.34583,United States,Arizona,"Molybdenum, Copper",,,Porphyry Cu-Mo,,Prospect,79: Porphyry Cu-Mo
+10400314,Safford Mine,32.9468,-109.6542,United States,Arizona,Copper,Gold,"Silver, Molybdenum",Porphyry Cu-Au,,Producer,78: Porphyry Cu-Au
+10400361,Crater Mountain,44.0318,-109.6381,United States,Wyoming,"Molybdenum, Copper","Lead, Zinc, Silver",Gold,Porphyry Cu,,Prospect,53: Porphyry Cu
+10400368,Silver Creek,44.0283,-109.6748,United States,Wyoming,"Molybdenum, Copper",,,Porphyry Cu,,Prospect,
+10400395,Superior East,33.378,-110.998,United States,Arizona,Copper,Molybdenum,Silver,Porphyry Cu,,Prospect,53: Porphyry Cu
+60000190,Ray District,33.15009,-111.0174,United States,Arizona,"Zinc, Lead, Copper","Molybdenum, Silver, Gold","Talc-Soapstone, Vanadium","PORPHYRY, DISSEMINATED, VEIN, REPLACEMENT",Y,Past Producer,
+60000203,Helvetia-Rosemont District,31.86683,-110.78398,United States,Arizona,Copper,"Zinc, Silver","Molybdenum, Tungsten","SKARN, PYROMETASOMATIC",M,Past Producer,"58: Porphyry Cu, skarn-related"
+60000281,Ajo District,32.3668,-112.86744,United States,Arizona,"Gold, Silver, Copper","Molybdenum, Zinc, Gemstone","Titanium, Niobium (Columbium), Iron","PORPHYRY CU, VEINS",L,Producer,
+60000298,Silver Bell District,32.42041,-111.541,United States,Arizona,Copper,"Silver, Gold, Lead, Molybdenum","Zinc, Vanadium, Fluorine-Fluorite, Barium-Barite",SUPERGENE ENRICHED PORPHYRY COPPER,L,Producer,"58: Porphyry Cu, skarn-related"
+60000385,Anaconda Range Area,45.83319,-113.58422,United States,Montana,"Silver, Lead, Copper","Zinc, Gold","Molybdenum, Tungsten","VEIN, REPLACEMENT, CONTACT METASOMATIC, PORPHYRY",S,Prospect,
+60000887,Bingham District,40.51664,-112.1508,United States,Utah,"Copper, Silver, Gold, Molybdenum","Platinum, Zinc, Lead","Bismuth, Nickel, Selenium, Palladium","SECONDARY ENRICHMENT, REPLACEMENT, DISSEMINATED",L,Producer,59: Skarn Cu60: Skarn Zn-Pb78: Porphyry Cu-Au79: Porphyry Cu-Mo
+60000891,Pima District,31.96682,-111.08399,United States,Arizona,"Silver, Copper","Zinc, Lead",,"PORPHYRY, SKARN",Y,Producer,"58: Porphyry Cu, skarn-related"
+60000966,Robinson District,39.25664,-114.99947,United States,Nevada,"Gold, Copper, Zinc, Silver, Lead","Rhenium, Platinum, Palladium, Molybdenum",,PORPHYRY COPPER,L,Producer,"58: Porphyry Cu, skarn-related"
+60000972,Silver Crown District,41.145,-105.189,United States,Wyoming,"Gold, Silver, Copper",,"Lead, Palladium, Zinc, Tungsten, Titanium, Mercury, Platinum","PORPHYRY COPPER, HYDROTHERMAL",M,Producer,78: Porphyry Cu-Au85: Polymetallic veins
+60001009,Battle Mountain District,40.5085,-117.14265,United States,Nevada,"Gold, Copper, Silver","Lead, Zinc",Antimony,"REPLACEMENT, VEIN, DISSEMINATIONS, FRACT. FILL., SECONDARY ENRICHMENT BODIES",M,Past Producer,"58: Porphyry Cu, skarn-related"
+60001622,Butte District,46.0249,-112.53009,United States,Montana,"Lead, Zinc, Manganese, Silver, Copper, Gold","Tellurium, Sulfur, Cadmium, Selenium, Calcium, Bismuth",,"FISSURE VEINS, SHEAR ZONE, PLACER, PIPES, REPLACEMENTS",L,Producer,53: Porphyry Cu
+60001623,Johnson  District,32.11682,-110.06736,United States,Arizona,Copper,,,PORPHYRY UNKNOWN,M,Producer,
+60001624,Kirwin District,43.873,-109.303,United States,Wyoming,Copper,,,PORPHYRY UNKNOWN,M,Past Producer,{53: Porphyry Cu}
+60001629,"Basin (Cataract, Comet) District",46.3443,-112.26478,United States,Montana,"Gold, Silver","Quartz, Tin, Copper, Lead, Kyanite, Stone","Uranium, Arsenic, Antimony, Zinc","DISSEMINATED, VEINS, SHEAR ZONE, PLACER, PORPHYRY",L,Past Producer,
+60001650,Ely District (Robinson),39.25684,-114.99587,United States,Nevada,Copper,Gold,"Nickel, Palladium, Platinum","GOSSAN, BEDDED DEPOSITS",L,Producer,"58: Porphyry Cu, skarn-related"
