@@ -110,6 +110,16 @@ same target; the only difference is whether the model gets two coordinate column
 matching the other two domains. <strong>Autocorrelation is not the mechanism. Location-encoding predictors
 are.</strong></div>
 
+<h2>Test it on your own data</h2>
+<p>One script, no setup, thirty seconds. It removes the location-encoding columns, reruns both
+cross-validations, and tells you which of the two causes you have.</p>
+<pre><code>python src/64_quick_ablation.py
+
+                        random CV  spatial CV   inflation
+without location           0.9276      0.9223     +0.0053
+with location              0.9676      0.9304     +0.0371</code></pre>
+<p>Point <code>load_my_data()</code> at your own arrays and it gives the same verdict for your model.</p>
+
 <h2>A protocol, if you take it seriously</h2>
 <ul>
 <li>Measure the autocorrelation range before choosing anything. A correlogram costs minutes.</li>
