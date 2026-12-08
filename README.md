@@ -10,6 +10,8 @@ cross-validation" is not a well-defined instruction either.**
 
 **Written up for a general technical audience: [Your cross-validation score is inflated three times](https://dev.to/beicidev/your-cross-validation-score-is-inflated-three-times-and-use-spatial-cv-does-not-fix-it-1dj2)**
 
+**中文版：[README.zh.md](README.zh.md)**
+
 All data public. All code here. CPU only, about six minutes end to end. A GitHub Actions workflow
 re-runs the pipeline on every push.
 
