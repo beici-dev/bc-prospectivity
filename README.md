@@ -126,7 +126,35 @@ effect at all: autocorrelated predictors with a label fully determined by them g
 (-0.003 to +0.001). The one that works is categorical location-encoding plus an unobserved autocorrelated
 component, positive in 80 of 80 runs.
 
-`src/63_california.py` · `src/60_simulation_replicates.py`
+
+
+**Covertype corrects this, and the correction matters.** The same test on the forest data: 54 predictors,
+of which 44 are categorical identifiers of place (4 wilderness areas, 40 soil types). Deleting all 44
+moves the inflation by 0.0006 - from +0.0392 to +0.0386.
+
+| Predictors | Count | Random CV | Spatial CV | Inflation |
+| --- | ---: | ---: | ---: | ---: |
+| quantitative + soil + wilderness | 54 | 0.9377 | 0.8985 | +0.0392 |
+| quantitative + soil | 50 | 0.9332 | 0.8945 | +0.0388 |
+| quantitative only | 10 | 0.9209 | 0.8823 | +0.0386 |
+
+The ten remaining terrain variables are themselves smooth spatial fields - elevation and distance-to-water
+are continuous functions of position at the same length scale as the label. California's six socio-economic
+predictors are not.
+
+So the precise statement is: **what inflates the score is whether the predictor set contains variables that
+are smooth functions of position at the length scale over which the label is autocorrelated.** A categorical
+region id is the crudest such variable and the easiest to remove; a terrain covariate is the hard case,
+because it is both a legitimate predictor and a proxy for place, and no ablation separates the two.
+
+Which makes the test a diagnostic rather than a recipe:
+
+| Your predictors | Does removing coordinates help? |
+| --- | --- |
+| not spatial fields (California) | **decisive**: 0.041 to 0.005 |
+| themselves spatial fields (Covertype, geochemistry) | **uninformative**: 0.039 to 0.039 |
+
+`src/63_california.py` · `src/65_covertype_ablation.py` · `src/60_simulation_replicates.py`
 
 ---
 

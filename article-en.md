@@ -4,7 +4,7 @@ I measured how much a machine-learning score inflates when you validate spatial 
 
 Everything below comes from public data and code I can hand you: **https://github.com/beici-dev/bc-prospectivity** (DOI [10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)).
 
-## Two datasets, same mistake
+## Three datasets, same mistake
 
 Task one is mineral prospectivity: 65,008 stream-sediment geochemical samples and 15,142 mineral occurrences from British Columbia, Canada. Target: porphyry copper, 1,397 positive samples.
 
@@ -85,6 +85,37 @@ Without coordinates the inflation is 0.005 - effectively nothing, at every block
 **Autocorrelation in the predictors is not what inflates the score. The ability of the predictors to say where a sample is, is.**
 
 Note also that the block-size dependence only appears in the coordinate-included column. When the model cannot identify location at all, the curve is flat.
+
+## The same test on Covertype, and the correction it forces
+
+I ran the ablation on the forest data too, and it does not behave the same way.
+
+Covertype has 54 predictors: 10 continuous terrain variables, 4 wilderness-area indicators, 40 soil-type indicators. The last 44 name a place. Deleting all 44:
+
+| Predictors | Count | Random CV | Spatial CV | Inflation |
+| --- | ---: | ---: | ---: | ---: |
+| quantitative + soil + wilderness | 54 | 0.9377 | 0.8985 | +0.0392 |
+| quantitative + soil | 50 | 0.9332 | 0.8945 | +0.0388 |
+| quantitative only | 10 | 0.9209 | 0.8823 | +0.0386 |
+
+The inflation moves by 0.0006 across the whole range. Depriving the model of every variable that names a region does not touch it.
+
+Because the ten remaining terrain variables are themselves smooth spatial fields. Elevation and distance-to-water are continuous functions of position at the same length scale as the label, so a model given only those still knows roughly where a row sits. California's six socio-economic predictors vary within a block as much as between blocks; remove latitude and longitude and there is nothing left to recover position from.
+
+So the precise claim, and the one I now think is correct:
+
+**What inflates the score is whether the predictor set contains variables that are smooth functions of position at the length scale over which the label is autocorrelated.**
+
+A categorical region id is the crudest such variable, and the easiest to delete. A terrain covariate is the hard case: it is simultaneously a legitimate predictor and a proxy for place, and no ablation can separate the two roles.
+
+That makes the test a diagnostic rather than a recipe:
+
+| Your predictors | Does removing coordinates help? |
+| --- | --- |
+| not spatial fields (California) | **decisive** - 0.041 down to 0.005 |
+| themselves spatial fields (Covertype, geochemistry) | **uninformative** - 0.039 to 0.039 |
+
+In the second case the only available remedy is still blocked validation with a block size justified from the correlogram. What you cannot do is delete your way out of it.
 
 ## What actually causes it (I was wrong at first)
 
