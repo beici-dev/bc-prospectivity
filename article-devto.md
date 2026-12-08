@@ -1,0 +1,123 @@
+I measured how much a machine-learning score inflates when you validate spatial data the way almost everyone does. Then I measured it again on a completely unrelated dataset. Then I found the inflation is not one number at all.
+
+Everything below comes from public data and code I can hand you: **https://github.com/beici-dev/bc-prospectivity** (DOI [10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)).
+
+## Two datasets, same mistake
+
+Task one is mineral prospectivity: 65,008 stream-sediment geochemical samples and 15,142 mineral occurrences from British Columbia, Canada. Target: porphyry copper, 1,397 positive samples.
+
+Task two is the UCI Covertype benchmark: 581,012 forest survey points, 50 topographic and soil predictors, target Spruce/Fir.
+
+Nothing in common except one property: **nearby observations are not independent.**
+
+| | British Columbia | Covertype |
+| --- | ---: | ---: |
+| Random 5-fold CV | 0.931 | 0.940 |
+| Spatial block CV | 0.881 | 0.899 |
+| **Inflation** | **+0.050** | **+0.041** |
+
+Same features, same model, only the split changes. Four to five AUC points, twice, in unrelated domains. The Covertype gap resamples to +0.0413 with a 95% interval of [+0.0347, +0.0484] - positive in all 300 block-bootstrap replicates.
+
+So far this is the well-known story. Here is the part I did not expect.
+
+## "Use spatial cross-validation" is not a well-defined instruction
+
+Holding the data, the features and the model fixed, and changing **only the block size**:
+
+| Covertype block size | Spatial CV AUC | Inflation |
+| ---: | ---: | ---: |
+| 1,000 rows | 0.933 | +0.007 |
+| 5,000 | 0.898 | +0.041 |
+| 10,000 | 0.879 | +0.061 |
+| 50,000 | 0.829 | +0.111 |
+
+The two ends do not overlap: +0.0413 [+0.0347, +0.0484] against +0.1107 [+0.0886, +0.1437]. **A factor of sixteen from one design choice.**
+
+British Columbia shows the same shape, 0.036 at 0.5° to 0.085 at 3°.
+
+Two people with identical data and identical models can report AUCs more than 0.07 apart, both call it "spatial cross-validation", and neither be lying. The field has no convention for which point on that curve to quote.
+
+The fix is not complicated, it is just rarely done: measure the autocorrelation range first, set the block size from it, and report the curve rather than a point.
+
+```python
+from libpysal.weights import KNN
+from esda.moran import Moran
+
+w = KNN.from_array(coords_km, k=8)
+w.transform = "r"
+print(Moran(y, w, permutations=999).I)   # 0.68 on the BC data
+
+# then a block id per row, sized from the correlogram range
+from sklearn.model_selection import GroupKFold
+for train, test in GroupKFold(n_splits=5).split(X, y, block_id):
+    ...
+```
+
+On my data Moran's I of the target is 0.680, and the correlogram does not reach zero even at 300 km. It falls below 0.05 at about 100 km, which is why 1-degree blocks are the minimum defensible choice here - not because 1 degree is a natural unit.
+
+## Withholding the targets costs more than the split
+
+Spatial cross-validation is not the honest number either. I withheld every sample within 25 km of all 195 real ore-grade deposits and retrained:
+
+| Evaluation | Top-10% capture | Lift over random |
+| --- | ---: | ---: |
+| In-region spatial CV | 62.7% | 6.3x |
+| True holdout | 34.2% | 3.4x |
+
+Roughly half the reported skill. **That loss is bigger than the random-versus-spatial gap itself.**
+
+## What actually causes it (I was wrong at first)
+
+I assumed autocorrelation in the predictors was enough to create the leak, and tried to reproduce it in simulation.
+
+It is not enough. Data with strong spatial autocorrelation, where the label is fully determined by the predictors, gives an honest random-CV estimate: -0.003 to +0.001. Four different synthetic settings failed to produce any inflation.
+
+What does reproduce it is a specific combination: **categorical predictors that encode where you are**, together with **an unobserved autocorrelated component that drives part of the label**. Across twenty seeds and four configurations, the gap was positive in eighty of eighty runs, mean +0.027.
+
+That is exactly the situation in regional geochemistry: the survey grid locates a sample precisely, and explains the geology only partly.
+
+## A number I had to publish a correction for
+
+For a while this project reported that magmatic Ni-Cu prospectivity scored AUC 0.529 - chance. I wrote it up as a scale mismatch: the ore body is tens of metres across, one sample integrates a catchment of tens of km².
+
+Then I checked why. One script was using 86 features (including 26 engineered geological ratios); the rest of the project used 60.
+
+| Deposit type | 86 features | 60 features |
+| --- | ---: | ---: |
+| Porphyry Cu | 0.879 | 0.876 |
+| VMS | 0.779 | 0.785 |
+| Skarn | 0.766 | 0.756 |
+| **Magmatic Ni-Cu** | **0.529** | **0.619** |
+
+Every other family moved by less than 0.01. Only the family with 118 positive samples cared. Adding 26 features to the smallest dataset was a net loss, and the "chance" result was an artifact of that one configuration.
+
+The corrected number is 0.619 - still the weakest of six families, still consistent with the scale argument, but **weak, not absent.** It is in the repo, corrected in eight files, with the old number visible in the history.
+
+## Two things that are easy to get wrong
+
+**Residual autocorrelation is not a validity check.** Random CV leaves *whiter* residuals than spatial CV (Moran's I +0.473 against +0.510) because under a random split the model absorbs the spatial signal into its predictions. Low residual autocorrelation can be a symptom of leakage, not a sign of health.
+
+**Detection limits are model-dependent.** In geochemistry a negative value means "below detection limit" (its absolute value is the limit), but a negative longitude means west. Trees are rank-invariant and ignore the substitution entirely (-0.001). A logistic regression on the same data lost 0.031. The universal danger is that `log(-1)` is NaN and those rows disappear silently.
+
+## A short protocol
+
+If you take any of this seriously:
+
+1. Measure the autocorrelation range before choosing anything. A correlogram costs minutes.
+2. Set the block size from that range, not from the sample count, and report both.
+3. Report the curve, not a point. Three block sizes are enough.
+4. Distinguish the split choice from the target-withholding test. The second is stronger.
+5. Give intervals that resample spatial units, not observations.
+6. Report precision against the base rate, not AUC alone. At a 2.85% positive rate, AUC 0.88 and precision 0.17 describe the same model, and only the second is actionable.
+
+## What this does not say
+
+It does not propose a new estimator. It does not say spatial cross-validation should be abandoned - it says the number it returns is a design choice rather than a measurement, and that the same is true of the holdout.
+
+Everything runs on CPU in about six minutes, and a GitHub Actions workflow re-runs the pipeline on every push.
+
+**Code, data, manuscript:** https://github.com/beici-dev/bc-prospectivity
+**DOI:** [10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)
+**Findings page:** https://beici-dev.github.io/bc-prospectivity/
+
+If you have a spatial model in production with a random-split score attached to it, the number is probably optimistic by four to five points, and you can find out how much in an afternoon.
