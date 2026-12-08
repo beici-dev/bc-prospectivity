@@ -68,7 +68,18 @@ def main():
     naive = run_cv(X[cols].to_numpy(np.float32)[keep], y, blocks, spatial=False)
     print()
     print(f"random split (the wrong way): AUC {roc(y, naive):.3f}  capture {capture_rate(y, naive)*100:.1f}%")
-    print("a true holdout, not shown here, is about 3.3x lift -- see RESULTS.md")
+    hold = pathlib.Path(__file__).resolve().parent.parent / "out" / "holdout.parquet"
+    if hold.exists():
+        import pandas as _pd
+        h = _pd.read_parquet(hold)
+        yh = (h.md_km <= 2).astype(int).to_numpy()
+        order = np.argsort(-h.score.to_numpy())
+        k = int(len(yh) * 0.10)
+        cap = yh[order[:k]].sum() / yh.sum()
+        lift = yh[order[:k]].mean() / yh.mean()
+        print(f"true holdout (withheld deposits): capture {cap*100:.1f}%  lift {lift:.1f}x")
+    else:
+        print("true holdout: run src/44_holdout.py first -- see RESULTS.md")
 
 
 def roc(y, score):
