@@ -10,9 +10,9 @@ Cross-validation with randomly drawn folds is the default way to report the skil
 
 Replacing a random split with 1-degree blocks moves AUC from 0.931 to 0.881 on the geochemical data and from 0.940 to 0.899 on Covertype; the Covertype gap resamples to +0.0413, 95% interval [+0.0347, +0.0484], positive in all 300 block-bootstrap replicates. Blocked validation is itself optimistic: withholding every sample within 25 km of all 195 known deposits drops top-10% capture from 62.7% to 34.2% and apparent lift from 6.3x to 3.4x. Five feature-engineering attempts moved AUC by -0.016 to +0.013, inside sampling noise.
 
-Two results cut against the standard advice. The causal factor is not autocorrelation but location: withholding two coordinate columns from the California model, changing nothing else, reduces the measured inflation from 0.041 to 0.005. And the spatial-CV score is a family of numbers rather than a number - on Covertype the inflation runs from 0.007 to 0.111 with only the block size changed - so "use spatial cross-validation" is not a well-defined instruction unless the block size is justified and reported with it.
+Two results cut against the standard advice. The causal factor is not autocorrelation as such, but whether the predictors are smooth functions of position: withholding two coordinate columns from the California model cuts the inflation from 0.041 to 0.005, while on Covertype deleting all 44 categorical location indicators moves it by 0.0006, because the ten remaining terrain variables are themselves spatial fields. And the spatial-CV score is a family of numbers - on Covertype from 0.007 to 0.111 with only the block size changed - so 'use spatial cross-validation' is not well defined unless the block size is justified and reported with it.
 
-Across six deposit families the method is deposit-scale dependent, from 0.876 for porphyry Cu to 0.619 for magmatic Ni-Cu. A conformal layer covering 16.9% of the province captures 68.1% of known deposits at 31.2% precision against a 7.75% base rate, with 91.0% empirical coverage.
+Across six deposit families the method is deposit-scale dependent, from 0.876 for porphyry Cu to 0.619 for magmatic Ni-Cu; a conformal layer covering 16.9% of the province captures 68.1% of known deposits at 31.2% precision against a 7.75% base rate.
 
 ## 1. Introduction
 
