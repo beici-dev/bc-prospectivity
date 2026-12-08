@@ -64,23 +64,27 @@ Roughly half the reported skill — a larger loss than the random-versus-spatial
 
 `src/23_holdout.py`
 
-### 4. Autocorrelated predictors alone do not produce the inflation
+### 4. It is not autocorrelation, it is location
 
-The result we did not expect. Six synthetic experiments, twenty seeds each:
+The strongest single demonstration, on a third dataset (California housing, 20,640 census tracts). Same
+data, same model, same target - the only difference is whether the model gets two coordinate columns:
 
-| Generative setting | Inflation |
-| --- | ---: |
-| Autocorrelated predictors, label fully determined by them | **-0.003 to +0.001** |
-| Add an unobserved autocorrelated component | +0.008 to +0.018 |
-| Long-range structure | +0.005 to +0.012 |
-| 3 to 60 smooth continuous predictors | +0.000 to +0.006 |
-| **Categorical location-encoding predictors + unobserved component** | **+0.028 (100% of 80 runs positive)** |
+| Block size | Without coordinates | With coordinates | Inflation without | Inflation with |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.25° | 0.9228 | 0.9396 | **+0.005** | **+0.028** |
+| 0.50° | 0.9223 | 0.9304 | +0.005 | +0.037 |
+| 1.00° | 0.9231 | 0.9266 | +0.005 | **+0.041** |
 
-**Data can be strongly spatially autocorrelated and still give an honest random-CV estimate**, provided
-the predictors fully determine the label. What produces the inflation is predictors that encode *where
-you are* while leaving part of the label's spatial structure unexplained.
+**Without coordinates the inflation is 0.005 - essentially nothing. With them it is 0.041, matching the other
+two domains.** Autocorrelation in the predictors is not what inflates the score; the ability of the predictors
+to say *where a sample is*, is.
 
-`src/60_simulation_replicates.py`
+Six synthetic experiments agree, and four plausible settings that seemed obvious failed to reproduce the
+effect at all: autocorrelated predictors with a label fully determined by them give an honest estimate
+(-0.003 to +0.001). The one that works is categorical location-encoding plus an unobserved autocorrelated
+component, positive in 80 of 80 runs.
+
+`src/63_california.py` · `src/60_simulation_replicates.py`
 
 ---
 

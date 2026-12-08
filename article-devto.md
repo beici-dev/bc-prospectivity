@@ -66,6 +66,24 @@ Spatial cross-validation is not the honest number either. I withheld every sampl
 
 Roughly half the reported skill. **That loss is bigger than the random-versus-spatial gap itself.**
 
+## The cleanest test: remove two columns
+
+Everything above rests on a claim about *why* the inflation happens. That claim can be tested directly on a third dataset, with a single controlled change.
+
+California housing: 20,640 census tracts, target = house value above the 80th percentile (20.0% positive). Six socio-economic predictors. Latitude and longitude are available and can be given to the model or withheld. Nothing else differs.
+
+| Block size | Without coordinates | With coordinates | Inflation without | Inflation with |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.25° | 0.9228 | 0.9396 | **+0.005** | **+0.028** |
+| 0.50° | 0.9223 | 0.9304 | +0.005 | +0.037 |
+| 1.00° | 0.9231 | 0.9266 | +0.005 | **+0.041** |
+
+Without coordinates the inflation is 0.005 - effectively nothing, at every block size. Add two columns and it becomes 0.041, exactly the range measured on the other two datasets.
+
+**Autocorrelation in the predictors is not what inflates the score. The ability of the predictors to say where a sample is, is.**
+
+Note also that the block-size dependence only appears in the coordinate-included column. When the model cannot identify location at all, the curve is flat.
+
 ## What actually causes it (I was wrong at first)
 
 I assumed autocorrelation in the predictors was enough to create the leak, and tried to reproduce it in simulation.
