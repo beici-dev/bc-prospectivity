@@ -319,3 +319,58 @@ IOP 强制要求利益冲突与资金来源写在此处，原先完全缺失。
 
 single-anonymous 或 double-anonymous（作者可选）。当前 PDF 署名 beici-dev，
 single-anonymous 下可直接使用。
+
+---
+
+## 五、改投 TMLR：零花费路线（2026-12-08）
+
+### 为什么放弃 MLST
+
+MLST 是纯 OA，APC £2,680 / €3,215 / **$3,350**，中国不在 A/B/C 任何减免档。
+虽然有 case-by-case 酌情减免，但需要投稿前发邮件申请，且不保证。
+
+**在「避免花费」的前提下，MLST 出局。**
+
+### 为什么是 TMLR
+
+| 项 | 情况 |
+| --- | --- |
+| 费用 | **Diamond OA，零费用**（无 APC、无投稿费、无版面费） |
+| 出版方 | Journal of Machine Learning Research Inc. |
+| 收录 | DOAJ、Scopus |
+| 审稿 | 公开评审、双盲，OpenReview |
+| 周期 | 平均约 16 周 |
+| 接受标准 | **「主张是否有准确、有说服力的证据支持」**，并明确写着<br>「即使贡献或重要性不大，只要满足标准就应接受」 |
+
+scope 里三条直接对应本文：
+
+- experimental studies yielding new insight into the design and behavior of learning
+- accounts of applications of existing techniques that shed light on the strengths and weaknesses
+- reproducibility studies of previously published results or claims
+
+### 已完成
+
+- **`MANUSCRIPT-ANON.docx` / `.pdf`**：匿名版，24 页
+  核验结果：作者名 0 次、邮箱 0 次、ORCID 0 次、仓库链接 0 次、自己的 DOI 0 次
+- **`submission-tmlr/`**：匿名 PDF + 投稿说明（含摘要粘贴版、关键词、AE 选择建议）
+
+### 投稿前必须做的三件
+
+1. 建 OpenReview 账号，填 Education & Career History（利益冲突靠它计算）
+2. 在 TMLR 编委里挑一位做 model evaluation / cross-validation / spatial ML 的 Action Editor
+3. 确认没有并行的档案级投稿（Zenodo 归档和 dev.to 文章都不是同行评审venue，不冲突）
+
+### 零花费备选（若 TMLR 拒）
+
+| 期刊 | 政策 |
+| --- | --- |
+| Mathematical Geosciences（Springer） | 订阅模式下「no APC charges apply」 |
+| Computers & Geosciences（Elsevier） | 「No publication fee charged to authors」 |
+
+两者都是付费墙，可见度靠预印本和仓库。
+
+### 关于 JOSS（暂不可行）
+
+JOSS 完全免费，但硬门槛过不了：
+**仓库必须公开满六个月、且开发历史分散**，而本项目提交集中在两天内；
+另外必须有「被用于研究的证据」（他人引用或采用）。**六个月后可以重新考虑。**
