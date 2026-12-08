@@ -34,6 +34,22 @@ with location              0.9676      0.9304     +0.0371
 
 Point `load_my_data()` at your own arrays and it gives the same verdict for your model.
 
+## Run it
+
+```bash
+git clone https://github.com/beici-dev/bc-prospectivity
+cd bc-prospectivity
+python -m venv .venv
+.venv/Scripts/activate          # Windows;  source .venv/bin/activate on macOS/Linux
+pip install -r requirements.txt
+
+python src/64_quick_ablation.py   # 30 seconds, no download, bundled public data
+python src/99_reproduce.py        # the headline numbers in the manuscript
+```
+
+`99_reproduce.py` needs `data/`, which `src/00_download.py` fetches from the public
+sources (BCGS, DataBC, USGS, HydroRIVERS). `64_quick_ablation.py` needs nothing.
+
 ## The four results
 
 ### 1. The inflation is reproducible across unrelated domains

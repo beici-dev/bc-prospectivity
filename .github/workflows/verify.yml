@@ -21,6 +21,11 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
 
+      # The 30-second entry point. Needs no download, so it fails fast and loudly
+      # if requirements.txt is missing anything.
+      - name: Quick ablation, no download needed
+        run: python src/64_quick_ablation.py
+
       - name: Download public data
         run: python src/00_download.py
 
@@ -42,7 +47,7 @@ jobs:
           python - <<'PY'
           import re, sys
           txt = open("baseline.log", encoding="utf-8", errors="replace").read()
-          # 第一次出现的 AUC 是正确做法（空间分块 CV）
+          # The first AUC printed is the spatial block CV, the defensible number.
           aucs = [float(x) for x in re.findall(r"AUC\s+([0-9.]+)", txt)]
           if not aucs:
               sys.exit("no AUC found in output")
@@ -51,6 +56,11 @@ jobs:
           if a < 0.85:
               sys.exit(f"AUC regressed below 0.85: {a:.3f}")
           PY
+
+      # The script the README tells readers to run. If this breaks, the
+      # documentation is wrong even when the pipeline is fine.
+      - name: Canonical reproduce script
+        run: python src/99_reproduce.py
 
       - name: Deposit families
         run: python src/10_families.py

@@ -11,6 +11,22 @@
 
 ---
 
+## 怎么跑
+
+```bash
+git clone https://github.com/beici-dev/bc-prospectivity
+cd bc-prospectivity
+python -m venv .venv
+.venv/Scripts/activate          # Windows；macOS/Linux 用 source .venv/bin/activate
+pip install -r requirements.txt
+
+python src/64_quick_ablation.py   # 30 秒，不用下载，自带公开数据
+python src/99_reproduce.py        # 论文里的主要数字
+```
+
+`99_reproduce.py` 需要 `data/`，由 `src/00_download.py` 从公开源下载
+（BCGS、DataBC、USGS、HydroRIVERS）。`64_quick_ablation.py` 什么都不需要。
+
 ## 四条结论
 
 ### 1. 虚高跨领域可复现
