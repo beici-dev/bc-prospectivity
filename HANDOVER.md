@@ -222,3 +222,47 @@ https://github.com/fsantibanezleal/CAOS_ProspectMap/issues/56
 - README 的四个结果都带复现脚本路径
 - 主动写了两个自我更正（镍铜 0.529 → 0.619；六族排序区间重叠）
 - 一份 `drafts/` 目录放着两个待发布草稿
+
+
+---
+
+## 三、分发实况（2026-12-08）
+
+### 已发布
+
+| 渠道 | 链接 | 状态 |
+| --- | --- | --- |
+| **dev.to** | https://dev.to/beicidev/your-cross-validation-score-is-inflated-three-times-and-use-spatial-cv-does-not-fix-it-1dj2 | **已发布** |
+| GitHub Pages | https://beici-dev.github.io/bc-prospectivity/ | HTTP 200 |
+| Zenodo DOI | https://doi.org/10.5281/zenodo.24958028 | findable |
+
+dev.to 文章：1,202 词，标签 machinelearning / datascience / python / statistics，
+正文含 DOI 与仓库链接。题为
+"Your cross-validation score is inflated three times, and 'use spatial CV' does not fix it"。
+
+### 已建账号但未发布
+
+| 平台 | 账号 | 状态 |
+| --- | --- | --- |
+| Hashnode | beicidev | 账号与博客已建（evaluation-validity.hashnode.dev，HTTP 200），
+但编辑器入口找不到，文章未发 |
+
+### 新建账号说明
+
+以下账号是通过 GitHub OAuth 建立的，属于本人身份：
+- dev.to: @beicidev
+- Hashnode: @beicidev / evaluation-validity.hashnode.dev
+- Zenodo: beici-dev（GitHub OAuth）
+
+API key 存放：
+- Zenodo: out/zenodo_token.txt
+- dev.to: out/devto_key.txt（第二个 key `K1rjSD8RMuWHfUhNegb84qfZ` 已用于改标签）
+
+### 需要人工完成的
+
+1. 掘金 / 知乎：中文稿需按当前结论更新后发布
+2. Cross Validated 回答：草稿在 drafts/
+3. IAMG 摘要：草稿在 drafts/
+4. Hashnode：登录后手动发一篇（或改用 gql API，需要 token）
+5. 清理 Zenodo 两个空草稿：24956648、24957104
+6. 轮换 GitHub PAT（曾在命令中明文出现）
