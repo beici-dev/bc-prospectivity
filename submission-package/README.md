@@ -1,7 +1,7 @@
 # Three inflations in spatial machine learning
 
 **Random cross-validation overstates the skill of a spatially autocorrelated model. This repository
-measures by how much, on two unrelated tasks with public data, and shows that "report spatial
+measures by how much, on three unrelated tasks with public data, and shows that "report spatial
 cross-validation" is not a well-defined instruction either.**
 
 **Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
@@ -118,15 +118,66 @@ data, same model, same target - the only difference is whether the model gets tw
 | 1.00° | 0.9231 | 0.9266 | +0.005 | **+0.041** |
 
 **Without coordinates the inflation is 0.005 - essentially nothing. With them it is 0.041, matching the other
-two domains.** Autocorrelation in the predictors is not what inflates the score; the ability of the predictors
-to say *where a sample is*, is.
+all three domains.** Autocorrelation in the predictors is not what inflates the score; the ability of the
+predictors to say *where a sample is*, is.
 
 Six synthetic experiments agree, and four plausible settings that seemed obvious failed to reproduce the
 effect at all: autocorrelated predictors with a label fully determined by them give an honest estimate
 (-0.003 to +0.001). The one that works is categorical location-encoding plus an unobserved autocorrelated
 component, positive in 80 of 80 runs.
 
-`src/63_california.py` · `src/60_simulation_replicates.py`
+
+
+**Covertype corrects this, and the correction matters.** The same test on the forest data: 54 predictors,
+of which 44 are categorical identifiers of place (4 wilderness areas, 40 soil types). Deleting all 44
+moves the inflation by 0.0006 - from +0.0392 to +0.0386.
+
+| Predictors | Count | Random CV | Spatial CV | Inflation |
+| --- | ---: | ---: | ---: | ---: |
+| quantitative + soil + wilderness | 54 | 0.9377 | 0.8985 | +0.0392 |
+| quantitative + soil | 50 | 0.9332 | 0.8945 | +0.0388 |
+| quantitative only | 10 | 0.9209 | 0.8823 | +0.0386 |
+
+The ten remaining terrain variables are themselves smooth spatial fields - elevation and distance-to-water
+are continuous functions of position at the same length scale as the label. California's six socio-economic
+predictors are not.
+
+So the precise statement is: **what inflates the score is whether the predictor set contains variables that
+are smooth functions of position at the length scale over which the label is autocorrelated.** A categorical
+region id is the crudest such variable and the easiest to remove; a terrain covariate is the hard case,
+because it is both a legitimate predictor and a proxy for place, and no ablation separates the two.
+
+Which makes the test a diagnostic rather than a recipe:
+
+| Your predictors | Does removing coordinates help? |
+| --- | --- |
+| not spatial fields (California) | **decisive**: 0.041 to 0.005 |
+| themselves spatial fields (Covertype, geochemistry) | **uninformative**: 0.039 to 0.039 |
+
+`src/63_california.py` · `src/65_covertype_ablation.py` · `src/60_simulation_replicates.py`
+
+**Locatability: a correlate of the inflation, not a demonstrated cause.** Train a classifier to predict which
+spatial cell a sample came from, using only the features the model will see. Across four configurations it
+tracks the inflation:
+
+| Dataset | Predictors | Locatability | Coordinates given? | Inflation |
+| --- | --- | ---: | --- | ---: |
+| California | 6 socio-economic | **3.8x** | no | +0.005 |
+| California | 6 socio-economic | high by construction | yes | +0.041 |
+| UCI Covertype | 10 terrain + 40 soil | **22.5x** | no | +0.039 |
+| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.050 |
+
+Chance is 0.04 in every row. The geochemical elements locate a sample 22.6x better than chance not because
+anyone put coordinates in the matrix, but because a regional geochemical survey *is* a map.
+
+**But it is a correlate, not a cause.** Two direct manipulations of locatability moved the inflation the
+other way - adding a nuisance location id raised locatability from 18.0 to 24.3 while lowering the inflation
+from 0.0489 to 0.0413, and adding noise to coordinates lowered locatability from 25.0 to 17.9 while raising
+the inflation from 0.0031 to 0.0496. Report it as a description of which regime you are in, not as a
+prediction.
+
+`src/66_range_groups.py` · `src/67_residual_structure.py` · `src/68_locatability.py` · `src/69_locatability_bc.py`
+
 
 ---
 
