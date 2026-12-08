@@ -17,6 +17,13 @@ re-runs the pipeline on every push.
 
 ---
 
+### Run it in your browser
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb)
+
+No install. The notebook loads the data, runs both splits with and without the coordinate
+columns, and prints the verdict.
+
 ### Test it on your own data in 30 seconds
 
 ```bash

@@ -11,6 +11,12 @@
 
 ---
 
+### 直接在浏览器里跑
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb)
+
+不用安装。笔记本会加载数据、分别跑含坐标和不含坐标两种设置，然后给出判断。
+
 ## 怎么跑
 
 ```bash
