@@ -1,8 +1,21 @@
+# Core
 pandas>=2.0
 numpy>=1.26
-openpyxl>=3.1
-pyarrow>=14
+scipy>=1.11
 scikit-learn>=1.4
+pyarrow>=14
+
+# Spatial statistics
+libpysal>=4.9
+esda>=2.5
+
+# Geo data readers (the download and feature steps)
 pyshp>=2.3
 dbfread>=2.0
+openpyxl>=3.1
+
+# Figures
 matplotlib>=3.8
+
+# Optional: only needed to rebuild MANUSCRIPT.docx
+# python-docx>=1.0

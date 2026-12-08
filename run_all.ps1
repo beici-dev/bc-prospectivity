@@ -1,16 +1,21 @@
-# 一键复现全部结果。数据需先下载（00_download.py 会自动做）。
+# Reproduce the headline numbers in one command.
+# Data must be downloaded first; 00_download.py does it automatically.
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)   |   source .venv/bin/activate  (macOS/Linux)
+#   pip install -r requirements.txt
+#   python src/99_reproduce.py
+#
+# 99_reproduce.py is the canonical entry point: it prints the labels table, the
+# random-versus-spatial comparison and the true holdout. Everything else in src/
+# is a single experiment behind a single number in the manuscript.
+
 $ErrorActionPreference = "Continue"
-$py = "python"
-$steps = @(
-  "src/00_download.py", "src/00b_convert.py", "src/01_profile.py", "src/02_labels.py", "src/03_features.py",
-  "src/04_baseline.py", "src/05_ablation.py", "src/06_linear_check.py", "src/07_ratio_label.py",
-  "src/08_transfer.py", "src/09_drop_test.py", "src/10_families.py",
-  "src/11_map.py", "src/12_capture_curve.py", "src/13_geology.py",
-  "src/14_sensitivity.py", "src/15_transfer_models.py"
-)
-foreach ($s in $steps) {
-  Write-Host "=== $s ===" -ForegroundColor Cyan
-  & $py -u $s
-  if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: $s" -ForegroundColor Red; exit 1 }
+$py = if (Test-Path ".venv/Scripts/python.exe") { ".venv/Scripts/python.exe" } else { "python" }
+
+foreach ($s in @("src/99_reproduce.py")) {
+    Write-Host "=== $s ===" -ForegroundColor Cyan
+    & $py -u $s
+    if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: $s" -ForegroundColor Red; exit 1 }
 }
-Write-Host "全部完成。结果在 out/ 和 figures/。" -ForegroundColor Green
+Write-Host "Done. Results are in out/ and figures/." -ForegroundColor Green
