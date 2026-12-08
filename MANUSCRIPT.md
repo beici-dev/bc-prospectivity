@@ -1,4 +1,4 @@
-# Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover
+# Three inflations in spatial machine learning, measured on three public spatial tasks
 
 *Draft manuscript. All numbers regenerate from https://github.com/beici-dev/bc-prospectivity*
 
