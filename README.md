@@ -156,9 +156,9 @@ Which makes the test a diagnostic rather than a recipe:
 
 `src/63_california.py` · `src/65_covertype_ablation.py` · `src/60_simulation_replicates.py`
 
-**Locatability: one number that predicts the inflation.** Train a classifier to predict which spatial cell a
-sample came from, using only the features the model will see. How much better than chance it does separates
-the cases:
+**Locatability: a correlate of the inflation, not a demonstrated cause.** Train a classifier to predict which
+spatial cell a sample came from, using only the features the model will see. Across four configurations it
+tracks the inflation:
 
 | Dataset | Predictors | Locatability | Coordinates given? | Inflation |
 | --- | --- | ---: | --- | ---: |
@@ -169,6 +169,12 @@ the cases:
 
 Chance is 0.04 in every row. The geochemical elements locate a sample 22.6x better than chance not because
 anyone put coordinates in the matrix, but because a regional geochemical survey *is* a map.
+
+**But it is a correlate, not a cause.** Two direct manipulations of locatability moved the inflation the
+other way - adding a nuisance location id raised locatability from 18.0 to 24.3 while lowering the inflation
+from 0.0489 to 0.0413, and adding noise to coordinates lowered locatability from 25.0 to 17.9 while raising
+the inflation from 0.0031 to 0.0496. Report it as a description of which regime you are in, not as a
+prediction.
 
 `src/66_range_groups.py` · `src/67_residual_structure.py` · `src/68_locatability.py` · `src/69_locatability_bc.py`
 
