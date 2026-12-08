@@ -117,6 +117,29 @@ That makes the test a diagnostic rather than a recipe:
 
 In the second case the only available remedy is still blocked validation with a block size justified from the correlogram. What you cannot do is delete your way out of it.
 
+## One number that predicts whether you have the problem
+
+After the Covertype result I tried three explanations for why the ablation works in one dataset and not the other. Two of them failed.
+
+Predictor autocorrelation range: MedInc and HouseAge in the California data have variogram ranges over 100 km, like the label. Doesn't separate the cases. Grouping predictors by range and re-running: long-range group +0.0088, short-range group +0.0086, both six together +0.0053. Doesn't separate them either. Residual spatial structure (eta-squared of out-of-fold residuals within blocks): 0.032 for California against 0.039 for Covertype, an eight-fold difference in inflation from near-identical residuals. Also fails.
+
+What does work is measuring the claim directly. Train a classifier to predict which spatial cell a sample came from, using only the features the model will see, and report how much better than chance it does:
+
+| Dataset | Predictors | Locatability | Coordinates given? | Inflation |
+| --- | --- | ---: | --- | ---: |
+| California | 6 socio-economic | **3.8x** | no | +0.005 |
+| California | 6 socio-economic | high by construction | yes | +0.041 |
+| UCI Covertype | 10 terrain + 40 soil | **22.5x** | no | +0.039 |
+| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.050 |
+
+Chance is 0.04 in every row.
+
+Three unrelated domains, one monotone relationship. Where the features locate a sample 22 times better than chance, the inflation is 0.039 to 0.050 and deleting categorical identifiers does nothing, because the continuous predictors carry the same information. Where they manage 3.8 times, the inflation is 0.005.
+
+The geochemical elements locate a sample 22.6 times better than chance not because anyone put coordinates in the matrix, but because a regional geochemical survey **is a map**: each element's concentration is a smooth field over the same terrain whose geology the model is trying to predict.
+
+This is a check you can run before modelling, not an explanation after the fact. It has been measured on four configurations, so a monotone relationship is all that can be claimed - but it tells you which situation you are in, and therefore whether removing coordinates is worth attempting at all.
+
 ## What actually causes it (I was wrong at first)
 
 I assumed autocorrelation in the predictors was enough to create the leak, and tried to reproduce it in simulation.
