@@ -1,7 +1,7 @@
 # Three inflations in spatial machine learning
 
 **Random cross-validation overstates the skill of a spatially autocorrelated model. This repository
-measures by how much, on two unrelated tasks with public data, and shows that "report spatial
+measures by how much, on three unrelated tasks with public data, and shows that "report spatial
 cross-validation" is not a well-defined instruction either.**
 
 **Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
@@ -118,8 +118,8 @@ data, same model, same target - the only difference is whether the model gets tw
 | 1.00° | 0.9231 | 0.9266 | +0.005 | **+0.041** |
 
 **Without coordinates the inflation is 0.005 - essentially nothing. With them it is 0.041, matching the other
-two domains.** Autocorrelation in the predictors is not what inflates the score; the ability of the predictors
-to say *where a sample is*, is.
+all three domains.** Autocorrelation in the predictors is not what inflates the score; the ability of the
+predictors to say *where a sample is*, is.
 
 Six synthetic experiments agree, and four plausible settings that seemed obvious failed to reproduce the
 effect at all: autocorrelated predictors with a label fully determined by them give an honest estimate
