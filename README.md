@@ -156,6 +156,23 @@ Which makes the test a diagnostic rather than a recipe:
 
 `src/63_california.py` · `src/65_covertype_ablation.py` · `src/60_simulation_replicates.py`
 
+**Locatability: one number that predicts the inflation.** Train a classifier to predict which spatial cell a
+sample came from, using only the features the model will see. How much better than chance it does separates
+the cases:
+
+| Dataset | Predictors | Locatability | Coordinates given? | Inflation |
+| --- | --- | ---: | --- | ---: |
+| California | 6 socio-economic | **3.8x** | no | +0.005 |
+| California | 6 socio-economic | high by construction | yes | +0.041 |
+| UCI Covertype | 10 terrain + 40 soil | **22.5x** | no | +0.039 |
+| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.050 |
+
+Chance is 0.04 in every row. The geochemical elements locate a sample 22.6x better than chance not because
+anyone put coordinates in the matrix, but because a regional geochemical survey *is* a map.
+
+`src/66_range_groups.py` · `src/67_residual_structure.py` · `src/68_locatability.py` · `src/69_locatability_bc.py`
+
+
 ---
 
 ## Also in here
