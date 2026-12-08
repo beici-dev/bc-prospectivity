@@ -131,3 +131,48 @@ pathfinders were discarded.
   or phylogenetic structure. *Ecography*.
 - Rodriguez-Galiano, V. et al. (2015). Machine learning predictive models for mineral prospectivity.
 - GispoCoding / Geological Survey of Finland. *eis_toolkit* — https://github.com/GispoCoding/eis_toolkit
+
+---
+
+## Three domains, not one
+
+Since the first version of this note the work acquired a third dataset, and it changes what can be
+claimed. Santibanez-Leal's tool measures its two inflations on one belt. This project now measures the
+same quantity on:
+
+| Domain | Random CV | Spatial CV | Inflation |
+| --- | ---: | ---: | ---: |
+| Porphyry Cu, British Columbia | 0.931 | 0.881 | +0.050 |
+| UCI Covertype, forest | 0.940 | 0.899 | +0.041 |
+| California housing, house value | 0.968 | 0.927 | +0.041 |
+
+Three unrelated fields, one number. That is the strongest evidence available that the inflation is a
+property of the evaluation design rather than of any one application.
+
+**And the mechanism is testable.** On the California data, withholding the two coordinate columns and
+changing nothing else drops the inflation from 0.041 to 0.005. Autocorrelated predictors are not
+sufficient; the model has to be able to tell where it is. ProspectMap's report attributes its second
+inflation to violated conditional independence, which on this project's data did not reproduce (see the
+Weights of Evidence comparison above). Both findings point the same way: the cause is more specific than
+"the assumptions are violated", and the specific cause is worth naming.
+
+## An estimator that turned out not to matter
+
+The earlier version of this note listed spatial leave-pair-out cross-validation as a better estimator
+that had not been implemented. It has now been implemented: 300 test points, each predicted by a model
+trained on everything more than 25 km away, with the AUC restricted to pairs of test points that are
+themselves more than 25 km apart.
+
+| Estimator | AUC |
+| --- | ---: |
+| Spatial block CV, 1 degree | 0.8673 |
+| Pooled leave-one-out predictions | 0.8722 |
+| SLPO, mutually distant pairs | 0.8725 |
+
+The pooling bias is **-0.0003**. The elaborate estimator and the cheap one agree; block CV sits lower
+because it discards data during training, not because of pooling.
+
+This is worth reporting precisely because it is a negative result about a method the literature
+recommends. SLPO is not wrong - on differently structured data it would matter - but on this one it buys
+nothing, and citing it as the better choice without measuring the difference would have been an appeal to
+authority.
