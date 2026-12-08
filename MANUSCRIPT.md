@@ -6,36 +6,13 @@
 
 ## Abstract
 
-Spatially autocorrelated data are routinely modelled with randomly drawn cross-validation folds, and the number that is reported as the model's skill is inflated every time.
-We measure three such inflations on two unrelated tasks with public data: mineral prospectivity from
-65,008 stream-sediment samples and 15,142 occurrences in British Columbia, and forest cover from 581,012
-survey points in the UCI Covertype benchmark.
+Cross-validation with randomly drawn folds is the default way to report the skill of a spatial classifier, and on autocorrelated data it overstates that skill. We measure three such inflations on three unrelated public tasks: porphyry-Cu prospectivity from 65,008 stream-sediment samples and 15,142 occurrences in British Columbia, forest cover from 581,012 points in the UCI Covertype benchmark, and house value from 20,640 California census tracts.
 
-*Evaluation inflation.* Replacing a random split with 1-degree spatial blocks moves AUC from 0.931 to
-0.881 for porphyry Cu; Moran's I of the target is 0.680 and the spatial correlogram does not reach zero
-within 300 km.
+Replacing a random split with 1-degree blocks moves AUC from 0.931 to 0.881 on the geochemical data and from 0.940 to 0.899 on Covertype; the Covertype gap resamples to +0.0413, 95% interval [+0.0347, +0.0484], positive in all 300 block-bootstrap replicates. Blocked validation is itself optimistic: withholding every sample within 25 km of all 195 known deposits drops top-10% capture from 62.7% to 34.2% and apparent lift from 6.3x to 3.4x. Five feature-engineering attempts moved AUC by -0.016 to +0.013, inside sampling noise.
 
-*Holdout inflation.* Spatial cross-validation is itself optimistic. Withholding every sample within
-25 km of all 195 real deposits and retraining drops the top-10% capture from 62.7% to 34.2% — the
-apparent lift falls from 6.3x to 3.4x. This third inflation is larger than the second.
+Two results cut against the standard advice. The causal factor is not autocorrelation but location: withholding two coordinate columns from the California model, changing nothing else, reduces the measured inflation from 0.041 to 0.005. And the spatial-CV score is a family of numbers rather than a number - on Covertype the inflation runs from 0.007 to 0.111 with only the block size changed - so "use spatial cross-validation" is not a well-defined instruction unless the block size is justified and reported with it.
 
-*Feature inflation.* Five separate feature-engineering attempts — geological log-ratios, stratigraphic
-context at two granularities, local-background anomalies, soft labels — changed AUC by between -0.016
-and +0.013, all within the 0.03 sampling noise. One of them (+0.043) turned out to be our own leakage.
-
-Applying the same pipeline to six deposit families shows the method is deposit-scale-dependent: AUC
-0.876 for porphyry Cu down to 0.619 for magmatic Ni-Cu. The Ni-Cu weakness is explicable —
-a sulphide body tens of metres across cannot be detected by a survey sampling one site per 14 km².
-
-Crossing a national border requires harmonising analytical protocols, and this is not deposit-type
-neutral: restricting to the twelve elements on which the BC and USGS surveys agree costs the epithermal
-family 0.118 AUC because its pathfinders are Au-Ag-As-Sb-Hg, almost none of which survive the filter.
-
-Finally, a conformal prediction layer gives an operationally useful statement: 16.9% of the province
-carries 68.1% of the known deposits, at 31.2% precision against a 7.75% base rate, with 91.0% empirical
-coverage against a nominal 90%.
-
----
+Across six deposit families the method is deposit-scale dependent, from 0.876 for porphyry Cu to 0.619 for magmatic Ni-Cu. A conformal layer covering 16.9% of the province captures 68.1% of known deposits at 31.2% precision against a 7.75% base rate, with 91.0% empirical coverage.
 
 ## 1. Introduction
 
