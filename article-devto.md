@@ -115,7 +115,7 @@ That makes the test a diagnostic rather than a recipe:
 
 In the second case the only available remedy is still blocked validation with a block size justified from the correlogram. What you cannot do is delete your way out of it.
 
-## One number that predicts whether you have the problem
+## One number that tracks the problem (a correlate, not a cause)
 
 After the Covertype result I tried three explanations for why the ablation works in one dataset and not the other. Two of them failed.
 
@@ -136,7 +136,15 @@ Three unrelated domains, one monotone relationship. Where the features locate a 
 
 The geochemical elements locate a sample 22.6 times better than chance not because anyone put coordinates in the matrix, but because a regional geochemical survey **is a map**: each element's concentration is a smooth field over the same terrain whose geology the model is trying to predict.
 
-This is a check you can run before modelling, not an explanation after the fact. It has been measured on four configurations, so a monotone relationship is all that can be claimed - but it tells you which situation you are in, and therefore whether removing coordinates is worth attempting at all.
+I tried to turn this into something stronger, and failed twice.
+
+First, adding a location id that carries no information about the label: locatability rose from 18.0 to 24.3 while the inflation *fell* from 0.0489 to 0.0413, and making the id finer lowered it further. The model shifts weight from the smooth predictors onto the useless id, and its reliance on the real spatial proxies drops.
+
+Second, adding noise to coordinate features: locatability fell from 25.0 to 17.9 while the inflation *rose* from 0.0031 to 0.0496. The noise destroys the model's ability to predict at all, so it falls back on the smooth predictors.
+
+Both manipulations change two things at once, and in both cases the second effect dominated.
+
+So the honest claim is narrower than the one I wanted. Locatability distinguishes the four real configurations, but those configurations differ in more than locatability, and manipulating locatability directly does not reproduce the pattern. It is a correlate in this sample, not a demonstrated cause, and it should not be used as a decision rule. It is worth reporting because it is cheap and interpretable, not because it is a law.
 
 ## What actually causes it (I was wrong at first)
 
