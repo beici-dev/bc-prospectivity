@@ -1,0 +1,4 @@
+# Numbers that appear in the manuscript but are not stored in out/.
+# One entry per line: the value, then a reason. src/98_audit_numbers.py reads this file.
+
+2.85   # positive rate of the evaluation set: 1,397 positives / 48,980 samples, both stated in the text
