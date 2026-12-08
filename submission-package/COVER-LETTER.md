@@ -9,26 +9,26 @@ Machine Learning: Science and Technology
 
 Dear Editors,
 
-Please consider the enclosed manuscript, **"Three inflations in spatial machine learning: measured in
-mineral prospectivity and forest cover"**, for publication as a research paper.
+Please consider the enclosed manuscript, **"Three inflations in spatial machine learning, measured on
+three public spatial tasks"**, for publication as a research paper.
 
 ## What the paper does
 
 Models trained on spatially autocorrelated data are almost always validated with randomly drawn folds.
 That practice inflates the reported score, and the literature has begun to say so. This paper measures
-how much, on two unrelated tasks with fully public data, and then asks why.
+how much, on three unrelated tasks with fully public data, and then asks why.
 
-We report four results. The first three are quantitative and the fourth is the one we did not expect.
+We report four results. The first three are quantitative; the fourth is the one we did not expect, and it is the one we would lead with.
 
 1. **The inflation is reproducible across domains.** Random cross-validation overstates AUC by 0.050 on a
-   mineral prospectivity task (65,008 geochemical samples, 15,142 mineral occurrences, British Columbia)
-   and by 0.041 on the UCI Covertype benchmark (581,012 points). Two unrelated feature sets, two
-   unrelated label processes, the same magnitude.
+   mineral prospectivity task (65,008 geochemical samples, 15,142 mineral occurrences, British Columbia),
+   by 0.041 on the UCI Covertype benchmark (581,012 points), and by 0.041 on California housing (20,640
+   census tracts). Three unrelated feature sets, three unrelated label processes, the same magnitude.
 
 2. **Spatial cross-validation is itself a family of numbers, not a number.** Holding data, features and
    model fixed and changing only the block size moves the measured inflation from 0.007 to 0.111 on
    Covertype - a factor of sixteen - and from 0.036 to 0.085 on the geoscience task. The two ends of the
-   Covertype curve have non-overlapping bootstrap intervals, +0.0413 [+0.0347, +0.0488] at 5,000 rows
+   Covertype curve have non-overlapping bootstrap intervals, +0.0413 [+0.0347, +0.0484] at 5,000 rows
    against +0.1107 [+0.0886, +0.1437] at 50,000. "Report spatial cross-validation" is therefore not a
    well-defined instruction: without the block size and the justification for it, a spatial CV score is
    an arbitrary point on a curve that the field has no convention for choosing.
@@ -37,12 +37,14 @@ We report four results. The first three are quantitative and the fourth is the o
    within 25 km of all 195 known deposits drops the apparent lift from 6.3x to 3.4x - roughly half the
    reported skill, which is larger than the random-versus-spatial gap itself.
 
-4. **Autocorrelated predictors alone do not produce the inflation.** This is the finding we did not
-   expect. Across six synthetic experiments, data with strong spatial autocorrelation but a label fully
-   determined by the predictors gave an honest random-CV estimate (-0.003 to +0.001). The effect appears
-   only when predictors encode location without explaining the label completely - spatially coherent
-   categorical predictors plus an unobserved autocorrelated component - and then it is reliable: positive
-   in eighty of eighty runs across twenty seeds and four configurations.
+4. **It is not autocorrelation, it is location.** This is the finding we would lead with, and it can be
+   demonstrated with a single controlled change. On the California data, withholding two coordinate
+   columns from the model and changing nothing else reduces the measured inflation from 0.041 to 0.005:
+   at 1-degree blocks, 0.968 against 0.927 with coordinates, 0.928 against 0.923 without them. The block
+   size dependence disappears at the same time. Six synthetic experiments agree - autocorrelated predictors
+   whose label is fully determined by them give an honest random-CV estimate (-0.003 to +0.001) - but the
+   California ablation is the version a reader can check in an afternoon on their own data, and we provide
+   a script that does it.
 
 The paper also reports two negative results that we think are worth publishing. Quantile-mapping one
 survey onto another's distribution, a standard harmonisation technique, makes cross-region transfer

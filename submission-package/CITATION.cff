@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover"
+title: "Three inflations in spatial machine learning, measured on three public spatial tasks"
 message: "If you use this code or these measurements, please cite this repository."
 type: software
 authors:
