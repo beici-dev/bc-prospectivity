@@ -1,0 +1,88 @@
+{
+ "created": "2026-12-07T23:39:03.930538+00:00",
+ "modified": "2026-12-07T23:39:04.231326+00:00",
+ "id": 24958028,
+ "conceptrecid": "24958027",
+ "doi": "10.5281/zenodo.24958028",
+ "conceptdoi": "10.5281/zenodo.24958027",
+ "doi_url": "https://doi.org/10.5281/zenodo.24958028",
+ "metadata": {
+  "title": "Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover",
+  "doi": "10.5281/zenodo.24958028",
+  "publication_date": "2026-12-08",
+  "description": "Random cross-validation overstates the skill of spatially autocorrelated models. Measured on two unrelated tasks with public data: mineral prospectivity in British Columbia and the UCI Covertype benchmark. Also shows that the spatial cross-validation score is a monotone function of the block size, ranging from 0.007 to 0.111 of AUC.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "keywords": [
+   "spatial cross-validation",
+   "data leakage",
+   "spatial autocorrelation",
+   "mineral prospectivity",
+   "exploration geochemistry",
+   "model evaluation",
+   "block cross-validation"
+  ],
+  "related_identifiers": [
+   {
+    "identifier": "https://github.com/beici-dev/bc-prospectivity/tree/v1.0.0",
+    "relation": "isSupplementTo",
+    "resource_type": "software",
+    "scheme": "url"
+   }
+  ],
+  "version": "v1.0.0",
+  "custom": {
+   "code:codeRepository": "https://github.com/beici-dev/bc-prospectivity"
+  },
+  "license": "mit-license",
+  "imprint_publisher": "Zenodo",
+  "notes": "If you use this code or these measurements, please cite this repository.",
+  "upload_type": "software",
+  "prereserve_doi": {
+   "doi": "10.5281/zenodo.24958028",
+   "recid": 24958028
+  }
+ },
+ "title": "Three inflations in spatial machine learning: measured in mineral prospectivity and forest cover",
+ "links": {
+  "self": "https://zenodo.org/api/records/24958028",
+  "html": "https://zenodo.org/records/24958028",
+  "doi": "https://doi.org/10.5281/zenodo.24958028",
+  "parent_doi": "https://doi.org/10.5281/zenodo.24958027",
+  "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24958028.svg",
+  "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24958027.svg",
+  "files": "https://zenodo.org/api/records/24958028/files",
+  "bucket": "https://zenodo.org/api/files/f0b9b77c-6001-432a-aef2-fe6be90b04e0",
+  "latest_draft": "https://zenodo.org/api/deposit/depositions/24958028",
+  "latest_draft_html": "https://zenodo.org/deposit/24958028",
+  "publish": "https://zenodo.org/api/deposit/depositions/24958028/actions/publish",
+  "edit": "https://zenodo.org/api/deposit/depositions/24958028/actions/edit",
+  "discard": "https://zenodo.org/api/deposit/depositions/24958028/actions/discard",
+  "newversion": "https://zenodo.org/api/deposit/depositions/24958028/actions/newversion",
+  "record": "https://zenodo.org/api/records/24958028",
+  "record_html": "https://zenodo.org/record/24958028",
+  "latest": "https://zenodo.org/api/records/24958028/versions/latest",
+  "latest_html": "https://zenodo.org/records/24958028/latest"
+ },
+ "record_id": 24958028,
+ "owner": 2076510,
+ "files": [
+  {
+   "id": "8d1a2bec-8f24-4aac-9838-dec158557a9f",
+   "filename": "beici-dev/bc-prospectivity-v1.0.0.zip",
+   "filesize": 8258822,
+   "checksum": "8a471b31dccfe03356a98e944c963138",
+   "links": {
+    "self": "https://zenodo.org/api/records/24958028/files/8d1a2bec-8f24-4aac-9838-dec158557a9f",
+    "download": "https://zenodo.org/api/records/24958028/draft/files/beici-dev/bc-prospectivity-v1.0.0.zip/content"
+   }
+  }
+ ],
+ "state": "done",
+ "submitted": true
+}

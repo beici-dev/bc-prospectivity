@@ -1,5 +1,10 @@
 data/
-out/
 scratch/
 __pycache__/
 *.pyc
+
+# Result files: the small CSV/JSON evidence trail is committed so every number in the
+# manuscript can be checked without running anything. Large arrays are not.
+out/*
+!out/*.csv
+!out/*.json

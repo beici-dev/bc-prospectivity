@@ -1,0 +1,362 @@
+[
+ {
+  "doi": "10.1144/geochem2025-074",
+  "title": "3D Mineral Prospectivity Mapping Using CNN–CBAM with Uncertainty Quantification: A Case Study from Northwestern Iran",
+  "year": 2026,
+  "journal": "Geochemistry: Exploration, Environment, Analysis",
+  "first": "Farahani, S.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1007/s11053-026-10793-x",
+  "title": "A Data-Uncertainty-Aware and Explainable Framework for 3D Mineral Prospectivity Mapping",
+  "year": 2026,
+  "journal": "Natural Resources Research",
+  "first": "Wu, Z.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.17762/jidmis.v3.6170",
+  "title": "A Hybrid Machine Learning and Geospatial Analytics Approach for Mineral Prospectivity Mapping and Exploration Target Identification",
+  "year": 2026,
+  "journal": "Journal of Intelligent Decision Making and Information Science",
+  "first": "Faisal Hadi Alanazi, .",
+  "n_authors": 1
+ },
+ {
+  "doi": "10.1007/s11004-025-10266-6",
+  "title": "A Spatially Aware Evidential Deep Learning Framework for Mineral Prospectivity Mapping and Uncertainty Evaluation",
+  "year": 2026,
+  "journal": "Mathematical Geosciences",
+  "first": "Liu, Y.",
+  "n_authors": 1
+ },
+ {
+  "doi": "10.55248/gengpi.07.0426.20827",
+  "title": "Anomaly Detection using Unsupervised Machine Learning Techniques",
+  "year": 2026,
+  "journal": "International Journal of Research Publication and Reviews",
+  "first": "Mitkumar, A.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.3390/min16070700",
+  "title": "Beyond Traditional Methods: Machine Learning for Geochemical Baselines and Anomaly Detection",
+  "year": 2026,
+  "journal": "Minerals",
+  "first": "Ananganó-Alvarado, G.",
+  "n_authors": 8
+ },
+ {
+  "doi": "10.5194/gmd-19-2593-2026",
+  "title": "DEEP-SEAM: an explainable semi-supervised deep learning framework for mineral prospectivity mapping",
+  "year": 2026,
+  "journal": "Geoscientific Model Development",
+  "first": "Luo, Z.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.36341/rabit.v11i1.7005",
+  "title": "EVALUATION OF MACHINE LEARNING AND DEEP LEARNING ALGORITHMS WITH FEATURE SCALING AND K-FOLD CROSS-VALIDATION FOR DIABETES CLASSIFICATION",
+  "year": 2026,
+  "journal": "Rabit : Jurnal Teknologi dan Sistem Informasi Univrab",
+  "first": "KURNIAWAN, A.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.1016/j.envc.2026.101418",
+  "title": "Enhancing machine learning-based gully erosion susceptibility modeling using a prediction-oriented spatial cross-validation framework",
+  "year": 2026,
+  "journal": "Environmental Challenges",
+  "first": "Mekonnen, E.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1038/s41598-026-40125-1",
+  "title": "Ensemble machine learning strategies for mineral prospectivity mapping under data scarcity",
+  "year": 2026,
+  "journal": "Scientific Reports",
+  "first": "Amirajlo, P.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.1038/s41598-026-57382-9",
+  "title": "Explainable machine learning for climate change attribution and hotspot identification: spatial cross-validation analysis in South Asian Region",
+  "year": 2026,
+  "journal": "Scientific Reports",
+  "first": "Chand, R.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1007/s12145-026-02302-8",
+  "title": "Explainable machine learning–based spatial downscaling of multi-depth FLDAS soil moisture to 500 m resolution using artificial neural networks and spatial cross-validation",
+  "year": 2026,
+  "journal": "Earth Science Informatics",
+  "first": "Haji Sharafi, F.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.3390/min16101066",
+  "title": "Geological Reliability in Deep Learning Mineral Prospectivity Mapping: A Review",
+  "year": 2026,
+  "journal": "Minerals",
+  "first": "Mohamed, T.",
+  "n_authors": 6
+ },
+ {
+  "doi": "10.1016/j.mlwa.2026.101001",
+  "title": "Irredundant k-fold cross-validation for reliable, scalable, and energy-efficient model evaluation",
+  "year": 2026,
+  "journal": "Machine Learning with Applications",
+  "first": "Aguilar–Ruiz, J.",
+  "n_authors": 1
+ },
+ {
+  "doi": "10.1007/s10791-026-10192-z",
+  "title": "Mineral prospectivity mapping under extreme imbalance using contrastive embeddings balanced learning and integrated uncertainty analysis",
+  "year": 2026,
+  "journal": "Discover Computing",
+  "first": "Nidhi, D.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1016/j.oregeorev.2026.107671",
+  "title": "Spatially constrained mineral prospectivity modeling with a programmable photonic deep extreme learning machine",
+  "year": 2026,
+  "journal": "Ore Geology Reviews",
+  "first": "Chen, Y.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.3390/min16060629",
+  "title": "Stratified Monte Carlo Sampled Weights-of-Evidence for Gold Prospectivity Mapping in the Yilgarn Craton, Western Australia",
+  "year": 2026,
+  "journal": "Minerals",
+  "first": "Luo, Y.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.5194/gmd-19-8755-2026",
+  "title": "Uncertainty quantification of deep learning algorithms for mineral prospectivity mapping",
+  "year": 2026,
+  "journal": "Geoscientific Model Development",
+  "first": "Wang, Z.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1007/s11053-026-10778-w",
+  "title": "Uncertainty-Aware Mineral Prospectivity Mapping with Positive-Unlabeled Learning and Conformal Calibration: Ni Mineralization in the Yilgarn Craton",
+  "year": 2026,
+  "journal": "Natural Resources Research",
+  "first": "Ahn, S.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.3390/eng6100270",
+  "title": "A Comparative Assessment of Regular and Spatial Cross-Validation in Subfield Machine Learning Prediction of Maize Yield from Sentinel-2 Phenology",
+  "year": 2025,
+  "journal": "Eng",
+  "first": "Radočaj, D.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.1007/s11053-025-10468-z",
+  "title": "Class Label Representativeness in Machine Learning-Based Mineral Prospectivity Mapping",
+  "year": 2025,
+  "journal": "Natural Resources Research",
+  "first": "Parsa, M.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1007/s11053-025-10604-9",
+  "title": "Dirichlet-Based Uncertainty-Aware Deep Learning for Explainable Mineral Prospectivity Mapping",
+  "year": 2025,
+  "journal": "Natural Resources Research",
+  "first": "Liu, Y.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1007/s12583-023-1822-6",
+  "title": "Three-Dimensional Prospectivity Modeling of Jinshan Ag-Au Deposit, Southern China by Weights-of-Evidence",
+  "year": 2025,
+  "journal": "Journal of Earth Science",
+  "first": "Xiao, F.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.1016/j.oregeorev.2025.106537",
+  "title": "Translation of mineral system components into time step-based ore-forming events and evidence maps for mineral exploration: Intelligent mineral prospectivity mapping through adaptation of recurrent neural networks and random forest algorithm",
+  "year": 2025,
+  "journal": "Ore Geology Reviews",
+  "first": "Qaderi, S.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.21275/sr24403054826",
+  "title": "Anomaly Detection of Financial Data using Machine Learning",
+  "year": 2024,
+  "journal": "International Journal of Science and Research (IJSR)",
+  "first": "Chandra Panda, K.",
+  "n_authors": 1
+ },
+ {
+  "doi": "10.3390/rs16040683",
+  "title": "Corn Grain Yield Prediction Using UAV-Based High Spatiotemporal Resolution Imagery, Machine Learning, and Spatial Cross-Validation",
+  "year": 2024,
+  "journal": "Remote Sensing",
+  "first": "Killeen, P.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.1029/2024jh000311",
+  "title": "Deep Forest Modeling: An Interpretable Deep Learning Method for Mineral Prospectivity Mapping",
+  "year": 2024,
+  "journal": "Journal of Geophysical Research: Machine Learning and Computation",
+  "first": "Dong, Y.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1016/j.oregeorev.2024.106352",
+  "title": "GIS-based mineral prospectivity mapping using machine learning methods: A case study from Duobaoshan ore district, northeastern China",
+  "year": 2024,
+  "journal": "Ore Geology Reviews",
+  "first": "Lv, X.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.3390/min14050500",
+  "title": "Interpretable Machine Learning for Geochemical Anomaly Delineation in the Yuanbo Nang District, Gansu Province, China",
+  "year": 2024,
+  "journal": "Minerals",
+  "first": "Zhang, S.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1016/j.chemer.2024.126157",
+  "title": "Manifold learning-based UMAP method for geochemical anomaly identification",
+  "year": 2024,
+  "journal": "Geochemistry",
+  "first": "Zhang, Q.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.1007/s11004-024-10161-6",
+  "title": "Mineral Prospectivity Mapping Using Semi-supervised Machine Learning",
+  "year": 2024,
+  "journal": "Mathematical Geosciences",
+  "first": "Li, Q.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.1007/s11053-024-10322-8",
+  "title": "Workflow-Induced Uncertainty in Data-Driven Mineral Prospectivity Mapping",
+  "year": 2024,
+  "journal": "Natural Resources Research",
+  "first": "Zhang, S.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.3390/w15244214",
+  "title": "A Comparative Analysis of Machine Learning Techniques for National Glacier Mapping: Evaluating Performance through Spatial Cross-Validation in Perú",
+  "year": 2023,
+  "journal": "Water",
+  "first": "Bueno, M.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.3390/min13050608",
+  "title": "Application of Logistic Regression and Weights of Evidence Methods for Mapping Volcanic-Type Uranium Prospectivity",
+  "year": 2023,
+  "journal": "Minerals",
+  "first": "Zhao, J.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.1016/j.jappgeo.2023.104986",
+  "title": "Data-driven logistic function for weighting of geophysical evidence layers in mineral prospectivity mapping",
+  "year": 2023,
+  "journal": "Journal of Applied Geophysics",
+  "first": "Sabbaghi, H.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1007/s11004-023-10059-9",
+  "title": "Deep Reinforcement Learning for Mineral  Prospectivity  Mapping",
+  "year": 2023,
+  "journal": "Mathematical Geosciences",
+  "first": "Shi, Z.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.3390/min12060689",
+  "title": "Combination of Machine Learning Algorithms with Concentration-Area Fractal Method for Soil Geochemical Anomaly Detection in Sediment-Hosted Irankuh Pb-Zn Deposit, Central Iran",
+  "year": 2022,
+  "journal": "Minerals",
+  "first": "Farhadi, S.",
+  "n_authors": 5
+ },
+ {
+  "doi": "10.1016/j.gexplo.2022.106958",
+  "title": "Dictionary learning for multivariate geochemical anomaly detection for mineral exploration targeting",
+  "year": 2022,
+  "journal": "Journal of Geochemical Exploration",
+  "first": "Chen, Y.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1016/j.gexplo.2022.106963",
+  "title": "Gold prospectivity mapping and exploration targeting in Hutti-Maski schist belt, India: Synergistic application of Weights-of-Evidence (WOE), Fuzzy Logic (FL) and hybrid (WOE-FL) models",
+  "year": 2022,
+  "journal": "Journal of Geochemical Exploration",
+  "first": "Behera, S.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.1007/s11004-022-10015-z",
+  "title": "Graph Deep Learning Model for Mapping Mineral Prospectivity",
+  "year": 2022,
+  "journal": "Mathematical Geosciences",
+  "first": "Zuo, R.",
+  "n_authors": 2
+ },
+ {
+  "doi": "10.3390/min12111453",
+  "title": "Prospectivity Mapping of Heavy Mineral Ore Deposits Based upon Machine-Learning Algorithms: Columbite-Tantalite Deposits in West- Central Côte d’Ivoire",
+  "year": 2022,
+  "journal": "Minerals",
+  "first": "Shaw, K.",
+  "n_authors": 3
+ },
+ {
+  "doi": "10.3390/min11020159",
+  "title": "A Comparative Study of Machine Learning Models with Hyperparameter Optimization Algorithm for Mapping Mineral Prospectivity",
+  "year": 2021,
+  "journal": "Minerals",
+  "first": "Lin, N.",
+  "n_authors": 4
+ },
+ {
+  "doi": "10.21275/sr24718010205",
+  "title": "Anomaly Detection: Enhancing Systems with Machine Learning",
+  "year": 2021,
+  "journal": "International Journal of Science and Research (IJSR)",
+  "first": "Domlur Seetharama, Y.",
+  "n_authors": 1
+ },
+ {
+  "doi": "10.1016/j.jafrearsci.2021.104143",
+  "title": "Mapping gold mineral prospectivity based on weights of evidence method in southeast Asmara, Eritrea",
+  "year": 2021,
+  "journal": "Journal of African Earth Sciences",
+  "first": "Fu, C.",
+  "n_authors": 9
+ },
+ {
+  "doi": "10.3390/min11010083",
+  "title": "Prospectivity Mapping for Magmatic-Related Seafloor Massive Sulfide on the Mid-Atlantic Ridge Applying Weights-of-Evidence Method Based on GIS",
+  "year": 2021,
+  "journal": "Minerals",
+  "first": "Liu, L.",
+  "n_authors": 4
+ }
+]

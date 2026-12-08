@@ -1,0 +1,161 @@
+﻿DEPOSIT_TYPE_CODE1,DEPOSIT_TYPE_DESCRIPTION1
+*,Unknown
+A,ORGANIC
+A01,Peat
+A02,Lignite
+A03,Sub-bituminous coal
+A04,Bituminous coal
+A05,Anthracite
+A06,Oil shale
+B01,Laterite Fe
+B04,Bauxite Al
+B05,Residual kaolin
+B06,Fireclay
+B07,"Bog Fe, Mn, U, Cu, Au"
+B08,Surficial U
+B10,Gossan Au-Ag
+B11,Marl
+B12,Sand and Gravel
+C,PLACER
+C01,Surficial placers
+C02,Buried-channel placers
+C03,Marine placers
+C04,Paleoplacer U-Au-PGE-Sn-Ti-diam-mag-gar-zir
+D01,Open-system zeolites
+D03,Volcanic redbed Cu
+D04,Basal U
+D05,Sandstone U
+D06,Volcanic-hosted U
+D07,Iron oxide breccias & veins +/-P+/-Cu+/-Au+/-Ag+/-U
+E,SEDIMENT-HOSTED
+E01,Almaden Hg
+E02,Kipushi Cu-Pb-Zn
+E03,Carbonate-hosted disseminated Au-Ag
+E04,Sediment-hosted Cu
+E05,Sandstone Pb
+E06,Bentonite
+E07,Sedimentary kaolin
+E08,Carbonate-hosted talc
+E09,Sparry magnesite
+E10,Carbonate-hosted barite
+E11,Carbonate-hosted fluorspar
+E12,Mississippi Valley-type Pb-Zn
+E13,Irish-type carbonate-hosted Zn-Pb
+E14,Sedimentary exhalative Zn-Pb-Ag
+E15,Blackbird sediment-hosted Cu-Co
+E16,Shale-hosted Ni-Zn-Mo-PGE
+E17,Sediment-hosted barite
+F01,Sedimentary Mn
+F02,Bedded gypsum
+F03,Gypsum-hosted sulphur
+F04,Bedded celestite
+F06,Lacustrine diatomite
+F07,Upwelling-type phosphate
+F09,Playa and Alkaline Lake Evaporites
+F10,Lake Superior & Rapitan types iron-formation
+G,MARINE VOLCANIC ASSOCIATION
+G01,Algoma-type iron-formation
+G02,Volcanogenic Mn
+G03,Volcanogenic anhydrite/gypsum
+G04,Besshi massive sulphide Cu-Zn
+G05,Cyprus massive sulphide Cu (Zn)
+G06,Noranda/Kuroko massive sulphide Cu-Pb-Zn
+G07,Subaqueous hot spring Ag-Au
+H,EPITHERMAL
+H01,Travertine
+H02,Hot spring Hg
+H03,Hot spring Au-Ag
+H04,Epithermal Au-Ag-Cu: high sulphidation
+H05,Epithermal Au-Ag: low sulphidation
+H06,Epithermal Mn
+H08,Alkalic intrusion-associated Au
+H09,Hydrothermal alteration clays-Al-Si
+I,"VEIN, BRECCIA AND STOCKWORK"
+I01,Au-quartz veins
+I02,Intrusion-related Au pyrrhotite veins
+I03,Turbidite-hosted Au veins
+I05,Polymetallic veins Ag-Pb-Zn+/-Au
+I06,Cu+/-Ag quartz veins
+I07,Silica veins
+I08,Silica-Hg carbonate
+I09,Stibnite veins and disseminations
+I10,Vein barite
+I11,Barite-fluorite veins
+I12,W veins
+I13,Sn veins and greisens
+I14,"Five-element veins Ni-Co-As-Ag+/-(Bi, U)"
+I15,Classical U veins
+I17,Cryptocrystalline magnesite veins
+J01,Polymetallic manto Ag-Pb-Zn
+J03,Mn veins and replacements
+J04,Sulphide manto Au
+K,SKARN
+K01,Cu skarn
+K02,Pb-Zn skarn
+K03,Fe skarn
+K04,Au skarn
+K05,W skarn
+K06,Sn skarn
+K07,Mo skarn
+K08,Garnet skarn
+K09,Wollastonite skarn
+L,PORPHYRY
+L01,Subvolcanic Cu-Ag-Au (As-Sb)
+L02,Porphyry-related Au
+L03,Alkalic porphyry Cu-Au
+L04,Porphyry Cu +/- Mo +/- Au
+L05,Porphyry Mo (Low F- type)
+L06,Porphyry Sn
+L07,Porphyry W
+L08,Porphyry Mo (Climax-type)
+M,ULTRAMAFIC/MAFIC ASSOCIATION
+M01,Flood Basalt-Associated Ni-Cu
+M02,Tholeiitic intrusion-hosted Ni-Cu
+M03,Podiform chromite
+M04,Magmatic Fe-Ti+/-V oxide deposits
+M05,Alaskan-type Pt+/-Os+/-Rh+/-Ir
+M06,Ultramafic-hosted asbestos
+M07,Ultramafic-hosted talc-magnesite
+M08,Vermiculite deposits
+N01,Carbonatite-hosted deposits
+N02,Kimberlite-hosted diamonds
+N03,Lamproite-hosted diamonds
+O,PEGMATITE
+O01,Rare element pegmatite - LCT family
+O02,Rare element pegmatite - NYF family
+O03,Muscovite pegmatite
+O04,Feldspar-quartz pegmatite
+P,METAMORPHIC-HOSTED
+P01,Andalusite hornfels
+P02,Kyanite-sillimanite schists
+P03,Microcrystalline graphite
+P04,Crystalline flake graphite
+P05,Vein graphite
+Q,GEMS AND SEMI-PRECIOUS STONES (diamonds under N)
+Q01,Jade
+Q02,Rhodonite
+Q03,Agate
+Q05,Jasper
+Q07,Schist-hosted emerald
+Q08,Sediment-hosted opal
+Q10,Gem corundum hosted by alkalic rocks
+Q11,Volcanic-hosted opal
+R,INDUSTRIAL ROCKS
+R01,Cement shale
+R02,Expanding shale
+R03,Dimension stone - granite
+R04,Dimension stone - marble
+R05,Dimension stone - andesite
+R06,Dimension stone - sandstone
+R07,Silica sandstone
+R08,Flagstone
+R09,Limestone
+R10,Dolomite
+R11,Volcanic ash - pumice
+R12,Volcanic glass - perlite
+R13,Nepheline syenite
+R15,Crushed rock
+S01,Broken Hill-type Pb-Zn-Ag+/-Cu
+T,MISCELLANEOUS
+T01,Tailings
+T02,Geothermal spring
