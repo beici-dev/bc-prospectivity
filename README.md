@@ -21,6 +21,19 @@ re-runs the pipeline on every push.
 
 ---
 
+## Three ways to use it
+
+| | what you need | what you get |
+| --- | --- | --- |
+| **Read it here on GitHub** | nothing | the code and the outputs it produced |
+| **Run it on Colab** | a Google account | an editable copy that runs in the browser |
+| **Run it locally** | Python 3.10 or later | the same, on your own machine |
+
+The notebook committed here has its outputs saved, so the GitHub view shows what the code produces
+without running anything. The Colab link is a convenience rather than an archive: it depends on an
+undocumented Google URL scheme and now asks for a sign-in. The durable copies are this repository and
+the Zenodo-archived release.
+
 ### Run it in your browser
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb)
