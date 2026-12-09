@@ -1,0 +1,66 @@
+{
+ "created": "2026-12-08T19:42:48.312825+00:00",
+ "modified": "2026-12-08T19:42:48.773967+00:00",
+ "id": 24985395,
+ "conceptrecid": "24985394",
+ "doi": "10.5281/zenodo.24985395",
+ "conceptdoi": "10.5281/zenodo.24985394",
+ "doi_url": "https://doi.org/10.5281/zenodo.24985395",
+ "metadata": {
+  "title": "grainstat: grain size statistics for siliciclastic sediment",
+  "doi": "10.5281/zenodo.24985395",
+  "publication_date": "2026-12-09",
+  "description": "Grain size statistics for siliciclastic sediment with the graphical and moment parameter families kept apart. Folk and Ward (1957) inclusive graphic statistics, method of moments, Wentworth class names, Folk verbal scales, and the Pejrup CM diagram class. The two parameter families do not agree with each other, and reporting one while calling it the other is a common error; this library computes both and puts the method name in the result.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "license": "cc-by-4.0",
+  "imprint_publisher": "Zenodo",
+  "upload_type": "software",
+  "prereserve_doi": {
+   "doi": "10.5281/zenodo.24985395",
+   "recid": 24985395
+  }
+ },
+ "title": "grainstat: grain size statistics for siliciclastic sediment",
+ "links": {
+  "self": "https://zenodo.org/api/records/24985395",
+  "html": "https://zenodo.org/records/24985395",
+  "doi": "https://doi.org/10.5281/zenodo.24985395",
+  "parent_doi": "https://doi.org/10.5281/zenodo.24985394",
+  "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24985395.svg",
+  "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24985394.svg",
+  "files": "https://zenodo.org/api/records/24985395/files",
+  "bucket": "https://zenodo.org/api/files/a276d71b-944d-45c0-a4e5-693d66fe3e41",
+  "latest_draft": "https://zenodo.org/api/deposit/depositions/24985395",
+  "latest_draft_html": "https://zenodo.org/deposit/24985395",
+  "publish": "https://zenodo.org/api/deposit/depositions/24985395/actions/publish",
+  "edit": "https://zenodo.org/api/deposit/depositions/24985395/actions/edit",
+  "discard": "https://zenodo.org/api/deposit/depositions/24985395/actions/discard",
+  "newversion": "https://zenodo.org/api/deposit/depositions/24985395/actions/newversion",
+  "record": "https://zenodo.org/api/records/24985395",
+  "record_html": "https://zenodo.org/record/24985395",
+  "latest": "https://zenodo.org/api/records/24985395/versions/latest",
+  "latest_html": "https://zenodo.org/records/24985395/latest"
+ },
+ "record_id": 24985395,
+ "owner": 2076510,
+ "files": [
+  {
+   "id": "14581888-dd1b-4420-afba-8811dcb43cd3",
+   "filename": "grainstat.zip",
+   "filesize": 6350,
+   "checksum": "fdc572659beeb42a83d23fd57e242c75",
+   "links": {
+    "self": "https://zenodo.org/api/records/24985395/files/14581888-dd1b-4420-afba-8811dcb43cd3",
+    "download": "https://zenodo.org/api/records/24985395/draft/files/grainstat.zip/content"
+   }
+  }
+ ],
+ "state": "done",
+ "submitted": true
+}

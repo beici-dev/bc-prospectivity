@@ -1,0 +1,20 @@
+{
+ "sedchem": {
+  "version_doi": "10.5281/zenodo.24984738",
+  "concept_doi": "10.5281/zenodo.24984737",
+  "concept_recid": "24984737",
+  "version": null
+ },
+ "petrocalc": {
+  "version_doi": "10.5281/zenodo.24985367",
+  "concept_doi": "10.5281/zenodo.24985366",
+  "concept_recid": "24985366",
+  "version": null
+ },
+ "grainstat": {
+  "version_doi": "10.5281/zenodo.24985395",
+  "concept_doi": "10.5281/zenodo.24985394",
+  "concept_recid": "24985394",
+  "version": null
+ }
+}
