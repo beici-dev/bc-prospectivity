@@ -4,6 +4,8 @@
 measures by how much, on three unrelated tasks with public data, and shows that "report spatial
 cross-validation" is not a well-defined instruction either.**
 
+**All five tools on one page: https://beici-dev.github.io/beici-dev/**
+
 **Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
 
 [![Preprint](https://zenodo.org/badge/DOI/10.5281/zenodo.25000642.svg)](https://doi.org/10.5281/zenodo.25000642) [![Software](https://zenodo.org/badge/DOI/10.5281/zenodo.24958028.svg)](https://doi.org/10.5281/zenodo.24958028)  Archived release: **[10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)**
