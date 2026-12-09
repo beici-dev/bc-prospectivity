@@ -1,0 +1,66 @@
+{
+ "created": "2026-12-08T19:41:14.774088+00:00",
+ "modified": "2026-12-08T19:41:15.075747+00:00",
+ "id": 24985367,
+ "conceptrecid": "24985366",
+ "doi": "10.5281/zenodo.24985367",
+ "conceptdoi": "10.5281/zenodo.24985366",
+ "doi_url": "https://doi.org/10.5281/zenodo.24985367",
+ "metadata": {
+  "title": "petrocalc: standard petrological calculations, validated",
+  "doi": "10.5281/zenodo.24985367",
+  "publication_date": "2026-12-09",
+  "description": "The standard petrological calculations implemented once and validated against the literature: CIPW norm, IUGS total-alkali-silica classification, aluminium saturation index, magnesium number, differentiation index, and rare earth normalisation with Eu and Ce anomalies. The norm is computed in oxide moles with mineral masses derived from the oxides consumed, which makes mass conservation automatic and removes the two errors that most implementations share. Eleven tests including a comparison against the published normative mineralogy of average granite.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "license": "cc-by-4.0",
+  "imprint_publisher": "Zenodo",
+  "upload_type": "software",
+  "prereserve_doi": {
+   "doi": "10.5281/zenodo.24985367",
+   "recid": 24985367
+  }
+ },
+ "title": "petrocalc: standard petrological calculations, validated",
+ "links": {
+  "self": "https://zenodo.org/api/records/24985367",
+  "html": "https://zenodo.org/records/24985367",
+  "doi": "https://doi.org/10.5281/zenodo.24985367",
+  "parent_doi": "https://doi.org/10.5281/zenodo.24985366",
+  "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24985367.svg",
+  "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24985366.svg",
+  "files": "https://zenodo.org/api/records/24985367/files",
+  "bucket": "https://zenodo.org/api/files/5542736d-cd8b-4553-ae7f-8fcde0418ed7",
+  "latest_draft": "https://zenodo.org/api/deposit/depositions/24985367",
+  "latest_draft_html": "https://zenodo.org/deposit/24985367",
+  "publish": "https://zenodo.org/api/deposit/depositions/24985367/actions/publish",
+  "edit": "https://zenodo.org/api/deposit/depositions/24985367/actions/edit",
+  "discard": "https://zenodo.org/api/deposit/depositions/24985367/actions/discard",
+  "newversion": "https://zenodo.org/api/deposit/depositions/24985367/actions/newversion",
+  "record": "https://zenodo.org/api/records/24985367",
+  "record_html": "https://zenodo.org/record/24985367",
+  "latest": "https://zenodo.org/api/records/24985367/versions/latest",
+  "latest_html": "https://zenodo.org/records/24985367/latest"
+ },
+ "record_id": 24985367,
+ "owner": 2076510,
+ "files": [
+  {
+   "id": "c145f104-772a-4ef4-a12d-e9ccbf2a3f05",
+   "filename": "petrocalc.zip",
+   "filesize": 10716,
+   "checksum": "02d728261be84c902cd3216542e6bf4f",
+   "links": {
+    "self": "https://zenodo.org/api/records/24985367/files/c145f104-772a-4ef4-a12d-e9ccbf2a3f05",
+    "download": "https://zenodo.org/api/records/24985367/draft/files/petrocalc.zip/content"
+   }
+  }
+ ],
+ "state": "done",
+ "submitted": true
+}

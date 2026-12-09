@@ -5,7 +5,17 @@ type: software
 authors:
   - name: "beici-dev"
     email: "z1215565586@gmail.com"
-doi: "10.5281/zenodo.24958028"
+doi: "10.5281/zenodo.25000643"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25000643"
+    description: "Preprint of the manuscript"
+  - type: doi
+    value: "10.5281/zenodo.25000642"
+    description: "Concept DOI, latest version"
+  - type: doi
+    value: "10.5281/zenodo.24958028"
+    description: "Archived software release"
 repository-code: "https://github.com/beici-dev/bc-prospectivity"
 license: MIT
 keywords:

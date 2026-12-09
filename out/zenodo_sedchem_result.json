@@ -1,0 +1,66 @@
+{
+ "created": "2026-12-08T19:09:29.078650+00:00",
+ "modified": "2026-12-08T19:09:29.270014+00:00",
+ "id": 24984738,
+ "conceptrecid": "24984737",
+ "doi": "10.5281/zenodo.24984738",
+ "conceptdoi": "10.5281/zenodo.24984737",
+ "doi_url": "https://doi.org/10.5281/zenodo.24984738",
+ "metadata": {
+  "title": "sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA",
+  "doi": "10.5281/zenodo.24984738",
+  "publication_date": "2026-12-09",
+  "description": "A harmonised, machine-readable compilation of marine sediment geochemistry built from PANGAEA. 352 source datasets were parsed, harmonised onto a fixed species vocabulary and checked against plausible concentration windows, yielding 8,665 samples and 137,365 measurements with the source DOI on every row. 231 species columns across 87 datasets required a unit correction; the corrections are logged and reproducible. Includes the harmonised parquet, the harvest and harmonisation code, and a test suite covering the failure modes observed in the archive.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "license": "cc-by-4.0",
+  "imprint_publisher": "Zenodo",
+  "upload_type": "dataset",
+  "prereserve_doi": {
+   "doi": "10.5281/zenodo.24984738",
+   "recid": 24984738
+  }
+ },
+ "title": "sedchem: a harmonised compilation of marine sediment geochemistry from PANGAEA",
+ "links": {
+  "self": "https://zenodo.org/api/records/24984738",
+  "html": "https://zenodo.org/records/24984738",
+  "doi": "https://doi.org/10.5281/zenodo.24984738",
+  "parent_doi": "https://doi.org/10.5281/zenodo.24984737",
+  "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24984738.svg",
+  "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.24984737.svg",
+  "files": "https://zenodo.org/api/records/24984738/files",
+  "bucket": "https://zenodo.org/api/files/634a145b-7c1e-48b9-b438-99ce113e2232",
+  "latest_draft": "https://zenodo.org/api/deposit/depositions/24984738",
+  "latest_draft_html": "https://zenodo.org/deposit/24984738",
+  "publish": "https://zenodo.org/api/deposit/depositions/24984738/actions/publish",
+  "edit": "https://zenodo.org/api/deposit/depositions/24984738/actions/edit",
+  "discard": "https://zenodo.org/api/deposit/depositions/24984738/actions/discard",
+  "newversion": "https://zenodo.org/api/deposit/depositions/24984738/actions/newversion",
+  "record": "https://zenodo.org/api/records/24984738",
+  "record_html": "https://zenodo.org/record/24984738",
+  "latest": "https://zenodo.org/api/records/24984738/versions/latest",
+  "latest_html": "https://zenodo.org/records/24984738/latest"
+ },
+ "record_id": 24984738,
+ "owner": 2076510,
+ "files": [
+  {
+   "id": "967cf9d7-cd01-4d88-a242-f176a26b53be",
+   "filename": "sedchem.zip",
+   "filesize": 777289,
+   "checksum": "ed23a05445be6b6524bd2c7abfad393f",
+   "links": {
+    "self": "https://zenodo.org/api/records/24984738/files/967cf9d7-cd01-4d88-a242-f176a26b53be",
+    "download": "https://zenodo.org/api/records/24984738/draft/files/sedchem.zip/content"
+   }
+  }
+ ],
+ "state": "done",
+ "submitted": true
+}

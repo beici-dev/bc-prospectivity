@@ -1,0 +1,76 @@
+{
+ "created": "2026-12-09T07:57:00.392105+00:00",
+ "modified": "2026-12-09T07:57:00.767153+00:00",
+ "id": 25000643,
+ "conceptrecid": "25000642",
+ "doi": "10.5281/zenodo.25000643",
+ "conceptdoi": "10.5281/zenodo.25000642",
+ "doi_url": "https://doi.org/10.5281/zenodo.25000643",
+ "metadata": {
+  "title": "Three inflations in spatial machine learning, measured on three public spatial tasks",
+  "doi": "10.5281/zenodo.25000643",
+  "publication_date": "2026-12-09",
+  "description": "Random cross-validation is the default way to report the skill of a spatially autocorrelated model, and on autocorrelated data it overstates that skill. We measure three such inflations on three unrelated public datasets: porphyry-Cu prospectivity from 65,008 stream-sediment samples in British Columbia, forest cover from 581,012 UCI Covertype points, and house value from 20,640 California census tracts. Replacing a random split with 1-degree spatial blocks moves AUC from 0.931 to 0.881 on the geochemical data and from 0.940 to 0.899 on Covertype. Blocked validation is itself optimistic: withholding every sample within 25 km of all 195 known deposits drops top-10% capture from 62.7% to 34.2% and apparent lift from 6.3x to 3.4x. Two results cut against the standard advice. Whether the predictors can locate a sample tracks the inflation - predicting a spatial cell from the features succeeds 22.6 times better than chance on the geochemical data, against 3.8 times on California - though two direct manipulations of locatability moved the inflation the other way, so it is a correlate rather than a demonstrated cause. And the spatial cross-validation score is a family of numbers: on Covertype the inflation ranges from 0.007 to 0.111 with only the block size changed, so use spatial cross-validation is undefined without a justified block size. Across six deposit families the method is deposit-scale dependent, from 0.876 for porphyry Cu to 0.619 for magmatic Ni-Cu.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "license": "cc-by-4.0",
+  "imprint_publisher": "Zenodo",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "prereserve_doi": {
+   "doi": "10.5281/zenodo.25000643",
+   "recid": 25000643
+  }
+ },
+ "title": "Three inflations in spatial machine learning, measured on three public spatial tasks",
+ "links": {
+  "self": "https://zenodo.org/api/records/25000643",
+  "html": "https://zenodo.org/records/25000643",
+  "doi": "https://doi.org/10.5281/zenodo.25000643",
+  "parent_doi": "https://doi.org/10.5281/zenodo.25000642",
+  "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.25000643.svg",
+  "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.25000642.svg",
+  "files": "https://zenodo.org/api/records/25000643/files",
+  "bucket": "https://zenodo.org/api/files/469e46bb-2c06-4a99-88c4-8356adfdcc22",
+  "thumb250": "https://zenodo.org/record/25000643/thumb250",
+  "thumbs": {
+   "10": "https://zenodo.org/record/25000643/thumb10",
+   "50": "https://zenodo.org/record/25000643/thumb50",
+   "100": "https://zenodo.org/record/25000643/thumb100",
+   "250": "https://zenodo.org/record/25000643/thumb250",
+   "750": "https://zenodo.org/record/25000643/thumb750",
+   "1200": "https://zenodo.org/record/25000643/thumb1200"
+  },
+  "latest_draft": "https://zenodo.org/api/deposit/depositions/25000643",
+  "latest_draft_html": "https://zenodo.org/deposit/25000643",
+  "publish": "https://zenodo.org/api/deposit/depositions/25000643/actions/publish",
+  "edit": "https://zenodo.org/api/deposit/depositions/25000643/actions/edit",
+  "discard": "https://zenodo.org/api/deposit/depositions/25000643/actions/discard",
+  "newversion": "https://zenodo.org/api/deposit/depositions/25000643/actions/newversion",
+  "record": "https://zenodo.org/api/records/25000643",
+  "record_html": "https://zenodo.org/record/25000643",
+  "latest": "https://zenodo.org/api/records/25000643/versions/latest",
+  "latest_html": "https://zenodo.org/records/25000643/latest"
+ },
+ "record_id": 25000643,
+ "owner": 2076510,
+ "files": [
+  {
+   "id": "c45cf93e-2513-4af4-9feb-68bd244a9650",
+   "filename": "MANUSCRIPT.pdf",
+   "filesize": 1081966,
+   "checksum": "77b94ba3a1fd516b54c5e854935c4a1a",
+   "links": {
+    "self": "https://zenodo.org/api/records/25000643/files/c45cf93e-2513-4af4-9feb-68bd244a9650",
+    "download": "https://zenodo.org/api/records/25000643/draft/files/MANUSCRIPT.pdf/content"
+   }
+  }
+ ],
+ "state": "done",
+ "submitted": true
+}
