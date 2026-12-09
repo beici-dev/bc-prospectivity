@@ -1,0 +1,66 @@
+{
+ "created": "2026-12-09T12:42:28.090221+00:00",
+ "modified": "2026-12-09T12:42:28.379654+00:00",
+ "id": 25011913,
+ "conceptrecid": "25011912",
+ "doi": "10.5281/zenodo.25011913",
+ "conceptdoi": "10.5281/zenodo.25011912",
+ "doi_url": "https://doi.org/10.5281/zenodo.25011913",
+ "metadata": {
+  "title": "minform: mineral formula recalculation with the basis made explicit",
+  "doi": "10.5281/zenodo.25011913",
+  "publication_date": "2026-12-09",
+  "description": "Mineral formula recalculation from electron microprobe analyses. An electron microprobe returns oxide weight percentages; turning them into a mineral formula requires three decisions that published tables often leave implicit, the normalisation basis, the estimate of ferric iron, and the site assignment. This library makes all three explicit and reports the electrostatic imbalance of every formula it produces. Includes feldspar, pyroxene, olivine, garnet and amphibole calculations, the last on both the 23-oxygen basis and the IMA recommended 13-cation basis, which disagree by more than 0.1 atoms of ferric iron on an ordinary hornblende. Validated by round trip from ideal compositions, so the tests are independent of any published table.",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "beici-dev",
+    "affiliation": null
+   }
+  ],
+  "license": "cc-by-4.0",
+  "imprint_publisher": "Zenodo",
+  "upload_type": "software",
+  "prereserve_doi": {
+   "doi": "10.5281/zenodo.25011913",
+   "recid": 25011913
+  }
+ },
+ "title": "minform: mineral formula recalculation with the basis made explicit",
+ "links": {
+  "self": "https://zenodo.org/api/records/25011913",
+  "html": "https://zenodo.org/records/25011913",
+  "doi": "https://doi.org/10.5281/zenodo.25011913",
+  "parent_doi": "https://doi.org/10.5281/zenodo.25011912",
+  "badge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.25011913.svg",
+  "conceptbadge": "https://zenodo.org/badge/doi/10.5281%2Fzenodo.25011912.svg",
+  "files": "https://zenodo.org/api/records/25011913/files",
+  "bucket": "https://zenodo.org/api/files/52f4973a-e77d-4c27-9f9a-7e22f0e9a567",
+  "latest_draft": "https://zenodo.org/api/deposit/depositions/25011913",
+  "latest_draft_html": "https://zenodo.org/deposit/25011913",
+  "publish": "https://zenodo.org/api/deposit/depositions/25011913/actions/publish",
+  "edit": "https://zenodo.org/api/deposit/depositions/25011913/actions/edit",
+  "discard": "https://zenodo.org/api/deposit/depositions/25011913/actions/discard",
+  "newversion": "https://zenodo.org/api/deposit/depositions/25011913/actions/newversion",
+  "record": "https://zenodo.org/api/records/25011913",
+  "record_html": "https://zenodo.org/record/25011913",
+  "latest": "https://zenodo.org/api/records/25011913/versions/latest",
+  "latest_html": "https://zenodo.org/records/25011913/latest"
+ },
+ "record_id": 25011913,
+ "owner": 2076510,
+ "files": [
+  {
+   "id": "3bc474a0-6d17-4e0e-8c03-797e09c7d3de",
+   "filename": "minform.zip",
+   "filesize": 16705,
+   "checksum": "434b91de36c95dff859886f8641b3932",
+   "links": {
+    "self": "https://zenodo.org/api/records/25011913/files/3bc474a0-6d17-4e0e-8c03-797e09c7d3de",
+    "download": "https://zenodo.org/api/records/25011913/draft/files/minform.zip/content"
+   }
+  }
+ ],
+ "state": "done",
+ "submitted": true
+}
