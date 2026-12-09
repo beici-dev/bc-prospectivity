@@ -240,3 +240,11 @@ BC Regional Geochemical Survey (BCGS GeoFile 2020-08) · MINFILE (DataBC) · USG
 Survey · USGS MRDS · HydroRIVERS v1.0 · UCI Covertype. All public.
 
 MIT licensed.
+
+## Related
+
+- [sedchem](https://github.com/beici-dev/sedchem) - [doi:10.5281/zenodo.24984737](https://doi.org/10.5281/zenodo.24984737). A harmonised compilation of marine sediment geochemistry from PANGAEA.
+- [petrocalc](https://github.com/beici-dev/petrocalc) - [doi:10.5281/zenodo.24985366](https://doi.org/10.5281/zenodo.24985366). Standard petrological calculations, validated against the literature.
+- [grainstat](https://github.com/beici-dev/grainstat) - [doi:10.5281/zenodo.24985394](https://doi.org/10.5281/zenodo.24985394). Grain size statistics for siliciclastic sediment.
+
+All of them are by the same author and share one idea: a number is only worth reporting if someone can check it.
