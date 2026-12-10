@@ -1,33 +1,17 @@
 cff-version: 1.2.0
+message: "If you use this work, please cite the archived release."
 title: "Three inflations in spatial machine learning, measured on three public spatial tasks"
-message: "If you use this code or these measurements, please cite this repository."
-type: software
 authors:
   - name: "beici-dev"
-    email: "z1215565586@gmail.com"
-doi: "10.5281/zenodo.25000643"
+version: "0.2.0"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25041840"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25000643"
-    description: "Preprint of the manuscript"
+    value: "10.5281/zenodo.25041840"
+    description: "This release"
   - type: doi
     value: "10.5281/zenodo.25000642"
-    description: "Concept DOI, latest version"
-  - type: doi
-    value: "10.5281/zenodo.24958028"
-    description: "Archived software release"
-repository-code: "https://github.com/beici-dev/bc-prospectivity"
+    description: "Concept DOI, always resolves to the latest version"
+url: "https://github.com/beici-dev/bc-prospectivity"
 license: MIT
-keywords:
-  - spatial cross-validation
-  - data leakage
-  - spatial autocorrelation
-  - mineral prospectivity
-  - exploration geochemistry
-  - model evaluation
-  - block cross-validation
-abstract: >-
-  Random cross-validation overstates the skill of spatially autocorrelated models.
-  Measured on two unrelated tasks with public data: mineral prospectivity in British
-  Columbia and the UCI Covertype benchmark. Also shows that the spatial cross-validation
-  score is a monotone function of the block size, ranging from 0.007 to 0.111 of AUC.

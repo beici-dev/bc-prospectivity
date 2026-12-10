@@ -14,7 +14,7 @@ cross-validation" is not a well-defined instruction either.**
 
 **中文版：[README.zh.md](README.zh.md)**
 
-**Preprint: [10.5281/zenodo.25000643](https://doi.org/10.5281/zenodo.25000643)**
+**Preprint: [10.5281/zenodo.25000642](https://doi.org/10.5281/zenodo.25000642)**
 
 All data public. All code here. CPU only, about six minutes end to end. A GitHub Actions workflow
 re-runs the pipeline on every push.
