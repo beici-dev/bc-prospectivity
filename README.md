@@ -100,8 +100,7 @@ Holding data, features and model fixed and changing **only the block size**:
 | 5,000 | 0.898 | +0.041 |
 | 50,000 | 0.829 | **+0.111** |
 
-The two ends do not overlap: **+0.0413 [+0.0347, +0.0484]** against **+0.1107 [+0.0886, +0.1437]**. A
-factor of sixteen, from one design choice.
+Across the whole sweep the inflation runs from **+0.0067** at 1,000 rows to **+0.1107** at 50,000 rows, a factor of sixteen from one design choice. The intermediate steps are not small either: the 5,000-row value is **+0.0413**, bootstrap interval **[+0.0347, +0.0484]**, which does not overlap the 50,000-row interval **[+0.0886, +0.1437]**.
 
 British Columbia shows the same shape, 0.036 at 0.5° to 0.085 at 3°.
 
