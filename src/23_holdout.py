@@ -71,6 +71,12 @@ for frac in (0.05, 0.10, 0.20):
     k = int(len(score)*frac)
     caught = (order_rank[test] < k).sum()
     print(f"  圈定全省 {frac*100:.0f}% 面积 → 覆盖 {caught}/{test.sum()} = {caught/test.sum()*100:.1f}% 的真实矿床样点", flush=True)
+# the numbers the manuscript quotes, saved so the audit can trace them
+summary = {"median_percentile": round(float(np.median(pct)) * 100, 1),
+           "p75": round(float(np.percentile(pct, 75)) * 100, 1),
+           "p90": round(float(np.percentile(pct, 90)) * 100, 1),
+           "auc": round(float(auc), 4), "n_test": int(test.sum())}
+pd.DataFrame([summary]).to_csv(ROOT/"out"/"holdout_summary.csv", index=False)
 np.save(ROOT/"out"/"holdout_score.npy", score)
 pd.DataFrame({"md_km": md, "score": score}).to_parquet(ROOT/"out"/"holdout.parquet", index=False)
 print("\n已存 holdout.parquet", flush=True)

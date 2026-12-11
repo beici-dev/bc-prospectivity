@@ -30,10 +30,13 @@ def known_values():
             f = float(v)
         except (TypeError, ValueError):
             return
-        # results are stored either as proportions or as percentages
+        # results are stored either as proportions or as percentages, and the manuscript writes
+        # both, so each stored value is registered in both forms. Without this a stored 0.262 never
+        # matches a written 26.2, and the audit silently skips every percentage it should be checking.
         if 0.0 <= f <= 100.0:
-            for d in (2, 3, 4):
+            for d in (1, 2, 3, 4):
                 known.add(round(f, d))
+                known.add(round(f * 100.0, d))
 
     for p in OUT.glob("*.csv"):
         try:
@@ -92,7 +95,7 @@ def main():
         sys.exit(f"{DOCX.name} not found; run the build first")
     known = known_values()
     body = strip_non_results(manuscript_text())
-    found = re.findall(r"(?<![\d.])(\d+\.\d{2,4})(?![\d])", body)
+    found = re.findall(r"(?<![\d.])(\d+\.\d{1,4})(?![\d])", body)
     uniq = sorted(set(found), key=float)
     unknown = [n for n in uniq
                if not any(round(float(n), d) in known for d in (2, 3, 4))]
