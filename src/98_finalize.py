@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """把作者姓名写进所有文件，然后重新生成 docx/pdf/投稿包。
 
 用法：

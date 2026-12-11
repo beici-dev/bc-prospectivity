@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """One-file reproduction of the headline numbers.
 
     python src/99_reproduce.py

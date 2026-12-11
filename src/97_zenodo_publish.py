@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Zenodo 发布脚本 —— 等 Zenodo 的 DOI 服务恢复后运行。
 
     python src/97_zenodo_publish.py

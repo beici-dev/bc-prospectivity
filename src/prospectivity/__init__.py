@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Minimal helpers for spatial prospectivity experiments.
 
 Everything here exists because the same four steps were repeated in every script:

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """下载全部公开数据。幂等：已存在则跳过。"""
 import sys, zipfile, shutil, urllib.request, pathlib
 

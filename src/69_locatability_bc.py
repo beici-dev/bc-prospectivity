@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 import pathlib
 ROOT = pathlib.Path(r"D:\geo")
 import numpy as np, pandas as pd

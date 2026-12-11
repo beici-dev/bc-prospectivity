@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Catchment-aware labels from a river network.
 
 A stream-sediment sample integrates everything upstream of it, not a circle around it.

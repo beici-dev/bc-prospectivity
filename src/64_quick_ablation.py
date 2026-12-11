@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Do you have the problem? A 30-second test on public data, then apply it to your own.
 
     python src/64_quick_ablation.py
