@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Check that every decimal in the manuscript traces to a result file.
 
     python src/98_audit_numbers.py

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 """Wilson intervals for the two holdout capture rates.
 
 The manuscript reports 62.7% and 34.2% with intervals. Those intervals have to come from a file like

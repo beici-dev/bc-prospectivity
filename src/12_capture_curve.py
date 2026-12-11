@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 beici-dev
 import sys
 import pandas as pd, numpy as np
 import matplotlib
