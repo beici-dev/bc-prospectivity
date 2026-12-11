@@ -3,12 +3,12 @@ message: "If you use this work, please cite the archived release."
 title: "Three inflations in spatial machine learning, measured on three public spatial tasks"
 authors:
   - name: "beici-dev"
-version: "0.3.0"
+version: "0.4.0"
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.25042873"
+doi: "10.5281/zenodo.25074702"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25042873"
+    value: "10.5281/zenodo.25074702"
     description: "This release"
   - type: doi
     value: "10.5281/zenodo.25000642"
