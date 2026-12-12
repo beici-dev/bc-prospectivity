@@ -4,7 +4,7 @@ title: "Three inflations in spatial machine learning, measured on three public s
 authors:
   - name: "beici-dev"
 version: "0.4.0"
-date-released: "2026-12-10"
+date-released: "2026-12-11"
 doi: "10.5281/zenodo.25074702"
 identifiers:
   - type: doi
@@ -15,3 +15,7 @@ identifiers:
     description: "Concept DOI, always resolves to the latest version"
 url: "https://github.com/beici-dev/bc-prospectivity"
 license: MIT
+references:
+  - type: doi
+    value: "https://doi.org/10.5281/zenodo.25040929"
+    description: "the controlled experiment"
