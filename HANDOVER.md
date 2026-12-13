@@ -59,7 +59,7 @@
 
 ### 3. 轮换 GitHub Token
 
-`D:\oss\.gh_token.txt` 里的 token 从昨天用到现在，权限是「所有仓库 + 读写」。
+凭据位于本机 %LOCALAPPDATA%\codexdesk-secrets\，不入库、不描述用途。
 用完该撤销。
 
 ---
