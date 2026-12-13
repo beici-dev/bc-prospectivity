@@ -15,7 +15,7 @@ constraint that ruled out the open-access venues.
 | requirement | limit | this manuscript |
 | --- | --- | --- |
 | abstract | 150 to 250 words, no citations | 220 words, no citations |
-| body length | about 5,500 words (20 to 22 pages) | 5,574 words, 24 pages including tables and references |
+| body length | about 5,500 words (20 to 22 pages) | 5,574 words, 25 pages including figures and tabless and references |
 | keywords | 3 to 6, below the abstract | 6 |
 | language | English | English |
 | code and data | welcome as supplementary | public repository and data DOIs in the data availability statement |
