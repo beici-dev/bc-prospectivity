@@ -56,8 +56,8 @@ is usually quoted.
 
 ## Across deposit families
 
-The same method on six deposit families gives AUC {{families.Porphyry Cu.auc:.3f}} for porphyry Cu
-and {{families.Magmatic Ni-Cu-PGE.auc:.3f}} for magmatic Ni-Cu-PGE, so the method's difficulty is
+The same method on six deposit families gives AUC {{families.porphyry_cu.auc:.3f}} for porphyry Cu
+and {{families.magmatic_ni_cu_pge.auc:.3f}} for magmatic Ni-Cu-PGE, so the method's difficulty is
 scale dependent rather than uniform.
 
 ## How many positives are enough
