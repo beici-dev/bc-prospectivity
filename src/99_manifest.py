@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 
 import numpy as np
 import pandas as pd
@@ -139,8 +140,14 @@ def main() -> None:
 
     # --- deposit families ----------------------------------------------------
     fam = read("deposit_families.csv")
+    # Slug keys, because a slot key cannot contain a space: the binder's pattern would not match it
+    # and the slot would survive into the manuscript as literal braces while the build reported
+    # success. "Porphyry Cu" becomes porphyry_cu.
+    def slug(name: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")
+
     manifest["families"] = {
-        str(r["family"]): {
+        slug(r["family"]): {
             "auc": float(r["auc"]),
             "capture10": float(r["cap10"]),
             "auc_strict": float(r["auc_strict"]),

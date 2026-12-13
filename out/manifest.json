@@ -98,42 +98,42 @@
     "rows_at_50k": 50000
   },
   "families": {
-    "Porphyry Cu": {
+    "porphyry_cu": {
       "auc": 0.8757617533652645,
       "capture10": 0.6270579813886901,
       "auc_strict": 0.8645533643326972,
       "n_pos": 1397,
       "n_strict": 195
     },
-    "Orogenic Au": {
+    "orogenic_au": {
       "auc": 0.8178966437863141,
       "capture10": 0.4688346883468834,
       "auc_strict": 0.8648855030917898,
       "n_pos": 738,
       "n_strict": 196
     },
-    "VMS": {
+    "vms": {
       "auc": 0.7847887109030905,
       "capture10": 0.3693693693693693,
       "auc_strict": 0.7003571326036642,
       "n_pos": 333,
       "n_strict": 49
     },
-    "Epithermal Au-Ag": {
+    "epithermal_au_ag": {
       "auc": 0.7695495835844303,
       "capture10": 0.4457831325301205,
       "auc_strict": 0.8403356899804298,
       "n_pos": 332,
       "n_strict": 48
     },
-    "Skarn": {
+    "skarn": {
       "auc": 0.755976693289967,
       "capture10": 0.3893805309734513,
       "auc_strict": 0.825920659296941,
       "n_pos": 339,
       "n_strict": 132
     },
-    "Magmatic Ni-Cu-PGE": {
+    "magmatic_ni_cu_pge": {
       "auc": 0.6194060521056663,
       "capture10": 0.2542372881355932,
       "auc_strict": 0.5624332833668336,
