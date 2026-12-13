@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "rejected": false,
+  "slots": 40,
+  "sections": 6,
+  "numbers": {
+    "checked": 52,
+    "traced": 52,
+    "unexplained": 0
+  },
+  "issues": [],
+  "source": "paper-spec.md",
+  "built": "2026-12-13T14:56:12.457Z",
+  "source_root": ".",
+  "generator": {
+    "script": "src/paper2docx.py",
+    "commit": "d4cb6aa"
+  }
+}

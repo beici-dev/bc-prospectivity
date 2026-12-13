@@ -17,6 +17,18 @@ import re
 import sys
 import pathlib
 
+try:
+    import pandas as pd
+except ImportError:
+    sys.exit(
+        "pandas is required to read the result CSVs; without it every CSV is\n"
+        "skipped and the audit reports numbers as unexplained.\n"
+        "install it with:\n"
+        f"    {sys.executable} -m pip install \"pandas==3.1.2\"\n"
+        "or install the pinned set:\n"
+        f"    {sys.executable} -m pip install -r requirements.txt"
+    )
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 DOCX = ROOT / "MANUSCRIPT.docx"
@@ -51,10 +63,9 @@ def known_values(with_sources=False):
     for p in OUT.glob("*.csv"):
         current[0] = p.name
         try:
-            import pandas as pd
             df = pd.read_csv(p)
-        except Exception:
-            continue
+        except Exception as e:
+            sys.exit(f"cannot read {p.name}: {e}")
         for c in df.columns:
             if df[c].dtype.kind in "fi":
                 for v in df[c].dropna().unique():

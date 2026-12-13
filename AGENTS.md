@@ -9,13 +9,13 @@ Porphyry-Cu prospectivity from 65,008 British Columbia stream-sediment samples, 
 ## Run it
 
 ```
-python src/00_download.py      # fetch the public data once
-python src/01_profile.py        # column profile -> out/column_profile.csv
-python src/04_baseline.py       # the headline AUC comparison
-python src/98_audit_numbers.py  # every decimal in the manuscript against a result file
+.venv\Scripts\python.exe src/00_download.py      # fetch the public data once
+.venv\Scripts\python.exe src/01_profile.py        # column profile -> out/column_profile.csv
+.venv\Scripts\python.exe src/04_baseline.py       # the headline AUC comparison
+.venv\Scripts\python.exe src/98_audit_numbers.py  # every decimal in the manuscript against a result file
 ```
 
-**Verify before you claim a change works:** python src/98_audit_numbers.py must print 'Every number traces to a result file.'
+**Verify before you claim a change works:** `.venv\Scripts\python.exe src/98_audit_numbers.py` must print 'Every number traces to a result file.'
 
 ## Rules
 
