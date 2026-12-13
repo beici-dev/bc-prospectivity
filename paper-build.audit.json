@@ -14,6 +14,6 @@
   "source_root": ".",
   "generator": {
     "script": "src/paper2docx.py",
-    "commit": "d4cb6aa"
+    "commit": "0fcc40a"
   }
 }

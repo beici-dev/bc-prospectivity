@@ -117,6 +117,7 @@ def add_stamp(document: docx.Document, text: str, rejected: bool) -> None:
 def render(markdown: str, document: docx.Document) -> None:
     lines = markdown.split("\n")
     i = 0
+    author_done = False
     while i < len(lines):
         line = lines[i].rstrip()
         if not line:
@@ -141,11 +142,26 @@ def render(markdown: str, document: docx.Document) -> None:
             i += 1
             continue
 
+        # A blockquote is the provenance note under a title, set smaller and in italics.
+        if line.startswith(">"):
+            block = []
+            while i < len(lines) and lines[i].startswith(">"):
+                block.append(lines[i].lstrip("> ").strip())
+                i += 1
+            # The renderer has no inline emphasis; drop the markers rather than print them.
+            text = re.sub(r"\*([^*]+)\*", r"\1", " ".join(block))
+            p = document.add_paragraph(text)
+            for run in p.runs:
+                run.italic = True
+                run.font.size = Pt(9)
+            continue
+
         # The first short line after the title is the author.
-        if len(line) < 60 and not re.search(r"[.!?]", line) and i < 4:
+        if not author_done and len(line) < 60 and not re.search(r"[.!?]", line):
             p = document.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.add_run(line.strip()).font.size = Pt(11)
+            author_done = True
             i += 1
             continue
 

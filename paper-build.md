@@ -1,4 +1,7 @@
-# Three holdouts on a public geochemical survey
+# Brief: three holdouts on a public geochemical survey
+
+> Companion 4-page brief to *Three inflations in spatial machine learning, measured on three public spatial tasks* (v1.1.0, 10.5281/zenodo.25074702).
+> Not a standalone publication; cite the manuscript above.
 
 beici-dev
 
