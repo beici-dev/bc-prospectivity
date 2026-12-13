@@ -1,0 +1,13 @@
+Copyright 2026 beici-dev
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party material
+--------------------
+
+The source data are public and are used under their publishers' terms, not transferred here:
+British Columbia Geological Survey and DataBC, USGS, the U.S. National Geodetic Survey, and
+HydroRIVERS. Derived tables in `out/` are redistributed as results, with the source named in the
+pipeline that produced them.
+
+Python dependencies are referenced in `requirements.txt` and are not vendored.
