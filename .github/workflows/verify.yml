@@ -21,6 +21,9 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
 
+      - name: Tests for the audit gate itself
+        run: python -m pytest tests -q
+
       # The 30-second entry point. Needs no download, so it fails fast and loudly
       # if requirements.txt is missing anything.
       - name: Quick ablation, no download needed
