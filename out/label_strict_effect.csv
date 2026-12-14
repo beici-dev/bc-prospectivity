@@ -1,0 +1,6 @@
+﻿definition,n_pos,auc
+loose_all_occurrences,1397.0,0.8793306217846281
+strict_producer_or_developed,117.0,0.8583724417845848
+delta_loose_minus_strict,,0.020958180000043236
+train_strict_eval_strict,117.0,0.6741957673711227
+delta_loose_minus_strict_train,,0.20513485441350532

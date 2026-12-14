@@ -28,3 +28,15 @@ chance = 1/len(top)
 print(f"  格子数 {len(top)}  样本 {len(Xm):,}", flush=True)
 print(f"  位置可判别性: 准确率 {acc:.3f}  随机 {chance:.3f}  超出 {acc/chance:.1f}×", flush=True)
 print(f"\nBC 虚高 +0.050（无坐标特征）", flush=True)
+
+pd.DataFrame([{
+    "dataset": "British Columbia",
+    "acc": acc,
+    "chance": chance,
+    "ratio": acc/chance,
+    "grid_deg": 1.0,
+    "n_samples": int(len(Xm)),
+    "n_cells": int(len(top)),
+    "features": "60 stream-sediment elements, no coordinates",
+}]).to_csv(ROOT/"out"/"locatability_bc.csv", index=False, encoding="utf-8-sig")
+print("已存 out/locatability_bc.csv", flush=True)

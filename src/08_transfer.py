@@ -53,8 +53,44 @@ for tr,te in GroupKFold(n_splits=5).split(Xd[msk], y[msk], gg):
 strict_pos = (d_str<=2); bg = (d_all>=10)
 sel = strict_pos | bg
 print(f"strict pos {strict_pos.sum()}, background {bg.sum()}, NaN in sel {np.isnan(oof[sel]).sum()}")
-print(f"AUC  strict-deposit vs background = {roc_auc_score(strict_pos[sel].astype(int), oof[sel]):.3f}")
+auc_strict = roc_auc_score(strict_pos[sel].astype(int), oof[sel])
+print(f"AUC  strict-deposit vs background = {auc_strict:.3f}")
 
 pos_all = (d_all<=2); sel2 = pos_all | bg
-print(f"AUC  loose-positive vs background  = {roc_auc_score(pos_all[sel2].astype(int), oof[sel2]):.3f}")
+auc_loose = roc_auc_score(pos_all[sel2].astype(int), oof[sel2])
+print(f"AUC  loose-positive vs background  = {auc_loose:.3f}")
+pd.DataFrame([
+    {"definition": "loose_all_occurrences", "n_pos": int(pos_all[sel2].sum()), "auc": auc_loose},
+    {"definition": "strict_producer_or_developed", "n_pos": int(strict_pos[sel].sum()), "auc": auc_strict},
+    {"definition": "delta_loose_minus_strict", "n_pos": None, "auc": auc_loose - auc_strict},
+]).to_csv(str(ROOT / "out" / "label_strict_effect.csv"), index=False, encoding="utf-8-sig")
+
+# Training labels restricted to the 195 strict deposits (117 positives), evaluated on the same
+# strict-deposit test set. This is the experiment behind the -0.184 "task definition" bar.
+# Background is defined relative to the strict deposits themselves (d_str), not to every occurrence,
+# so a sample near a non-strict showing is not silently treated as a negative.
+bg_s = (d_str >= 10)
+sel_s = strict_pos | bg_s
+y_s = np.full(len(s), -1); y_s[d_str<=2] = 1; y_s[bg_s] = 0
+msk_s = y_s >= 0
+gg_s = (np.floor(la[msk_s]).astype(int).astype(str) + "_" +
+        np.floor(lo[msk_s]).astype(int).astype(str))
+oof_s = np.full(len(s), np.nan)
+idx_s = np.where(msk_s)[0]
+for tr, te in GroupKFold(n_splits=5).split(Xd[msk_s], y_s[msk_s], gg_s):
+    m = HistGradientBoostingClassifier(learning_rate=0.06, max_iter=250, max_leaf_nodes=31,
+        min_samples_leaf=40, l2_regularization=1.0, class_weight="balanced", random_state=42)
+    m.fit(Xd[msk_s][tr], y_s[msk_s][tr])
+    oof_s[idx_s[te]] = m.predict_proba(Xd[msk_s][te])[:, 1]
+auc_strict_train = roc_auc_score(strict_pos[sel_s].astype(int), oof_s[sel_s])
+print(f"AUC  trained on strict labels only = {auc_strict_train:.3f}", flush=True)
+rows = pd.read_csv(str(ROOT / "out" / "label_strict_effect.csv"))
+rows = pd.concat([rows, pd.DataFrame([
+    {"definition": "train_strict_eval_strict", "n_pos": int(strict_pos[sel].sum()),
+     "auc": auc_strict_train},
+    {"definition": "delta_loose_minus_strict_train", "n_pos": None,
+     "auc": auc_loose - auc_strict_train},
+])], ignore_index=True)
+rows.to_csv(str(ROOT / "out" / "label_strict_effect.csv"), index=False, encoding="utf-8-sig")
+print("已存 out/label_strict_effect.csv", flush=True)
 np.save(str(ROOT / "out" / "oof_loose.npy"), oof)

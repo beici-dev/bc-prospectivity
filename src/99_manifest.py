@@ -123,6 +123,16 @@ def main() -> None:
         }
         for k in lo.index
     }
+    # British Columbia was computed separately (69_locatability_bc.py) and is the source of the
+    # 22.6x quoted for the geochemical data. It used to be printed without a file; now it is stored.
+    lb = read("locatability_bc.csv").iloc[0]
+    manifest["locatability"]["british_columbia"] = {
+        "ratio": float(lb["ratio"]),
+        "inflation": float(read("ablation.csv").iloc[1]["auc"] - read("ablation.csv").iloc[0]["auc"]),
+        "chance": float(lb["chance"]),
+        "grid_deg": float(lb["grid_deg"]),
+        "n_samples": int(lb["n_samples"]),
+    }
 
     # --- the residual range, by a stated definition --------------------------
     rng, method = correlogram_range_km()

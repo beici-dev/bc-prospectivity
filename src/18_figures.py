@@ -22,7 +22,7 @@ ax.grid(axis="x", alpha=0.3)
 
 # 右：效果排序
 rows = [
-    ("Strict labels only\n(117 positives)", -0.184, "#9b2226"),
+    ("Strict labels only\n(117 positives)", -0.205, "#9b2226"),
     ("Cross-region transfer", -0.080, "#bb3e03"),
     ("Distance thresholds", -0.092, "#9b2226"),
     ("Block size 0.5 vs 3 deg", -0.049, "#ee9b00"),

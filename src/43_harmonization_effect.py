@@ -66,3 +66,10 @@ print("\n=== 浅成低温 ===", flush=True)
 c1=run(("H03","H04","H05","H08"), harm_cols, "12 个跨国可比元素")
 c2=run(("H03","H04","H05","H08"), COLS, "BC 全部元素")
 print(f"  全元素 - 可比子集 = {c2-c1:+.3f}", flush=True)
+
+pd.DataFrame([
+    {"family": name, "n_harmonised": len(harm_cols), "auc_harmonised": h,
+     "n_all": len(COLS), "auc_all": a, "cost": a - h}
+    for name, h, a in [("VMS", a1, a2), ("Porphyry Cu", b1, b2), ("Epithermal", c1, c2)]
+]).to_csv(ROOT/"out"/"harmonisation_effect.csv", index=False, encoding="utf-8-sig")
+print("\n已存 out/harmonisation_effect.csv", flush=True)

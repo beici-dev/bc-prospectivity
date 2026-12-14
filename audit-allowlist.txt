@@ -3,3 +3,9 @@
 
 2.85   # positive rate of the evaluation set: 1,397 positives / 48,980 samples, both stated in the text
 31.2   # precision of the conformal set: 0.681 * 0.0775 / 0.169, all three stored in out/conformal*.csv
+0.155  # Epithermal 10%-local gain: 0.77474 - 0.62016, both in out/fewshot_transfer.csv
+0.182  # Skarn 10%-local gain: 0.78001 - 0.59790, both in out/fewshot_transfer.csv
+0.229  # GBDT-minus-WoE advantage: 0.88824 - 0.65879, both in out/wof_vs_gbdt.csv
+0.0346 # lower bound of the Covertype gap interval, 2.5th percentile of the 300 replicates in out/covertype_gap_ci.csv
+0.087  # quoted from Santibanez-Leal (2026), reference [1]: external WoE inflation, not this dataset
+0.214  # quoted from Santibanez-Leal (2026), reference [1]: external learned-minus-WoE advantage
