@@ -22,10 +22,10 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "geo"
-RECORD_ID = "25074702"
+RECORD_ID = "25193060"
 CONCEPT_DOI = "10.5281/zenodo.25000642"
-NEW_VERSION = "1.1.1"
-TAG = "v1.1.1"
+NEW_VERSION = "1.1.2"
+TAG = "v1.1.2"
 REPO_URL = "https://github.com/beici-dev/bc-prospectivity"
 TITLE = "Three inflations in spatial machine learning, measured on three public spatial tasks"
 DESCRIPTION = (
@@ -33,16 +33,15 @@ DESCRIPTION = (
     "stream-sediment samples from British Columbia, replacing a random split with 1-degree spatial "
     "blocks moves AUC from 0.922 to 0.876; withholding every sample within 25 km of all 195 known "
     "deposits drops top-10% capture from 62.7% to 34.2%. Covertype gives 0.940 to 0.899, and a "
-    "California housing ablation separates locatability from predictor autocorrelation. Version 1.1.1 "
-    "corrects the headline baseline, which had been computed before the feature file was finalised "
-    "(0.922 to 0.876, not 0.931 to 0.881), adds result files for locatability, residual "
-    "autocorrelation, strict-label training and harmonisation, defines the estimand, and states the "
-    "positive-unlabeled limitation. Every number in the manuscript is bound to a result file (230/230)."
+    "California housing ablation separates locatability from predictor autocorrelation. Version 1.1.2 "
+    "redraws all six manuscript figures in a shared SciencePlots/Crameri style, replaces the pipeline "
+    "schematic with an Archify architecture diagram, regenerates the PDF, and keeps the 230/230 "
+    "number audit passing."
 )
 ZIP_NAME = "bc-prospectivity.zip"
-ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\bc-prospectivity.zip")
+ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\bc-prospectivity-1.1.2.zip")
 EXTRA_FILES = []
-STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_geo.json")
+STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_geo_112.json")
 API = "https://zenodo.org/api"
 TODAY = "2026-12-14"
 CURL = r"C:\Windows\System32\curl.exe"
