@@ -94,6 +94,12 @@ AUC, and capture rate — the share of known occurrences inside the highest-scor
 Accuracy is uninformative at a 2.85% positive rate. Confidence intervals come from resampling spatial
 blocks, not samples.
 
+The estimand is the AUC of a random pair — a sample within 2 km of a porphyry-Cu occurrence against a
+sample at least 10 km from any occurrence — under a stated validation scheme. It measures ranking
+separation on this sampled region, not the probability that a site hosts a deposit. Every comparison
+below holds the pair construction fixed and changes only the scheme, which is why the differences are
+interpretable even though the absolute AUC is conditional on the label definitions of §3.1.
+
 ---
 
 ## 4. Results
@@ -426,6 +432,10 @@ The inflation is a **monotone function of the block size**, and the range is lar
 British Columbia, 0.007 to 0.111 on Covertype - a factor of sixteen. Small blocks still leak; the
 estimate converges downward as blocks grow, until there are too few blocks left to estimate anything.
 
+Roberts et al. (2017) established that blocked estimates depend on how blocks are defined. The
+contribution here is not that dependence but its size on three public tasks, and the fact that it is a
+monotone curve rather than a nuisance parameter to be averaged over.
+
 **This is the most consequential finding in this paper, and it cuts against the usual advice.** "Report
 spatial cross-validation" is not a well-defined instruction. Reported without the block size and the
 reason for it, a spatial CV score is an arbitrary point on this curve, and two papers using the same
@@ -489,6 +499,11 @@ data-density limit rather than a modelling one.
 5. There is no quantitative model linking deposit size to sampling resolution. The Ni-Cu failure is
    explained qualitatively; a detection-probability curve would be more useful.
 6. Only 115 blocks at 1°; within-block correlation remains.
+7. Negatives are samples at least 10 km from a known occurrence, not confirmed absences. The design is
+   case-control, so AUC measures separation from unlabeled background; under positive-unlabeled
+   sampling its absolute value is biased upward by an amount that depends on the unknown prevalence.
+   The comparisons here apply every protocol to the same negatives, so the differences remain
+   interpretable even when the absolute AUC does not.
 
 ---
 

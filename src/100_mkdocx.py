@@ -141,6 +141,11 @@ P("Spatial cross-validation is increasingly preferred to random splits, both in 
   "places the autocorrelation range near 100 km. For the holdout test, all samples within 25 km of the 195 real "
   "deposits are removed before training. Metrics are AUC and capture rate - the share of known occurrences inside "
   "the highest-scoring X% of area - and confidence intervals come from resampling spatial blocks, not samples (Figure 1).")
+P("The estimand is the AUC of a random pair - a sample within 2 km of a porphyry-Cu occurrence against a "
+  "sample at least 10 km from any occurrence - under a stated validation scheme. It measures ranking "
+  "separation on this sampled region, not the probability that a site hosts a deposit. Every comparison "
+  "below holds the pair construction fixed and changes only the scheme, so the differences are "
+  "interpretable even though the absolute AUC is conditional on the label definitions of Section 3.1.")
 figure("pipeline.png", "Figure 1. Pipeline and the three points at which the reported score is inflated.")
 
 # ---------- 4 结果 ----------
@@ -354,6 +359,9 @@ P("Table 17 and Figure 4 report the same sweep for both domains. The inflation i
   "differ by a factor of 2.7: +0.0413 [+0.0346, +0.0484] at 5,000 rows against +0.1107 at 50,000, so the "
   "block-size effect is not sampling noise. Small blocks still leak; the estimate converges "
   "downward as blocks grow, until too few blocks remain to estimate anything.")
+P("Roberts et al. (2017) established that blocked estimates depend on how blocks are defined. The "
+  "contribution here is not that dependence but its size on three public tasks, and the fact that it is "
+  "a monotone curve rather than a nuisance parameter to be averaged over.")
 P("This is the most consequential finding in this paper and it cuts against the usual advice. Report spatial "
   "cross-validation is not a well-defined instruction. Reported without the block size and the reason for it, a "
   "spatial CV score is an arbitrary point on this curve, and two papers using the same data and model can differ "
@@ -565,6 +573,7 @@ for txt in [
  "Cross-survey comparability was assessed only by per-element median ratios. No reference materials, no detection-limit alignment, no model of digestion effects.",
  "There is no quantitative model linking deposit size to sampling resolution. The Ni-Cu failure is explained qualitatively; a detection-probability curve would be more useful.",
  "Only 115 blocks at 1 degree; within-block correlation remains.",
+ "Negatives are samples at least 10 km from a known occurrence, not confirmed absences. The design is case-control, so AUC measures separation from unlabeled background; under positive-unlabeled sampling its absolute value is biased upward by an amount that depends on the unknown prevalence. The comparisons here apply every protocol to the same negatives, so the differences remain interpretable even when the absolute AUC does not.",
  "Dozens of comparisons are reported without a multiple-comparison correction. Where intervals are given "
  "they show which differences survive; where they are not, a reader should assume the difference may not.",
  "The synthetic reproduction identifies sufficient conditions for the inflation, not necessary ones; the "
