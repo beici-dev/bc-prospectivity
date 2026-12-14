@@ -40,7 +40,7 @@ li{margin:.35rem 0}
 
 <h1>Three inflations in spatial machine learning</h1>
 <p class="sub">measured on three public spatial tasks: mineral prospectivity, forest cover, house value</p>
-<p class="sub"><a href="https://doi.org/10.5281/zenodo.24958028">doi:10.5281/zenodo.24958028</a></p>
+<p class="sub"><a href="https://doi.org/10.5281/zenodo.25000642">doi:10.5281/zenodo.25000642</a></p>
 
 <div class="lead">
 Random cross-validation overstates the skill of a spatially autocorrelated model. This page reports by
@@ -107,8 +107,14 @@ same target; the only difference is whether the model gets two coordinate column
 <tr><td>1.00&deg;</td><td class="num">0.9231</td><td class="num">0.9266</td><td class="num">+0.005</td><td class="num"><strong>+0.041</strong></td></tr>
 </table>
 <div class="warn">Without coordinates the inflation is 0.005 - essentially nothing. With them it is 0.041,
-matching the other two domains. <strong>Autocorrelation is not the mechanism. Location-encoding predictors
-are.</strong></div>
+matching the other two domains. <strong>What inflates the score is whether the predictor set contains
+variables that are smooth functions of position at the length scale over which the label is
+autocorrelated.</strong></div>
+<p>The mechanism is necessary but not a shortcut. On Covertype, deleting all 44 categorical place
+identifiers moves the inflation by 0.0006 - from +0.0392 to +0.0386 - because the remaining terrain
+covariates are themselves smooth spatial fields. The coordinate ablation is decisive on California
+housing, where the predictors are not spatial fields, and uninformative on Covertype and
+geochemistry.</p>
 
 <img src="figs/three_domains.png" alt="The same inflation in three unrelated fields">
 
