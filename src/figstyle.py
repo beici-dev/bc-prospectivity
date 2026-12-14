@@ -30,9 +30,20 @@ plt.rcParams.update({
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "axes.linewidth": 0.6,
+    "axes.edgecolor": "#2b2f33",
     "axes.titlesize": 0,          # titles belong in the caption, not in the image
-    "legend.frameon": True,
-    "legend.framealpha": 0.9,
+    "axes.labelsize": 8,
+    "xtick.labelsize": 7.2,
+    "ytick.labelsize": 7.2,
+    "xtick.major.width": 0.5,
+    "ytick.major.width": 0.5,
+    "xtick.minor.width": 0.35,
+    "ytick.minor.width": 0.35,
+    "axes.grid": True,
+    "grid.color": "#d9dde1",
+    "grid.linewidth": 0.35,
+    "grid.alpha": 0.7,
+    "legend.frameon": False,
     "legend.fontsize": 6.5,
     "xtick.direction": "out",
     "ytick.direction": "out",
@@ -44,6 +55,15 @@ SEQ = cmc.batlow
 DIV = cmc.vik
 # Two-series categorical, distinguishable in greyscale.
 CAT = ["#0a6b7c", "#b8561a"]
+GOLD = "#c9962e"
+INK = "#2b2f33"
+MUTED = "#8a939c"
+
+
+def label_panel(ax, text, x=-0.12, y=1.04):
+    """Lower-case panel label outside the plotting area, journal style."""
+    ax.text(x, y, text, transform=ax.transAxes, fontsize=9, fontweight="bold",
+            va="bottom", ha="left", color=INK)
 
 
 def single(width=3.4, height=2.6):

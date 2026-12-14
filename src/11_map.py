@@ -12,24 +12,15 @@ import sys
 
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import figstyle
+from figstyle import SEQ, INK, MUTED
 import matplotlib.pyplot as plt
-import scienceplots          # noqa: F401  registers the 'science' styles
-import cmcrameri.cm as cmc   # Fabio Crameri's scientific colour maps
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 (ROOT / "out").mkdir(exist_ok=True)
-
-# 'no-latex' because SciencePlots defaults to text.usetex and LaTeX is not a dependency of this
-# repository; the style is otherwise identical.
-plt.style.use(["science", "no-latex"])
-plt.rcParams.update({
-    "figure.dpi": 120,
-    "savefig.dpi": 400,
-    "font.size": 8,
-    "axes.linewidth": 0.6,
-})
+(ROOT / "figures").mkdir(exist_ok=True)
 
 oof = np.load(str(ROOT / "out" / "oof_loose.npy"))
 sd = pd.read_parquet(str(ROOT / "data" / "samples_dist.parquet"))
@@ -48,7 +39,7 @@ fig, ax = plt.subplots(figsize=(4.8, 5.6))
 
 # batlow is perceptually uniform and monotone in lightness, so it stays ordered in greyscale and
 # for colour-vision deficiency.
-sc = ax.scatter(s.LONG[ok], s.LAT[ok], c=oof[ok], s=1.6, cmap=cmc.batlow,
+sc = ax.scatter(s.LONG[ok], s.LAT[ok], c=oof[ok], s=1.6, cmap=SEQ,
                 vmin=0, vmax=1, linewidths=0, rasterized=True)
 
 por = mf[mf.DEPOSIT_TYPE_CODE1.isin(("L01", "L02", "L03", "L04"))].dropna(
@@ -65,18 +56,24 @@ ax.scatter(strict.DECIMAL_LONGITUDE, strict.DECIMAL_LATITUDE, s=13, marker="^",
 
 ax.set_xlim(-139.5, -113.5)
 ax.set_ylim(47.8, 60.3)
-ax.set_xlabel("Longitude")
-ax.set_ylabel("Latitude")
+ax.set_xlabel("Longitude (°E)")
+ax.set_ylabel("Latitude (°N)")
 ax.set_aspect(1.0 / np.cos(np.radians(54)))   # BC sits near 54 N; without this the province stretches
+ax.grid(True, color="#b9c0c7", lw=0.35, alpha=0.5)
+for spine in ax.spines.values():
+    spine.set_linewidth(0.6)
 
-ax.legend(loc="lower left", fontsize=6.5, frameon=True, framealpha=0.9,
-          borderpad=0.4, handletextpad=0.5, labelspacing=0.3)
+# Open markers on white need a dark edge; the old white-on-black rings disappeared at print size.
+ax.legend(loc="lower left", fontsize=6.3, frameon=True, framealpha=0.92,
+          facecolor="white", edgecolor="none", borderpad=0.45, handletextpad=0.5,
+          labelspacing=0.3)
 
-cb = fig.colorbar(sc, ax=ax, shrink=0.55, pad=0.02, aspect=28)
+cb = fig.colorbar(sc, ax=ax, shrink=0.58, pad=0.02, aspect=26)
 cb.set_label("Predicted probability")
 cb.outline.set_linewidth(0.4)
+cb.ax.tick_params(width=0.4, labelsize=6.3)
 
 fig.tight_layout()
-out = ROOT / "out" / "map_prospectivity.png"
-fig.savefig(str(out), dpi=400, bbox_inches="tight", facecolor="white")
-print(f"map written: {out}  ({out.stat().st_size/1024:.0f} KB)", flush=True)
+for out in (ROOT / "out" / "map_prospectivity.png", ROOT / "figures" / "map_prospectivity.png"):
+    fig.savefig(str(out), dpi=400, bbox_inches="tight", facecolor="white")
+print(f"map written: figures/map_prospectivity.png  ({(ROOT/'figures'/'map_prospectivity.png').stat().st_size/1024:.0f} KB)", flush=True)
