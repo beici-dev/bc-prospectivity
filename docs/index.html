@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://beici-dev.github.io/bc-prospectivity/">
 <title>Three inflations in spatial machine learning</title>
-<meta name="description" content="Random cross-validation overstates the skill of spatially autocorrelated models. Measured on mineral prospectivity, forest cover and house value: +0.050, +0.041 and +0.041 AUC. A controlled ablation shows that removing two coordinate columns drops the inflation to 0.005. The spatial CV score itself is a monotone function of the block size, ranging from 0.007 to 0.111.">
+<meta name="description" content="Random cross-validation overstates the skill of spatially autocorrelated models. Measured on mineral prospectivity, forest cover and house value: +0.046, +0.041 and +0.041 AUC. A controlled ablation shows that removing two coordinate columns drops the inflation to 0.005. The spatial CV score itself is a monotone function of the block size, ranging from 0.007 to 0.111.">
 <meta name="keywords" content="spatial cross-validation, data leakage, spatial autocorrelation, mineral prospectivity, geochemistry, model evaluation, block cross-validation, AUC inflation">
 <meta property="og:title" content="Three inflations in spatial machine learning">
 <meta property="og:description" content="Random CV overstates skill by 0.04-0.05 on three unrelated spatial tasks. Spatial CV is itself a family of numbers indexed by block size.">
@@ -51,12 +51,12 @@ well-defined instruction either.
 <h2>1. The inflation reproduces across unrelated domains</h2>
 <table>
 <tr><th></th><th class="num">Mineral prospectivity (BC)</th><th class="num">UCI Covertype</th></tr>
-<tr><td>Random 5-fold CV</td><td class="num">0.931</td><td class="num">0.940</td></tr>
-<tr><td>Spatial block CV</td><td class="num">0.881</td><td class="num">0.899</td></tr>
-<tr><td><strong>Inflation</strong></td><td class="num"><strong>+0.050</strong></td><td class="num"><strong>+0.041</strong></td></tr>
+<tr><td>Random 5-fold CV</td><td class="num">0.922</td><td class="num">0.940</td></tr>
+<tr><td>Spatial block CV</td><td class="num">0.876</td><td class="num">0.899</td></tr>
+<tr><td><strong>Inflation</strong></td><td class="num"><strong>+0.046</strong></td><td class="num"><strong>+0.041</strong></td></tr>
 </table>
 <p>Sixty geochemical elements versus fifty topographic and soil variables. Two unrelated label processes.
-The same magnitude. The Covertype gap resamples to <strong>+0.0413, 95% CI [+0.0347, +0.0484]</strong>,
+The same magnitude. The Covertype gap resamples to <strong>+0.0413, 95% CI [+0.0346, +0.0484]</strong>,
 positive in all 300 block-bootstrap replicates.</p>
 
 <h2>2. Spatial CV is a family of numbers, not a number</h2>
@@ -67,12 +67,12 @@ positive in all 300 block-bootstrap replicates.</p>
 <tr><td>5,000</td><td class="num">0.898</td><td class="num">+0.041</td></tr>
 <tr><td>50,000</td><td class="num">0.829</td><td class="num"><strong>+0.111</strong></td></tr>
 </table>
-<p>Non-overlapping intervals at the two ends: <strong>+0.0413 [+0.0347, +0.0484]</strong> against
-<strong>+0.1107 [+0.0886, +0.1437]</strong>. A factor of sixteen from one design choice. British Columbia
-shows the same shape, 0.036 at 0.5° to 0.085 at 3°.</p>
+<p>The 5,000-row value is <strong>+0.0413 [+0.0346, +0.0484]</strong>; the 50,000-row value is
+<strong>+0.1107</strong>. A factor of sixteen from one design choice. British Columbia
+shows the same shape, 0.027 at 0.5° to 0.076 at 3°.</p>
 <div class="warn">
-Two papers using the same data and model can differ by more than 0.07 AUC on that choice alone, and the
-field has no convention for which point to quote.
+Two papers using the same data and model can differ by up to 0.05 AUC in British Columbia and 0.10 on
+Covertype on that choice alone, and the field has no convention for which point to quote.
 </div>
 
 <h2>3. Withholding the targets costs more than the split choice</h2>
