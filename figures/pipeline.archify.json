@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Porphyry-Cu prospectivity: data, validation and the three inflations",
+    "output": "pipeline.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "bc", "type": "database", "label": "BC stream sediment", "sublabel": "65,008 samples · 133 columns", "pos": [40, 80], "size": [170, 72], "tag": "RGS + MINFILE" },
+    { "id": "usgs", "type": "database", "label": "Second survey", "sublabel": "USGS NGS 74,408 sites · MRDS 266,599", "pos": [40, 250], "size": [170, 88] },
+    { "id": "labels", "type": "backend", "label": "Labels", "sublabel": "≤2 km positive · ≥10 km negative", "pos": [300, 80], "size": [180, 72], "tag": "2–10 km discarded" },
+    { "id": "model", "type": "backend", "label": "Features and model", "sublabel": "60 elements · log · HistGradientBoosting", "pos": [300, 250], "size": [180, 88], "tag": "class-balanced" },
+    { "id": "eval", "type": "security", "label": "1 Evaluation", "sublabel": "random 0.922 → spatial block 0.876", "pos": [580, 40], "size": [190, 70], "tag": "block size from correlogram" },
+    { "id": "holdout", "type": "security", "label": "2 Holdout", "sublabel": "25 km around 195 deposits · 62.7% → 34.2%", "pos": [580, 175], "size": [190, 76], "tag": "top-10% capture" },
+    { "id": "features", "type": "security", "label": "3 Features", "sublabel": "5 engineering attempts · within ±0.03 AUC", "pos": [580, 310], "size": [190, 70], "tag": "one was our own leak" },
+    { "id": "output", "type": "backend", "label": "Operational output", "sublabel": "conformal set: 16.9% area · 68.1% deposits · 31.2% precision", "pos": [880, 160], "size": [232, 96], "tag": "91.0% coverage (nominal 90%)" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Three points where the reported score is inflated", "wraps": ["eval", "holdout", "features"] }
+  ],
+  "connections": [
+    { "id": "bc-labels", "from": "bc", "to": "labels", "fromSide": "right", "toSide": "left" },
+    { "id": "usgs-model", "from": "usgs", "to": "model", "fromSide": "right", "toSide": "left" },
+    { "id": "labels-model", "from": "labels", "to": "model", "label": "train", "fromSide": "bottom", "toSide": "top", "variant": "dashed" },
+    { "id": "labels-eval", "from": "labels", "to": "eval", "fromSide": "right", "toSide": "left", "variant": "emphasis" },
+    { "id": "model-holdout", "from": "model", "to": "holdout", "fromSide": "right", "toSide": "left" },
+    { "id": "features-output", "from": "features", "to": "output", "label": "deploy", "fromSide": "right", "toSide": "left", "variant": "emphasis" },
+    { "id": "eval-holdout", "from": "eval", "to": "holdout", "fromSide": "bottom", "toSide": "top" },
+    { "id": "holdout-features", "from": "holdout", "to": "features", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Same protocol, three tasks", "items": ["Porphyry Cu (BC) · Covertype (UCI) · house value (California)"] },
+    { "dot": "rose", "title": "What moves the number", "items": ["Split scheme +0.046 · block size −0.049 · strict labels −0.205"] }
+  ]
+}

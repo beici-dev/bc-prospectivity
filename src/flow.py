@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 beici-dev
-"""Figure 1: the study pipeline, with the three points where the reported score is inflated.
+"""Figure 1 fallback: matplotlib schematic of the study pipeline.
 
-All counts are the ones in the manuscript; the AUC pair is the corrected 0.922 / 0.876.
+The published figures/pipeline.png is rendered from figures/pipeline.archify.json with Archify
+(export-svg, then PNG). This script is kept as a dependency-free fallback and writes
+figures/pipeline_matplotlib.png so that running it cannot overwrite the Archify figure.
 """
 import pathlib
 import sys
@@ -80,5 +82,5 @@ arrow(80.5, 74, 80.5, 68)
 arrow(80.5, 49, 80.5, 43)
 arrow(80.5, 24, 68, 16.5)
 
-fig.savefig(str(ROOT / "figures" / "pipeline.png"))
-print("pipeline.png written", flush=True)
+fig.savefig(str(ROOT / "figures" / "pipeline_matplotlib.png"))
+print("pipeline_matplotlib.png written", flush=True)
