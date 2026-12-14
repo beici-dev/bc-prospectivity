@@ -2,13 +2,13 @@
 
 I measured how much a machine-learning score inflates when you validate spatial data the way almost everyone does. Then I measured it again on a completely unrelated dataset. Then I found the inflation is not one number at all.
 
-Everything below comes from public data and code I can hand you: **https://github.com/beici-dev/bc-prospectivity** (DOI [10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)).
+Everything below comes from public data and code I can hand you: **https://github.com/beici-dev/bc-prospectivity** (DOI [10.5281/zenodo.25000642](https://doi.org/10.5281/zenodo.25000642)).
 
 ## Three datasets, same mistake
 
 Task one is mineral prospectivity: 65,008 stream-sediment geochemical samples and 15,142 mineral occurrences from British Columbia, Canada. Target: porphyry copper, 1,397 positive samples.
 
-Task two is the UCI Covertype benchmark: 581,012 forest survey points, 50 topographic and soil predictors, target Spruce/Fir.
+Task two is the UCI Covertype benchmark: 581,012 forest survey points, 50 topographic and soil predictors (10 continuous terrain variables + 40 soil-type indicators; the 4 wilderness indicators are excluded from the main comparison), target Spruce/Fir.
 
 Nothing in common except one property: **nearby observations are not independent.**
 
@@ -33,7 +33,7 @@ Holding the data, the features and the model fixed, and changing **only the bloc
 | 10,000 | 0.879 | +0.061 |
 | 50,000 | 0.829 | +0.111 |
 
-The 5,000-row value is +0.0413 [+0.0346, +0.0484]; the 50,000-row value is +0.1107. **A factor of sixteen from one design choice.**
+Across the whole sweep the inflation runs from +0.0067 at 1,000 rows to +0.1107 at 50,000 rows, **a factor of sixteen from one design choice**. The 5,000-row value is +0.0413 [+0.0346, +0.0484].
 
 British Columbia shows the same shape, 0.027 at 0.5° to 0.076 at 3°.
 
@@ -90,7 +90,7 @@ Note also that the block-size dependence only appears in the coordinate-included
 
 I ran the ablation on the forest data too, and it does not behave the same way.
 
-Covertype has 54 predictors: 10 continuous terrain variables, 4 wilderness-area indicators, 40 soil-type indicators. The last 44 name a place. Deleting all 44:
+Covertype has 54 predictors in total: 10 continuous terrain variables, 4 wilderness-area indicators, and 40 soil-type indicators. The main comparison above uses the 50-variable terrain+soil subset; this ablation adds the 4 wilderness indicators to reach 54. The last 44 name a place. Deleting all 44:
 
 | Predictors | Count | Random CV | Spatial CV | Inflation |
 | --- | ---: | ---: | ---: | ---: |
@@ -199,7 +199,11 @@ It does not propose a new estimator. It does not say spatial cross-validation sh
 Everything runs on CPU in about six minutes, and a GitHub Actions workflow re-runs the pipeline on every push.
 
 **Code, data, manuscript:** https://github.com/beici-dev/bc-prospectivity
-**DOI:** [10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)
+**DOI:** [10.5281/zenodo.25000642](https://doi.org/10.5281/zenodo.25000642)
 **Findings page:** https://beici-dev.github.io/bc-prospectivity/
 
 If you have a spatial model in production with a random-split score attached to it, the number is probably optimistic by four to five points, and you can find out how much in an afternoon.
+
+---
+
+*Correction, 2026-12-11: an earlier version paired the 5,000-row and 50,000-row values with the phrase "a factor of sixteen", which is 2.7, not 16. The sixteen holds for the 1,000-row to 50,000-row endpoints (+0.0067 to +0.1107). Raised by Nuncius in the comments.*
