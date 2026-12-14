@@ -8,7 +8,7 @@ cross-validation" is not a well-defined instruction either.**
 
 **Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
 
-[![Preprint](https://zenodo.org/badge/DOI/10.5281/zenodo.25000642.svg)](https://doi.org/10.5281/zenodo.25000642) [![Software](https://zenodo.org/badge/DOI/10.5281/zenodo.24958028.svg)](https://doi.org/10.5281/zenodo.24958028)  Archived release: **[10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)**
+[![Preprint](https://zenodo.org/badge/DOI/10.5281/zenodo.25000642.svg)](https://doi.org/10.5281/zenodo.25000642) [![Latest release](https://zenodo.org/badge/DOI/10.5281/zenodo.25200906.svg)](https://doi.org/10.5281/zenodo.25200906) Latest archived release: **[v1.1.2, 10.5281/zenodo.25200906](https://doi.org/10.5281/zenodo.25200906)**
 
 **Written up for a general technical audience: [Your cross-validation score is inflated three times](https://dev.to/beicidev/your-cross-validation-score-is-inflated-three-times-and-use-spatial-cv-does-not-fix-it-1dj2)**
 
@@ -80,12 +80,12 @@ sources (BCGS, DataBC, USGS, HydroRIVERS). `64_quick_ablation.py` needs nothing.
 
 | | Mineral prospectivity (BC) | UCI Covertype |
 | --- | ---: | ---: |
-| Random 5-fold CV | 0.931 | 0.940 |
-| Spatial block CV | 0.881 | 0.899 |
-| **Inflation** | **+0.050** | **+0.041** |
+| Random 5-fold CV | 0.922 | 0.940 |
+| Spatial block CV | 0.876 | 0.899 |
+| **Inflation** | **+0.046** | **+0.041** |
 
 Two unrelated feature sets (60 geochemical elements vs 50 topographic and soil variables), two unrelated
-label processes, the same magnitude. The Covertype gap resamples to **+0.0413, 95% CI [+0.0347, +0.0484]**,
+label processes, the same magnitude. The Covertype gap resamples to **+0.0413, 95% CI [+0.0346, +0.0484]**,
 positive in all 300 block-bootstrap replicates.
 
 `src/52_covertype.py` · `src/53_covertype_ci.py` · `src/99_reproduce.py`
@@ -100,12 +100,11 @@ Holding data, features and model fixed and changing **only the block size**:
 | 5,000 | 0.898 | +0.041 |
 | 50,000 | 0.829 | **+0.111** |
 
-Across the whole sweep the inflation runs from **+0.0067** at 1,000 rows to **+0.1107** at 50,000 rows, a factor of sixteen from one design choice. The intermediate steps are not small either: the 5,000-row value is **+0.0413**, bootstrap interval **[+0.0347, +0.0484]**, which does not overlap the 50,000-row interval **[+0.0886, +0.1437]**.
+Across the whole sweep the inflation runs from **+0.0067** at 1,000 rows to **+0.1107** at 50,000 rows, a factor of sixteen from one design choice. The intermediate steps are not small either: the 5,000-row value is **+0.0413**, bootstrap interval **[+0.0346, +0.0484]**.
 
-British Columbia shows the same shape, 0.036 at 0.5° to 0.085 at 3°.
+British Columbia shows the same shape, 0.027 at 0.5° to 0.076 at 3°.
 
-**Two papers using the same data and model can differ by more than 0.07 AUC on that choice alone, and
-the field has no convention for which point to quote.**
+**Two papers using the same data and model can differ by 0.05 AUC in British Columbia and 0.10 on Covertype on that choice alone, and the field has no convention for which point to quote.**
 
 `src/54_covertype_blocks.py` · `src/61_block_ci.py` · `figures/block_size_curve.png`
 
@@ -180,8 +179,8 @@ tracks the inflation:
 | --- | --- | ---: | --- | ---: |
 | California | 6 socio-economic | **3.8x** | no | +0.005 |
 | California | 6 socio-economic | high by construction | yes | +0.041 |
-| UCI Covertype | 10 terrain + 40 soil | **22.5x** | no | +0.039 |
-| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.050 |
+| UCI Covertype | 10 terrain + 40 soil | **22.5x** | no | +0.041 |
+| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.046 |
 
 Chance is 0.04 in every row. The geochemical elements locate a sample 22.6x better than chance not because
 anyone put coordinates in the matrix, but because a regional geochemical survey *is* a map.
@@ -226,7 +225,7 @@ python src/100_mkdocx.py       # rebuild MANUSCRIPT.docx from the tracked builde
 
 - `src/prospectivity/` — small library: label construction, feature assembly, spatial CV, metrics
 - `src/50_*` to `src/61_*` — the experiments behind the manuscript
-- `MANUSCRIPT.docx` / `MANUSCRIPT.pdf` — 20 pages, 24 tables, 6 figures, 28 references
+- `MANUSCRIPT.docx` / `MANUSCRIPT.pdf` — 25 pages, 24 tables, 6 figures, 28 references
 - `COVER-LETTER.md`
 
 A one-line sanity check runs in CI: if the headline AUC drops below 0.85 the build fails.

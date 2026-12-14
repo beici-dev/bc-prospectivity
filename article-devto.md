@@ -12,11 +12,11 @@ Nothing in common except one property: **nearby observations are not independent
 
 | | British Columbia | Covertype |
 | --- | ---: | ---: |
-| Random 5-fold CV | 0.931 | 0.940 |
-| Spatial block CV | 0.881 | 0.899 |
-| **Inflation** | **+0.050** | **+0.041** |
+| Random 5-fold CV | 0.922 | 0.940 |
+| Spatial block CV | 0.876 | 0.899 |
+| **Inflation** | **+0.046** | **+0.041** |
 
-Same features, same model, only the split changes. Four to five AUC points, twice, in unrelated domains. The Covertype gap resamples to +0.0413 with a 95% interval of [+0.0347, +0.0484] - positive in all 300 block-bootstrap replicates.
+Same features, same model, only the split changes. Four to five AUC points, twice, in unrelated domains. The Covertype gap resamples to +0.0413 with a 95% interval of [+0.0346, +0.0484] - positive in all 300 block-bootstrap replicates.
 
 So far this is the well-known story. Here is the part I did not expect.
 
@@ -31,9 +31,9 @@ Holding the data, the features and the model fixed, and changing **only the bloc
 | 10,000 | 0.879 | +0.061 |
 | 50,000 | 0.829 | +0.111 |
 
-The two ends do not overlap: +0.0413 [+0.0347, +0.0484] against +0.1107 [+0.0886, +0.1437]. **A factor of sixteen from one design choice.**
+The 5,000-row value is +0.0413 [+0.0346, +0.0484]; the 50,000-row value is +0.1107. **A factor of sixteen from one design choice.**
 
-British Columbia shows the same shape, 0.036 at 0.5° to 0.085 at 3°.
+British Columbia shows the same shape, 0.027 at 0.5° to 0.076 at 3°.
 
 Two people with identical data and identical models can report AUCs more than 0.07 apart, both call it "spatial cross-validation", and neither be lying. The field has no convention for which point on that curve to quote.
 
@@ -128,11 +128,11 @@ What does work is measuring the claim directly. Train a classifier to predict wh
 | California | 6 socio-economic | **3.8x** | no | +0.005 |
 | California | 6 socio-economic | high by construction | yes | +0.041 |
 | UCI Covertype | 10 terrain + 40 soil | **22.5x** | no | +0.039 |
-| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.050 |
+| British Columbia | 60 stream-sediment elements | **22.6x** | no | +0.046 |
 
 Chance is 0.04 in every row.
 
-Three unrelated domains, one monotone relationship. Where the features locate a sample 22 times better than chance, the inflation is 0.039 to 0.050 and deleting categorical identifiers does nothing, because the continuous predictors carry the same information. Where they manage 3.8 times, the inflation is 0.005.
+Three unrelated domains, one monotone relationship. Where the features locate a sample 22 times better than chance, the inflation is 0.041 to 0.046 and deleting categorical identifiers does nothing, because the continuous predictors carry the same information. Where they manage 3.8 times, the inflation is 0.005.
 
 The geochemical elements locate a sample 22.6 times better than chance not because anyone put coordinates in the matrix, but because a regional geochemical survey **is a map**: each element's concentration is a smooth field over the same terrain whose geology the model is trying to predict.
 
