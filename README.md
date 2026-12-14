@@ -16,6 +16,8 @@ cross-validation" is not a well-defined instruction either.**
 
 **Preprint: [10.5281/zenodo.25000642](https://doi.org/10.5281/zenodo.25000642)**
 
+**Public corrections from comments.** The dev.to write-up initially attached "a factor of sixteen" to the 5,000-row vs 50,000-row pair (2.7); the sixteen belongs to the 1,000-row to 50,000-row endpoints (+0.0067 to +0.1107). The Covertype text now states that the main comparison uses 50 predictors (10 terrain + 40 soil) and the ablation uses 54 including the 4 wilderness indicators. Corrected copies are in `article-devto.md`, `article-en.md`, and `article-prospectivity.md`.
+
 All data public. All code here. CPU only, about six minutes end to end. A GitHub Actions workflow
 re-runs the pipeline on every push.
 
