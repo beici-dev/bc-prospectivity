@@ -39,7 +39,7 @@ DESCRIPTION = (
     "number audit passing."
 )
 ZIP_NAME = "bc-prospectivity.zip"
-ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\bc-prospectivity-1.1.2.zip")
+ZIP_PATH = pathlib.Path(r"D:\Temp\opencode\release\bc-prospectivity-1.1.2-slim.zip")
 EXTRA_FILES = []
 STATE = pathlib.Path(r"D:\Temp\opencode\zenodo_state_geo_112.json")
 API = "https://zenodo.org/api"
