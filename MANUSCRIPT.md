@@ -402,7 +402,25 @@ The mechanism is identical in both domains: spatial autocorrelation means a rand
 identical observations on both sides of the fence, and the model is credited with skill it does not have
 on unseen ground.
 
-### 4.14 Spatial cross-validation is a family of numbers, not a number
+### 4.14 The mechanism, tested on a third dataset by removing two features
+
+A cleaner test is available in California housing: 20,640 census tracts, target above the 80th
+percentile of median house value (20.0% positive), six socio-economic predictors, and latitude and
+longitude available as two extra columns. Everything else is fixed; the only difference between the
+two halves of the table is whether the model is allowed to see where a sample is.
+
+| Block size | Blocks | Without coordinates | With coordinates | Inflation without | Inflation with |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.25° | 518 | 0.9228 | 0.9396 | +0.0049 | +0.0280 |
+| 0.50° | 176 | 0.9223 | 0.9304 | +0.0053 | +0.0371 |
+| 1.00° | 55 | 0.9231 | 0.9266 | +0.0045 | +0.0410 |
+
+Without coordinates the inflation is 0.005 — effectively nothing, and it does not grow with block
+size. With coordinates the inflation is 0.028 to 0.041, the same range as British Columbia and
+Covertype. The predictors' autocorrelation is not what inflates the score; their ability to say
+where a sample is, is. The block-size dependence appears only in the coordinate-included column.
+
+### 4.15 Spatial cross-validation is a family of numbers, not a number
 
 Every result above that reports a "spatial CV" score implicitly reports one point on a curve. Changing
 only the block size, with the same data, features and model, moves both the score and the measured
@@ -446,7 +464,7 @@ The discipline that follows is the one used here: derive the block size from the
 autocorrelation range (the correlogram of §4.2), report the curve rather than a point, and say which
 point is being quoted.
 
-### 4.15 Catchment labels
+### 4.16 Catchment labels
 
 Using HydroRIVERS, matching every sample to its nearest reach and propagating downstream:
 
