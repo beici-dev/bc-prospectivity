@@ -4,7 +4,7 @@
 > 并说明 **「改用空间交叉验证」本身也不是一个定义明确的指令**。
 
 **在线结论页：https://beici-dev.github.io/bc-prospectivity/**
-**最新归档版本 DOI：[10.5281/zenodo.25200906](https://doi.org/10.5281/zenodo.25200906)（v1.1.2；预印本 concept DOI 10.5281/zenodo.25000642）**
+**最新归档版本 DOI：[10.5281/zenodo.25206692](https://doi.org/10.5281/zenodo.25206692)（v1.1.3；预印本 concept DOI 10.5281/zenodo.25000642）**
 **英文版：[README.md](README.md)**
 
 数据全部公开，代码全部能跑，CPU 六分钟跑完，GitHub Actions 每次提交都重跑。
