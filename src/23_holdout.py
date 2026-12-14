@@ -77,7 +77,14 @@ for frac in (0.05, 0.10, 0.20):
 summary = {"median_percentile": round(float(np.median(pct)) * 100, 1),
            "p75": round(float(np.percentile(pct, 75)) * 100, 1),
            "p90": round(float(np.percentile(pct, 90)) * 100, 1),
-           "auc": round(float(auc), 4), "n_test": int(test.sum())}
+           "auc": round(float(auc), 4), "n_test": int(test.sum()),
+           "n_test_pos": int(y[test].sum()),
+           "n_train": int(tr.sum()), "n_train_pos": int(y[tr].sum()),
+           "train_pos_rate_pct": round(float(y[tr].mean()) * 100, 2),
+           "test_lat_min": round(float(s.LAT.to_numpy()[test].min()), 1),
+           "test_lat_max": round(float(s.LAT.to_numpy()[test].max()), 1),
+           "test_lon_min": round(float(s.LONG.to_numpy()[test].min()), 1),
+           "test_lon_max": round(float(s.LONG.to_numpy()[test].max()), 1)}
 pd.DataFrame([summary]).to_csv(ROOT/"out"/"holdout_summary.csv", index=False)
 np.save(ROOT/"out"/"holdout_score.npy", score)
 pd.DataFrame({"md_km": md, "score": score}).to_parquet(ROOT/"out"/"holdout.parquet", index=False)

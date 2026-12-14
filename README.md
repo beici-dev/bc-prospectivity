@@ -84,7 +84,7 @@ sources (BCGS, DataBC, USGS, HydroRIVERS). `64_quick_ablation.py` needs nothing.
 | Spatial block CV | 0.876 | 0.899 |
 | **Inflation** | **+0.046** | **+0.041** |
 
-Two unrelated feature sets (60 geochemical elements vs 50 topographic and soil variables), two unrelated
+Two unrelated feature sets (60 geochemical elements vs 50 topographic and soil variables: 10 continuous terrain variables + 40 soil-type indicators, with the 4 wilderness indicators excluded from the main comparison), two unrelated
 label processes, the same magnitude. The Covertype gap resamples to **+0.0413, 95% CI [+0.0346, +0.0484]**,
 positive in all 300 block-bootstrap replicates.
 
@@ -119,6 +119,8 @@ Excluding every sample within 25 km of all 195 known ore-grade deposits and retr
 
 Roughly half the reported skill — a larger loss than the random-versus-spatial gap itself.
 
+The two rows answer different deployment questions: in-region spatial CV measures interpolation within the surveyed region, while the true holdout removes every sample within 25 km of the 195 known deposits before training (44,047 training samples, 478 positives, 1.09%) and tests on the 117 withheld positive samples spanning 49.1–57.8°N, 131.4–117.2°W. Report both with their positive counts and coverage rather than treating one as a replacement for the other.
+
 `src/23_holdout.py`
 
 ### 4. It is not autocorrelation, it is location
@@ -143,9 +145,7 @@ component, positive in 80 of 80 runs.
 
 
 
-**Covertype corrects this, and the correction matters.** The same test on the forest data: 54 predictors,
-of which 44 are categorical identifiers of place (4 wilderness areas, 40 soil types). Deleting all 44
-moves the inflation by 0.0006 - from +0.0392 to +0.0386.
+**Covertype corrects this, and the correction matters.** The main comparison above uses the 50-predictor terrain+soil configuration; the ablation here includes all 54 predictors (10 continuous terrain variables, 4 wilderness-area indicators, and 40 soil-type indicators), of which the last 44 are categorical identifiers of place. Deleting all 44 moves the inflation by 0.0006 - from +0.0392 to +0.0386.
 
 | Predictors | Count | Random CV | Spatial CV | Inflation |
 | --- | ---: | ---: | ---: | ---: |
@@ -238,6 +238,8 @@ Two numbers in earlier drafts of this work were wrong and were corrected in publ
 score (0.529, quoted as chance, was produced by a non-standard configuration; the standard one gives
 0.619) and the deposit-type ranking (block-bootstrap intervals overlap across five of six families, so
 only porphyry Cu is reliably best). Both corrections are recorded in `RESULTS.md`.
+
+Two public comment corrections are also recorded: the dev.to write-up initially attached "a factor of sixteen" to the 5,000-row vs 50,000-row pair (2.7), whereas it belongs to the 1,000-row to 50,000-row endpoints (0.0067 to 0.1107); the corrected text is in `article-devto.md`, `article-en.md`, and `article-prospectivity.md`. The Covertype text now states explicitly that the main comparison uses 50 predictors and the ablation adds the 4 wilderness indicators to reach 54.
 
 The synthetic reproduction identifies sufficient conditions, not necessary ones, and its mean gap (0.027)
 sits below the empirical range.
