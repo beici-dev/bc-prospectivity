@@ -209,7 +209,7 @@ prediction.
   independence.** Cutting sixty correlated layers to eight curated ones made it slightly *worse*
   (0.659 to 0.643). The deficit is the additive functional form. `src/40_wof_fair.py`
 - **Quantile mapping, a standard cross-survey harmonisation technique, makes transfer worse**
-  (0.625 to 0.449 on one deposit type). Absolute thresholds transfer better than rank thresholds.
+  (0.796 to 0.719 on porphyry Cu). Absolute thresholds transfer better than rank thresholds.
   `src/45_quantile_map.py`
 - **Ten percent local labels recover cross-border transfer** (epithermal 0.620 to 0.775, skarn 0.598 to
   0.780). The bottleneck is label availability, not feature harmonisation. `src/46_fewshot.py`
@@ -221,11 +221,12 @@ prediction.
 ```bash
 python src/00_download.py      # public data: BCGS, DataBC, USGS, HydroRIVERS
 python src/99_reproduce.py     # every headline number in the manuscript
+python src/100_mkdocx.py       # rebuild MANUSCRIPT.docx from the tracked builder
 ```
 
 - `src/prospectivity/` — small library: label construction, feature assembly, spatial CV, metrics
 - `src/50_*` to `src/61_*` — the experiments behind the manuscript
-- `MANUSCRIPT.docx` / `MANUSCRIPT.pdf` — 20 pages, 19 tables, 4 figures, 28 references
+- `MANUSCRIPT.docx` / `MANUSCRIPT.pdf` — 20 pages, 24 tables, 6 figures, 28 references
 - `COVER-LETTER.md`
 
 A one-line sanity check runs in CI: if the headline AUC drops below 0.85 the build fails.

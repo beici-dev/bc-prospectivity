@@ -33,7 +33,7 @@ ax1.set_xlabel("Permutation importance (AUC drop)")
 ROWS = [
     ("Random vs spatial CV", 0.050, "evaluation"),
     ("Block size, 0.5 vs 3 deg", -0.049, "evaluation"),
-    ("Strict labels only (117 positives)", -0.185, "definition"),
+    ("Strict labels only (117 positives)", -0.205, "definition"),
     ("Distance thresholds", -0.084, "definition"),
     ("Model choice", -0.012, "evaluation"),
     ("Ratio features", -0.003, "evaluation"),

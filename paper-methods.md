@@ -12,7 +12,7 @@ British Columbia, I ran a series of controlled ablations to measure how much eac
 choice moves that number. The result is uncomfortable: every feature-engineering attempt I tried
 (geological ratios, stratigraphy, local-background anomalies, soft labels) changed AUC by 0.003 to
 0.013, all inside the sampling noise of 0.03. Choices about how the task is defined and how the model
-is validated moved it by 0.046 to 0.184. A true holdout — withholding all data within 25 km of the 195
+is validated moved it by 0.046 to 0.205. A true holdout — withholding all data within 25 km of the 195
 real deposits — cut the apparent lift from 6.3x to 3.4x. I also caught a leak in my own first
 soft-label result, which had inflated a +0.013 effect to +0.043. This note lists eight checks, in the
 order I would apply them, each with the measured cost of skipping it.
@@ -328,7 +328,7 @@ so the marginal guarantee survived here — but conditional coverage did not and
 
 | Intervention | AUC change | Category |
 | --- | ---: | --- |
-| Training labels loose vs strict (sample size) | -0.184 | task definition |
+| Training labels loose vs strict (sample size) | -0.205 | task definition |
 | Distance thresholds (negatives at 5 vs 20 km) | -0.092 | task definition |
 | Cross-region transfer (south to north) | -0.11 to -0.055 | generalisation |
 | Block size (0.5° vs 3°) | -0.049 | validation |

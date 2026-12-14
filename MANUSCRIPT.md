@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Cross-validation with randomly drawn folds is the default way to report the skill of a spatial classifier, and on autocorrelated data it overstates that skill. We measure three such inflations on three unrelated public tasks: porphyry-Cu prospectivity from 65,008 stream-sediment samples in British Columbia, forest cover from 581,012 UCI Covertype points, and house value from 20,640 California census tracts. Replacing a random split with 1-degree spatial blocks moves AUC from 0.931 to 0.881 on the geochemical data and from 0.940 to 0.899 on Covertype, a gap that resamples to +0.0413 with a 95% interval of [+0.0347, +0.0484]. Blocked validation is itself optimistic: withholding every sample within 25 km of all 195 known deposits drops top-10% capture from 62.7% to 34.2% and apparent lift from 6.3x to 3.4x.
+Cross-validation with randomly drawn folds is the default way to report the skill of a spatial classifier, and on autocorrelated data it overstates that skill. We measure three such inflations on three unrelated public tasks: porphyry-Cu prospectivity from 65,008 stream-sediment samples in British Columbia, forest cover from 581,012 UCI Covertype points, and house value from 20,640 California census tracts. Replacing a random split with 1-degree spatial blocks moves AUC from 0.922 to 0.876 on the geochemical data and from 0.940 to 0.899 on Covertype, a gap that resamples to +0.0413 with a 95% interval of [+0.0346, +0.0484]. Blocked validation is itself optimistic: withholding every sample within 25 km of all 195 known deposits drops top-10% capture from 62.7% to 34.2% and apparent lift from 6.3x to 3.4x.
 
 Two results cut against the standard advice. Whether the predictors can locate a sample tracks the inflation, 22.6 times better than chance on the geochemical data against 3.8 times on California, though two direct manipulations moved the inflation the other way, so it is a correlate rather than a demonstrated cause. And the spatial-CV score is a family of numbers: on Covertype it runs from 0.007 to 0.111 with only the block size changed. Across six deposit families the method is scale dependent, from 0.876 for porphyry Cu to 0.619 for magmatic Ni-Cu.
 
@@ -102,8 +102,8 @@ blocks, not samples.
 
 | | AUC | 95% CI | Top-10% capture |
 | --- | ---: | --- | ---: |
-| Spatial block CV | 0.881 | [0.851, 0.904] | 61.8% |
-| Random CV | 0.931 | — | 74.0% |
+| Spatial block CV | 0.876 | [0.847, 0.902] | 62.7% |
+| Random CV | 0.922 | — | 72.8% |
 
 ### 4.2 Evaluation inflation, and how to size the blocks
 
@@ -140,7 +140,7 @@ top sixth of the province, having never been seen. The model transfers, at rough
 skill.
 
 **This inflation is larger than the evaluation inflation.** The gap between random and spatial CV is
-0.05 AUC; the gap between spatial CV and a real holdout is a factor of two in capture rate.
+0.046 AUC; the gap between spatial CV and a real holdout is a factor of two in capture rate.
 
 ### 4.4 Detection limits are model-dependent
 
@@ -165,9 +165,9 @@ pandas will drop those rows silently.
 | 900 | 0.868 |
 | 1,397 | 0.876 |
 
-The knee is near 480. Training on the 195 strict deposits (117 positive samples) gives 0.695, which
-sits on this curve at about 0.72 — the strict-label result is a sample-size effect, not a label-quality
-effect. Training on loose labels and evaluating on strict deposits gives 0.858.
+The knee is near 480. Training on the 195 strict deposits (117 positive samples) gives 0.674, which
+sits between the 60- and 120-positive points on this curve — the strict-label result is a sample-size
+effect, not a label-quality effect. Training on loose labels and evaluating on strict deposits gives 0.858.
 
 ### 4.6 Feature engineering does not move the number
 
@@ -239,7 +239,7 @@ catchment of several to tens of km2 - but the data support "less signal", not "n
 | Evaluation | AUC | Top-10% capture |
 | --- | ---: | ---: |
 | Random 70/30 | 0.924 | 71.8% |
-| Spatial CV | 0.881 | 61.8% |
+| Spatial CV | 0.876 | 62.7% |
 | South to north | 0.821 | 45.1% |
 | Hold out SE quadrant | 0.819 | 47.6% |
 | West to east | 0.812 | 47.4% |
@@ -284,9 +284,8 @@ percentile removes the scale difference by construction, so every element become
 | Family | 12 comparable elements | Quantile-mapped, 44 elements |
 | --- | ---: | ---: |
 | Porphyry Cu | 0.796 | **0.719** |
-| Epithermal Au-Ag | 0.625 | **0.449** |
 
-Both got worse, the epithermal by 0.18. The reason is instructive: the model learns absolute thresholds
+Porphyry Cu got worse, from 0.796 to 0.719. The reason is instructive: the model learns absolute thresholds
 ("Cu above 120 ppm"), and quantile mapping converts them into rank thresholds ("Cu in the local top
 5%"). The top 5% of US copper is not where US porphyries are, because the two regions have different
 backgrounds. Absolute thresholds transfer better than rank thresholds when the regional distributions
@@ -353,7 +352,7 @@ coverage guarantee. The guarantee is marginal, not conditional, and conformal me
 exchangeability between calibration and test data — which spatial blocking deliberately breaks. The
 marginal guarantee survived (91.0% against 90%); conditional coverage did not and cannot be assumed.
 
-### 4.14 The same three inflations in an unrelated domain
+### 4.13 The same three inflations in an unrelated domain
 
 A claim about evaluation practice is only useful if it generalises beyond the field where it was found.
 The identical protocol was therefore run on UCI Covertype: 581,012 forest survey points, 50 topographic
@@ -366,9 +365,9 @@ so 5,000-row contiguous blocks serve as spatial blocks, giving 117 of them.
 
 | Inflations | Prospectivity (BC) | Covertype |
 | --- | ---: | ---: |
-| Random CV | 0.931 | 0.940 |
-| Spatial block CV | 0.881 | 0.899 |
-| **Evaluation inflation** | **+0.050** | **+0.041** |
+| Random CV | 0.922 | 0.940 |
+| Spatial block CV | 0.876 | 0.899 |
+| **Evaluation inflation** | **+0.046** | **+0.041** |
 
 The Covertype gap resamples to +0.0413 with a 95% interval of [+0.0346, +0.0484], positive in all 300
 block-bootstrap replicates. **Two unrelated domains, two unrelated feature sets, and the same inflation
@@ -397,20 +396,20 @@ The mechanism is identical in both domains: spatial autocorrelation means a rand
 identical observations on both sides of the fence, and the model is credited with skill it does not have
 on unseen ground.
 
-### 4.12 Spatial cross-validation is a family of numbers, not a number
+### 4.14 Spatial cross-validation is a family of numbers, not a number
 
 Every result above that reports a "spatial CV" score implicitly reports one point on a curve. Changing
 only the block size, with the same data, features and model, moves both the score and the measured
 inflation:
 
-**British Columbia, porphyry Cu** (random CV fixed at 0.931)
+**British Columbia, porphyry Cu** (random CV fixed at 0.922)
 
 | Block | Blocks | Spatial CV AUC | Inflation |
 | ---: | ---: | ---: | ---: |
-| 0.5° | 418 | 0.895 | +0.036 |
-| 1.0° | 115 | 0.876 | +0.055 |
-| 2.0° | 38 | 0.867 | +0.064 |
-| 3.0° | 20 | 0.846 | +0.085 |
+| 0.5° | 418 | 0.895 | +0.027 |
+| 1.0° | 115 | 0.876 | +0.046 |
+| 2.0° | 38 | 0.867 | +0.055 |
+| 3.0° | 20 | 0.846 | +0.076 |
 
 **Covertype** (random CV fixed at 0.940)
 
@@ -423,20 +422,21 @@ inflation:
 | 20,000 | 30 | 0.856 | +0.084 |
 | 50,000 | 12 | 0.829 | +0.111 |
 
-The inflation is a **monotone function of the block size**, and the range is large: 0.036 to 0.085 in
+The inflation is a **monotone function of the block size**, and the range is large: 0.027 to 0.076 in
 British Columbia, 0.007 to 0.111 on Covertype - a factor of sixteen. Small blocks still leak; the
 estimate converges downward as blocks grow, until there are too few blocks left to estimate anything.
 
 **This is the most consequential finding in this paper, and it cuts against the usual advice.** "Report
 spatial cross-validation" is not a well-defined instruction. Reported without the block size and the
 reason for it, a spatial CV score is an arbitrary point on this curve, and two papers using the same
-data and model can differ by more than 0.07 AUC on that choice alone.
+data and model can differ by up to 0.05 AUC in British Columbia and 0.10 on Covertype on that choice
+alone.
 
 The discipline that follows is the one used here: derive the block size from the measured
 autocorrelation range (the correlogram of §4.2), report the curve rather than a point, and say which
 point is being quoted.
 
-### 4.13 Catchment labels
+### 4.15 Catchment labels
 
 Using HydroRIVERS, matching every sample to its nearest reach and propagating downstream:
 
@@ -457,7 +457,7 @@ moves (3.4x to 3.2x). The mislabelled samples were never driving the score.
 Three things follow.
 
 **The evaluation choice dominates the feature choice, by an order of magnitude.** Task definition
-(−0.184), distance thresholds (−0.092), transfer regime (−0.11 to −0.055), block size (−0.049) and
+(−0.205), distance thresholds (−0.092), transfer regime (−0.11 to −0.055), block size (−0.049) and
 split scheme (+0.046) all exceed every feature-engineering result (+0.013 at best, −0.016 at worst) and
 the model choice (−0.008). If effort is finite, it belongs in how the task is defined and validated.
 

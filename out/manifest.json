@@ -7,16 +7,16 @@
     "holdout_samples": 117
   },
   "auc": {
-    "correct_spatial": 0.876896409364996,
-    "correct_random": 0.9168541437693676,
-    "raw_spatial": 0.8763304089628203,
-    "raw_random": 0.9212517641065452
+    "correct_spatial": 0.8757617533652645,
+    "correct_random": 0.9220513013533778,
+    "raw_spatial": 0.8767326146494185,
+    "raw_random": 0.9250319574953314
   },
   "capture10": {
-    "correct_spatial": 0.6335003579098067,
-    "correct_random": 0.7129563350035791,
-    "raw_spatial": 0.6327845382963493,
-    "raw_random": 0.7229778095919828
+    "correct_spatial": 0.6270579813886901,
+    "correct_random": 0.7279885468861846,
+    "raw_spatial": 0.6241947029348605,
+    "raw_random": 0.740873299928418
   },
   "block": {
     "0_5": {
@@ -44,7 +44,7 @@
     "auc": {
       "point": 0.8757617533652645,
       "lo": 0.847276912810453,
-      "hi": 0.9022996160298756
+      "hi": 0.9022996160298755
     },
     "cap10": {
       "point": 0.6270579813886901,
@@ -78,22 +78,29 @@
     "california": {
       "ratio": 3.7643961829549193,
       "inflation": 0.0053,
-      "chance": 0.0909090909090909
+      "chance": 0.09090909090909091
     },
     "covertype": {
       "ratio": 22.492666666666665,
       "inflation": 0.0388,
       "chance": 0.04
+    },
+    "british_columbia": {
+      "ratio": 22.618681825165158,
+      "inflation": 0.046289547988113244,
+      "chance": 0.04,
+      "grid_deg": 1.0,
+      "n_samples": 21694
     }
   },
   "residual": {
-    "range_km": 140.07047813700171,
+    "range_km": 140.07047813700174,
     "range_method": "correlogram.csv, 5% threshold, linear interpolation"
   },
   "covertype": {
-    "random_auc": 0.9398154886574396,
-    "gap_at_1k": 0.0067227760060579,
-    "gap_at_50k": 0.110652350988503,
+    "random_auc": 0.9398154886574395,
+    "gap_at_1k": 0.006722776006057973,
+    "gap_at_50k": 0.11065235098850301,
     "rows_at_1k": 1000,
     "rows_at_50k": 50000
   },
@@ -107,14 +114,14 @@
     },
     "orogenic_au": {
       "auc": 0.8178966437863141,
-      "capture10": 0.4688346883468834,
+      "capture10": 0.46883468834688347,
       "auc_strict": 0.8648855030917898,
       "n_pos": 738,
       "n_strict": 196
     },
     "vms": {
       "auc": 0.7847887109030905,
-      "capture10": 0.3693693693693693,
+      "capture10": 0.36936936936936937,
       "auc_strict": 0.7003571326036642,
       "n_pos": 333,
       "n_strict": 49

@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 EMAIL = "z1215565586@gmail.com"
 
 edits = [
-    (ROOT/"scratch"/"mkdocx.py", '"Full name"', f'"{NAME}"'),
+    (ROOT/"src"/"100_mkdocx.py", '"Full name"', f'"{NAME}"'),
     (ROOT/"COVER-LETTER.md", "[Full name]", NAME),
     (ROOT/"CITATION.cff", 'name: "TODO: family name, given name"', f'name: "{NAME}"'),
 ]
@@ -33,7 +33,7 @@ for path, old, new in edits:
 # 重新生成 docx
 py = sys.executable
 print("\n生成 docx ...")
-subprocess.run([py, str(ROOT/"scratch"/"mkdocx.py")], check=True)
+subprocess.run([py, str(ROOT/"src"/"100_mkdocx.py")], check=True)
 
 # 重新生成投稿包
 pkg = ROOT/"submission-package"

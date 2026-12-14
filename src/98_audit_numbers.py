@@ -132,8 +132,11 @@ def main():
     body = strip_non_results(manuscript_text())
     found = re.findall(r"(?<![\d.])(\d+\.\d{1,4})(?![\d])", body)
     uniq = sorted(set(found), key=float)
+    # Match at the precision actually written. The earlier version accepted any match at 2, 3 or 4
+    # decimal places, so a 3-dp 0.931 passed whenever an unrelated column held 0.9309: the check was
+    # looser than the claim. A number must now equal a stored value at its own precision.
     unknown = [n for n in uniq
-               if not any(round(float(n), d) in known for d in (2, 3, 4))]
+               if round(float(n), len(n.split(".")[1])) not in known]
 
     print(f"distinct decimals in the manuscript: {len(uniq)}")
     print(f"traced to a result file:             {len(uniq) - len(unknown)}")

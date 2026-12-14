@@ -53,11 +53,15 @@ def oof_of(spatial, blkdeg=1.0):
 
 # 2) 残差的自相关：随机 CV vs 空间 CV
 from sklearn.metrics import roc_auc_score
-for tag, sp in [("随机 CV", False), ("空间 CV (1°)", True)]:
+resid_rows = []
+for tag, sp in [("random_cv", False), ("spatial_cv_1deg", True)]:
     o = oof_of(sp)
     res = y - o
     mi = Moran(res, w, permutations=999)
     print(f"2) {tag:<14} AUC {roc_auc_score(y,o):.3f}   残差 Moran's I = {mi.I:+.4f}  (p={mi.p_sim:.3f})", flush=True)
+    resid_rows.append({"scheme": tag, "auc": roc_auc_score(y, o), "moran_resid": mi.I, "p": mi.p_sim})
+pd.DataFrame(resid_rows).to_csv(ROOT/"out"/"moran_residual.csv", index=False, encoding="utf-8-sig")
+print("→ out/moran_residual.csv", flush=True)
 
 # 3) 块大小 vs 残差自相关
 print("\n3) 块大小与残差自相关（块越大，残差越接近白噪声）", flush=True)
