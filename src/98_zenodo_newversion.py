@@ -22,10 +22,10 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = "geo"
-RECORD_ID = "25193060"
+RECORD_ID = "25200906"
 CONCEPT_DOI = "10.5281/zenodo.25000642"
-NEW_VERSION = "1.1.2"
-TAG = "v1.1.2"
+NEW_VERSION = "1.1.3"
+TAG = "v1.1.3"
 REPO_URL = "https://github.com/beici-dev/bc-prospectivity"
 TITLE = "Three inflations in spatial machine learning, measured on three public spatial tasks"
 DESCRIPTION = (
@@ -33,17 +33,18 @@ DESCRIPTION = (
     "stream-sediment samples from British Columbia, replacing a random split with 1-degree spatial "
     "blocks moves AUC from 0.922 to 0.876; withholding every sample within 25 km of all 195 known "
     "deposits drops top-10% capture from 62.7% to 34.2%. Covertype gives 0.940 to 0.899, and a "
-    "California housing ablation separates locatability from predictor autocorrelation. Version 1.1.2 "
-    "redraws all six manuscript figures in a shared SciencePlots/Crameri style, replaces the pipeline "
-    "schematic with an Archify architecture diagram, regenerates the PDF, and keeps the 230/230 "
-    "number audit passing."
+    "California housing ablation separates locatability from predictor autocorrelation. Version 1.1.3 "
+    "restores the full MIT licence text and copyright notice, brings the README, articles and "
+    "findings page to the v1.1.2 headline numbers, adds the manuscript PDF as a separate file, and "
+    "keeps the 230/230 number audit passing."
 )
 ZIP_NAME = "bc-prospectivity.zip"
 ZIP_PATH = pathlib.Path(r"<local-path>")
-EXTRA_FILES = []
+EXTRA_FILES = [("MANUSCRIPT.pdf", ROOT / "MANUSCRIPT.pdf")]
 STATE = pathlib.Path(r"<local-path>")
 API = "https://zenodo.org/api"
-TODAY = "2026-12-14"
+TODAY = "2026-12-15"
+LICENSE_ID = "mit-license"
 CURL = r"curl"
 PROXY = "http://127.0.0.1:8080"
 
@@ -167,6 +168,7 @@ def publish() -> None:
     meta.update({
         "title": TITLE,
         "description": DESCRIPTION,
+        "license": LICENSE_ID,
         "version": NEW_VERSION,
         "publication_date": TODAY,
         "related_identifiers": [{
