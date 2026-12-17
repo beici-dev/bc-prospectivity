@@ -4,7 +4,7 @@
 > 并说明 **「改用空间交叉验证」本身也不是一个定义明确的指令**。
 
 **在线结论页：https://beici-dev.github.io/bc-prospectivity/**
-**最新归档版本 DOI：[10.5281/zenodo.25206692](https://doi.org/10.5281/zenodo.25206692)（v1.1.3；预印本 concept DOI 10.5281/zenodo.25000642）**
+**最新归档版本 DOI：[10.5281/zenodo.25344462](https://doi.org/10.5281/zenodo.25344462)（v1.1.4；预印本 concept DOI 10.5281/zenodo.25000642）**
 **英文版：[README.md](README.md)**
 
 ![图 1. 三个公开任务上的随机交叉验证与空间分块交叉验证](figures/three_domains.png)
