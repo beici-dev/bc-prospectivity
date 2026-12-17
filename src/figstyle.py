@@ -30,7 +30,7 @@ plt.rcParams.update({
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "axes.linewidth": 0.6,
-    "axes.edgecolor": "#2b2f33",
+    "axes.edgecolor": "#1F2937",
     "axes.titlesize": 0,          # titles belong in the caption, not in the image
     "axes.labelsize": 8,
     "xtick.labelsize": 7.2,
@@ -40,7 +40,7 @@ plt.rcParams.update({
     "xtick.minor.width": 0.35,
     "ytick.minor.width": 0.35,
     "axes.grid": True,
-    "grid.color": "#d9dde1",
+    "grid.color": "#E3E8ED",
     "grid.linewidth": 0.35,
     "grid.alpha": 0.7,
     "legend.frameon": False,
@@ -54,10 +54,10 @@ SEQ = cmc.batlow
 # Diverging, for a signed quantity centred on zero.
 DIV = cmc.vik
 # Two-series categorical, distinguishable in greyscale.
-CAT = ["#0a6b7c", "#b8561a"]
-GOLD = "#c9962e"
-INK = "#2b2f33"
-MUTED = "#8a939c"
+CAT = ["#0F4D92", "#973F4E"]
+GOLD = "#A26E12"
+INK = "#1F2937"
+MUTED = "#6B7785"
 
 
 def label_panel(ax, text, x=-0.12, y=1.04):
