@@ -10,7 +10,7 @@
 <meta property="og:title" content="Three inflations in spatial machine learning">
 <meta property="og:description" content="Random CV overstates skill by 0.04-0.05 on three unrelated spatial tasks. Spatial CV is itself a family of numbers indexed by block size.">
 <style>
-:root{--ink:#111;--mute:#5a6672;--line:#e2e6ea;--accent:#0a6b7c;--warn:#8a1c1c;--bg:#fbfcfd}
+:root{--ink:#1F2937;--mute:#5F6B78;--line:#DDE3E9;--accent:#0F4D92;--warn:#973F4E;--bg:#fbfcfd}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:860px;margin:0 auto;padding:56px 24px 96px}
@@ -116,7 +116,10 @@ covariates are themselves smooth spatial fields. The coordinate ablation is deci
 housing, where the predictors are not spatial fields, and uninformative on Covertype and
 geochemistry.</p>
 
-<img src="figs/three_domains.png" alt="The same inflation in three unrelated fields">
+<figure style="margin:1.6rem 0 2rem">
+<img src="figs/three_domains.png" alt="The same inflation in three unrelated fields" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px">
+<figcaption style="color:var(--mute);font-size:.86rem;margin-top:.5rem">Figure 1. Random cross-validation versus spatial block cross-validation on three unrelated public tasks.</figcaption>
+</figure>
 
 <p><a href="https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a> &nbsp; run the whole test in your browser, no install</p>
 
