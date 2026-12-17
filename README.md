@@ -8,7 +8,7 @@ cross-validation" is not a well-defined instruction either.**
 
 **Read the findings as a page: https://beici-dev.github.io/bc-prospectivity/**
 
-[![Preprint](https://zenodo.org/badge/DOI/10.5281/zenodo.25000642.svg)](https://doi.org/10.5281/zenodo.25000642) [![Latest release](https://zenodo.org/badge/DOI/10.5281/zenodo.25206692.svg)](https://doi.org/10.5281/zenodo.25206692) Latest archived release: **[v1.1.3, 10.5281/zenodo.25206692](https://doi.org/10.5281/zenodo.25206692)**
+[![Preprint](https://zenodo.org/badge/DOI/10.5281/zenodo.25000642.svg)](https://doi.org/10.5281/zenodo.25000642) [![Latest release](https://zenodo.org/badge/DOI/10.5281/zenodo.25344462.svg)](https://doi.org/10.5281/zenodo.25344462) Latest archived release: **[v1.1.4, 10.5281/zenodo.25344462](https://doi.org/10.5281/zenodo.25344462)**
 
 **Written up for a general technical audience: [Your cross-validation score is inflated three times](https://dev.to/beicidev/your-cross-validation-score-is-inflated-three-times-and-use-spatial-cv-does-not-fix-it-1dj2)**
 
