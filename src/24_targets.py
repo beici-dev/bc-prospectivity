@@ -2,7 +2,7 @@
 # Copyright 2026 beici-dev
 import sys
 import pathlib
-ROOT = pathlib.Path(r"<local-path>")
+ROOT = pathlib.Path(".")
 (ROOT/"out").mkdir(exist_ok=True)
 import pandas as pd, numpy as np
 import matplotlib; matplotlib.use("Agg")

@@ -2,7 +2,7 @@
 # Copyright 2026 beici-dev
 import sys, time
 import pathlib
-ROOT = pathlib.Path(r"<local-path>")
+ROOT = pathlib.Path(".")
 import numpy as np, pandas as pd
 from scipy.spatial import cKDTree
 

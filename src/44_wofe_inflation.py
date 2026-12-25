@@ -2,7 +2,7 @@
 # Copyright 2026 beici-dev
 import sys
 import pathlib
-ROOT = pathlib.Path(r"<local-path>")
+ROOT = pathlib.Path(".")
 import numpy as np, pandas as pd
 from sklearn.model_selection import GroupKFold, StratifiedKFold
 from sklearn.metrics import roc_auc_score

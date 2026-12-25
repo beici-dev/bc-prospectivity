@@ -2,7 +2,7 @@
 # Copyright 2026 beici-dev
 import sys
 import pathlib
-ROOT = pathlib.Path(r"<local-path>")
+ROOT = pathlib.Path(".")
 import pandas as pd, numpy as np
 
 score = np.load(ROOT/"out"/"holdout_score.npy")

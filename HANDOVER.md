@@ -24,9 +24,9 @@
 | 东西 | 位置 | 状态 |
 | --- | --- | --- |
 | 矿产预测项目 | https://github.com/beici-dev/bc-prospectivity | 公开，CI 绿，32 文件 |
-| 技术细节 | `<local-path>` | 八批实验，14 KB |
-| 中文科普文 | `<local-path>` | 可发布 |
-| 英文科普文 | `<local-path>` | 可发布 |
+| 技术细节 | `RESULTS.md` | 八批实验，14 KB |
+| 中文科普文 | `article-prospectivity.md` | 可发布 |
+| 英文科普文 | `article-en.md` | 可发布 |
 | 构建测量工具 | https://github.com/beici-dev/llama-ci-probe | 7 topics |
 | Profile | https://github.com/beici-dev | 以地质为主打 |
 | llama.cpp PR | https://github.com/ggml-org/llama.cpp/pull/33961 | open，0 review |
@@ -48,8 +48,8 @@
 中文版投掘金或知乎，英文版投 Medium 或直接放 GitHub。
 
 文件名：
-- `<local-path>`（中文，约 3,200 字）
-- `<local-path>`（英文，约 1,600 词）
+- `article-prospectivity.md`（中文，约 3,200 字）
+- `article-en.md`（英文，约 1,600 词）
 
 **为什么这件事比继续做研究更值钱**：一篇文章的读者，比一条无人 review 的 PR 多几个数量级。
 
@@ -163,7 +163,7 @@
 ## 六、文件清单
 
 ```
-<local-path>
+
   README.md                   项目说明（英文为主）
   RESULTS.md                  八批实验的完整记录
   article-prospectivity.md    中文文章
